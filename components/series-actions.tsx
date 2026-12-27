@@ -1,12 +1,13 @@
 'use client'
-import {Check,Link2,NotebookPen} from 'lucide-react'
+import {Check,Link2,NotebookPen,Heart,Flag} from 'lucide-react'
 import {useState,useEffect} from 'react'
+import {toggleList,tracked} from '@/lib/reader'
 import {Tracker} from './dialogs'
 import {Save} from './shelf'
 import {useReader} from './reader'
 import type {Comic} from '@/lib/catalog'
 export function SeriesActions({book,children}:{book:Comic,children:React.ReactNode}){
- const {reader,notify}=useReader()
+ const {reader,notify,busy,update}=useReader()
  const entry=reader.items.find(i=>i.id===book.id)
  const [copy,setCopy]=useState('')
  async function share(){
@@ -21,7 +22,14 @@ export function SeriesActions({book,children}:{book:Comic,children:React.ReactNo
  <button className="btn" onClick={share} aria-label="Copy series link" title="Copy series link">{copy==='copied'?<Check size={18}/>:<Link2 size={18}/>}</button>
  </div>
  {copy.startsWith('http')&&<input readOnly value={copy} onFocus={e=>e.target.select()} aria-label="Series link"/>}
- {entry&&<Tracker c={book} item={entry}/>}
+ <div className="personal-lists">
+ {(['wishlist','bucket'] as const).map((key,i)=>{
+  const active=!!entry?.[key],Icon=i?Flag:Heart
+  const label=i?'Bucket list':'Wishlist'
+  return <button key={key} aria-pressed={active} disabled={busy} onClick={()=>update(toggleList(entry,book.id,key),(active?'Removed from ':'Added to ')+label.toLowerCase())}><Icon size={17} fill={active?'currentColor':'none'}/>{label}</button>
+ })}
+ </div>
+ {entry&&tracked(entry)&&<Tracker c={book} item={entry}/>}
  </>
 }
 export function Journal({id}:{id:string}){

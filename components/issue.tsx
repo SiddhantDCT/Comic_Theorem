@@ -1,6 +1,9 @@
 'use client'
 import {useEffect,useState} from 'react'
 import {ChevronLeft,ChevronRight,ArrowUpRight} from 'lucide-react'
+import {useReader} from './reader'
+import {newEntry} from '@/lib/reader'
+import {Check} from 'lucide-react'
 import {Preview} from './preview'
 import type {Issue} from '@/lib/issues'
 import type {Comic} from '@/lib/catalog'
@@ -45,6 +48,13 @@ export function IssuePane({initial,series,number,slug,google}:{initial?:Issue,se
  <IssueContent key={issue.url} issue={issue} series={series} google={n==='1'?google:undefined}/>}
  </section>
 }
+function LogIssue({series,number}:{series:Comic,number:number}){
+ const {reader,update,busy}=useReader()
+ const item=reader.items.find(i=>i.id===series.id)||newEntry(series.id)
+ if(!Number.isInteger(number)||number<=0||series.unit!=='issue'||(series.total&&series.total<number))return null
+ if(item.progress>=number)return <span className="logged"><Check size={17}/>Read</span>
+ return <button className="btn log-issue" disabled={busy} onClick={()=>update({action:'save',entry:{...item,shelved:true,progress:number,done:series.total===number}},'Progress updated')}>Mark read through #{number}</button>
+}
 function IssueContent({issue:i,series,google}:{issue:Issue,series?:Comic,google?:string}){
  return <>
  <div className="issue-info">
@@ -55,7 +65,7 @@ function IssueContent({issue:i,series,google}:{issue:Issue,series?:Comic,google?
  <div className="issue-credits">{i.credits.map(([k,v])=><span key={k}><b>{k}</b> {v}</span>)}</div>
  {i.description!==series?.description&&<p>{i.description}</p>}
  <div className="issue-actions"><Preview title={i.title} cover={i.cover} pages={i.previews} google={google}/>
- {i.critic&&<span>Critics <b>{i.critic}/10</b></span>}{i.reader&&<span>Readers <b>{i.reader}/10</b></span>}</div>
+ {series&&<LogIssue series={series} number={Number(i.url.split("/").at(-1))}/>}{i.critic&&<span>Critics <b>{i.critic}/10</b></span>}{i.reader&&<span>Readers <b>{i.reader}/10</b></span>}</div>
  {!i.previews.length&&!google&&<small>No public sample found for this issue.</small>}
  </div></div>
  {!!i.reviews.length&&<div className="review-grid">{i.reviews.map(r=><blockquote key={r.url}>

@@ -82,3 +82,18 @@
 .issue-actions .btn:first-child{margin-right:auto}.review-grid blockquote{padding:16px}
 .detail-actions{gap:7px}.detail-actions .btn{padding:0 10px;gap:6px}.preview-top{gap:6px;padding:8px 12px}
 }
+.personal-lists{display:flex;gap:22px;margin-top:19px}
+.personal-lists button{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700}
+.personal-lists button[aria-pressed=true],.personal-lists button:hover{color:var(--highlight)}
+.reading-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:23px 0 30px}
+.reading-stats>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 21px}
+.reading-stats strong{font:32px/1.2 var(--display);display:block;margin-bottom:5px;color:var(--highlight)}
+.reading-stats span{font-size:15px;color:var(--quiet)}
+.stepper input{width:64px}
+@media(max-width:660px){
+.reading-stats{grid-template-columns:1fr 1fr;gap:10px}.reading-stats>div{padding:12px}
+.series-copy .tracker{padding:12px}.stepper{gap:4px}.stepper input{width:52px}
+.stat-row{font-size:13px}
+}
+.logged{display:flex;align-items:center;gap:4px}
+.log-issue{font-size:14px;min-height:40px;padding-inline:13px}

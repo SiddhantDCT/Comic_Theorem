@@ -4,7 +4,8 @@ import { Grid } from '@/components/shelf'
 import { byId } from '@/lib/catalog'
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, BookOpen, Settings2 } from 'lucide-react'
+import {started,tracked} from '@/lib/reader'
+import {ArrowRight, BookOpen, Settings2 } from 'lucide-react'
 
 export default function Library() {
   const {
@@ -13,13 +14,21 @@ export default function Library() {
   } = useReader()
   const [tab, setTab] = useState(0)
   const [sort, setSort] = useState('recent')
+  const saved=items.filter(tracked)
   const groups = [
     items,
-    items.filter((i) => !i.done && !i.progress),
-    items.filter((i) => !i.done && i.progress),
-    items.filter((i) => i.done),
+    saved.filter(i=>!i.done&&!started(i)),
+    saved.filter(i=>!i.done&&started(i)),
+    saved.filter(i=>i.done),
+    items.filter(i=>i.wishlist),
+    items.filter(i=>i.bucket),
   ]
   const selected = groups[tab].slice()
+  const amount=(unit:string)=>saved.reduce((n,e)=>n+(byId.get(e.id)?.unit===unit?e.progress:0),0)
+  const chapters=saved.reduce((n,e)=>n+Math.floor(e.chapter||0),0)
+  const rated=saved.filter(e=>e.rating)
+  const average=rated.length?(rated.reduce((n,e)=>n+e.rating,0)/rated.length).toFixed(1)+'/5':'—'
+  
   if (sort === 'rating') selected.sort((a, b) => b.rating - a.rating)
   if (sort === 'title') selected.sort((a, b) => byId.get(a.id)!.title.localeCompare(byId.get(b.id)!.title))
   return (
@@ -33,9 +42,10 @@ export default function Library() {
       <p className="sub">
         {name} · {groups[2].length} in progress · {groups[3].length} completed
       </p>
+      {!!items.length&&<div className="reading-stats">{[[amount('issue'),'Issues read'],[amount('volume'),'Volumes read'],[chapters,'Chapters logged'],[average,'Average rating']].map(([n,label])=><div key={label}><strong>{n}</strong><span>{label}</span></div>)}</div>}
       {!!items.length && (
         <div className="tabs">
-          {['All', 'Want to read', 'Reading', 'Completed'].map((t, i) => (
+          {['All', 'Plan to read', 'Reading', 'Completed','Wishlist','Bucket list'].map((t, i) => (
             <button key={t} aria-pressed={i === tab} onClick={() => setTab(i)}>
               {t} ({groups[i].length})
             </button>
@@ -47,6 +57,8 @@ export default function Library() {
           </select>
         </div>
       )}
+      {tab===4&&<p className="sub">Books you’d like to own. Open a title to check available editions and prices.</p>}
+      {tab===5&&<p className="sub">Stories you want to read at least once. Finished titles stay here until you remove the flag.</p>}
       {selected.length ? (
         <Grid comics={selected.map((i) => byId.get(i.id)!)} progress />
       ) : (
@@ -55,7 +67,7 @@ export default function Library() {
           <h2>{items.length ? 'No titles here yet' : 'Start your library'}</h2>
           <p>
             {items.length
-              ? 'Update your reading progress from any saved title.'
+              ? 'Open a series to change your progress or add it to a list.'
               : 'Save your first series to track progress and get recommendations.'}
           </p>
           <Link href={items.length ? '/' : '/browse'} className="btn primary">

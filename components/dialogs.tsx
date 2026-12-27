@@ -52,80 +52,61 @@ export function Modal({
   )
 }
 
+function Stepper({current,max,chapter=false,busy,change}:{current:number,max?:number|null,chapter?:boolean,busy:boolean,change:(n:number)=>void}){
+ const [value,setValue]=useState(String(current))
+ const cap=max||(chapter?99999:9999)
+ useEffect(()=>{setValue(String(current))},[current,busy])
+ const label=chapter?'chapter':'progress'
+ function commit(n:number){
+  const next=Math.max(0,Math.min(cap,Math.round(n*10)/10))
+  setValue(String(next))
+  if(next!==current)change(next)
+ }
+ return <div className="stepper">
+ <button className="icon" aria-label={'Decrease '+label} disabled={!current||busy} onClick={()=>commit(Math.ceil(current)-1)}><Minus size={16}/></button>
+ <input aria-label={chapter?'Last chapter read':'Reading progress'} inputMode={chapter?'decimal':'numeric'} disabled={busy} value={value}
+ onFocus={e=>e.target.select()} onChange={e=>{if((chapter?/^\d{0,5}(\.\d?)?$/:/^\d{0,4}$/).test(e.target.value))setValue(e.target.value)}}
+ onBlur={()=>commit(Number(value)||0)} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur()}}/>
+ {max&&<span>/ {max}</span>}
+ <button className="icon" aria-label={'Increase '+label} disabled={current>=cap||busy} onClick={()=>commit(Math.floor(current)+1)}><Plus size={16}/></button>
+ </div>
+}
+
 export function Tracker({ c, item }: { c: Comic; item: Entry }) {
   const { update, busy } = useReader()
-  const [value, setValue] = useState(String(item.progress))
   const [error, setError] = useState(false)
-  const limit = c.total || 9999
-  useEffect(() => {
-    setValue(String(item.progress))
-  }, [item.progress])
   async function write(entry: Entry) {
     const ok = await update({ action: 'save', entry })
     setError(!ok)
-    if (!ok) setValue(String(item.progress))
   }
-  function progress(n: number) {
-    const next = Math.max(0, Math.min(limit, Math.floor(n)))
-    setValue(String(next))
-    if (next !== item.progress) void write({ ...item, progress: next, done: next === c.total })
+  function setProgress(key:'chapter'|'progress',n:number){
+   const complete=n===(key==='chapter'?c.chapters:c.total)
+   const entry={...item,[key]:n,done:complete}
+   if(c.total){
+    if(complete)entry.progress=c.total
+    else if(key==='chapter'&&entry.progress===c.total)entry.progress=0
+   }
+   if(c.chapters&&key==='progress'&&n!==c.total&&entry.chapter===c.chapters)entry.chapter=0
+   void write(entry)
+  }
+  function finish(){
+    const entry={...item,done:!item.done}
+    if(c.total)entry.progress=item.done?c.total-1:c.total
+    if(c.chapters)entry.chapter=item.done?c.chapters-1:c.chapters
+    void write(entry)
   }
   return (
     <div className="tracker">
       <div className="stat-row">
-        <b>{item.done ? 'Completed' : item.progress ? 'Reading' : 'Want to read'}</b>
-        <button
-          className="done-link"
-          disabled={busy}
-          onClick={() =>
-            write({
-              ...item,
-              done: !item.done,
-              progress: c.total ? (item.done ? c.total - 1 : c.total) : item.progress,
-            })
-          }
-        >
-          {item.done ? 'Reopen' : 'Mark complete'}
-        </button>
+        <b>{item.done ? 'Completed' : item.progress||item.chapter ? 'Reading' : 'Plan to read'}</b>
+        <button className="done-link" disabled={busy} onClick={finish}>{item.done?'Reopen':'Mark complete'}</button>
       </div>
-      {c.total && <progress max={c.total} value={item.progress} aria-label="Reading progress" />}
+      {c.chapters&&item.chapter?<progress max={c.chapters} value={item.chapter} aria-label="Chapter progress"/>:c.total?<progress max={c.total} value={item.progress} aria-label="Reading progress"/>:null}
+      {c.format==='Manga'&&<div className="stat-row"><span>Last chapter read</span>
+       <Stepper current={item.chapter||0} max={c.chapters} busy={busy} chapter change={n=>setProgress('chapter',n)}/></div>}
       <div className="stat-row">
-        <span>{c.unit === 'issue' ? 'Issues' : 'Volumes'} read</span>
-        <div className="stepper">
-          <button
-            className="icon"
-            title="Decrease progress"
-            aria-label="Decrease progress"
-            disabled={!item.progress || busy}
-            onClick={() => progress(item.progress - 1)}
-          >
-            <Minus size={16} />
-          </button>
-          <input
-            aria-label="Reading progress"
-            inputMode="numeric"
-            disabled={busy}
-            value={value}
-            onFocus={(e) => e.target.select()}
-            onChange={(e) => {
-              if (/^\d{0,4}$/.test(e.target.value)) setValue(e.target.value)
-            }}
-            onBlur={() => progress(Number(value))}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') e.currentTarget.blur()
-            }}
-          />
-          {c.total && <span>/ {c.total}</span>}
-          <button
-            className="icon"
-            title="Increase progress"
-            aria-label="Increase progress"
-            disabled={item.progress >= limit || busy}
-            onClick={() => progress(item.progress + 1)}
-          >
-            <Plus size={16} />
-          </button>
-        </div>
+        <span>{c.unit==='issue'?'Issues':'Volumes'} read</span>
+        <Stepper current={item.progress} max={c.total} busy={busy} change={n=>setProgress('progress',n)}/>
       </div>
       <div className="stat-row">
         <span>Your rating</span>

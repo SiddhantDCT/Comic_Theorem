@@ -19,11 +19,12 @@ import { useRef, useState } from 'react'
 import { collections, select, type Comic } from '@/lib/catalog'
 import { recommendations } from '@/lib/discovery'
 import { useReader } from './reader'
+import {tracked} from '@/lib/reader'
 import { byId } from '@/lib/catalog'
 
 export function Save({ id, small = false }: { id: string; small?: boolean }) {
   const { reader, toggle, busy } = useReader()
-  const saved = reader.items.some((e) => e.id === id)
+  const saved = reader.items.some((e) => e.id === id && tracked(e))
   const label = saved ? 'Remove from library' : 'Add to library'
   return (
     <button
@@ -120,7 +121,11 @@ export function Cover({ comic: c, progress = false }: { comic: Comic; progress?:
           <span className="progress">
             {item.done
               ? 'Completed'
-              : item.progress
+              : item.chapter
+                 ? 'Ch. '+item.chapter+(item.progress?' · Vol. '+item.progress:'')
+                 : !tracked(item)
+                 ? [item.wishlist?'Wishlist':'',item.bucket?'Bucket list':''].filter(Boolean).join(' · ')
+                 : item.progress
                 ? (c.unit === 'issue' ? 'Issue ' : 'Vol. ') + item.progress + (c.total ? ' / ' + c.total : '')
                 : 'Want to read'}
             {!!item.rating && (

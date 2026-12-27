@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { type Reader, type Change, newEntry, guest } from '@/lib/reader'
+import { type Reader, type Change, toggleList, guest } from '@/lib/reader'
 import { CheckCircle2, CircleAlert } from 'lucide-react'
 
 import {watchUser} from '@/lib/firebase-client'
@@ -106,8 +106,8 @@ export function ReaderProvider({ initial, children }: { initial: Reader; childre
     }
   }
   function toggle(id: string) {
-    if (reader.items.some((e) => e.id === id)) void update({ action: 'remove', id }, 'Removed from library')
-    else void update({ action: 'save', entry: newEntry(id) }, 'Added to library')
+    const change=toggleList(reader.items.find(e=>e.id===id),id,'shelved')
+    void update(change,change.action==='save'&&change.entry.shelved?'Added to library':'Removed from library')
   }
   function openSeries(id:string,replace=false){
   const url='/series/'+encodeURIComponent(id)
