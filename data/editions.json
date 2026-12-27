@@ -1,0 +1,1023 @@
+[
+  {
+    "id": "absolute-batman",
+    "title": "Absolute Batman",
+    "creator": "Scott Snyder & Nick Dragotta",
+    "year": 2024,
+    "publisher": "DC",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Action",
+      "Crime"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/absolute-batman-(2024)"
+  },
+  {
+    "id": "chainsaw-man",
+    "title": "Chainsaw Man",
+    "creator": "Tatsuki Fujimoto",
+    "year": 2018,
+    "publisher": "VIZ",
+    "total": null,
+    "genres": [
+      "Horror",
+      "Action",
+      "Fantasy"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/a77742b1-befd-49a4-bff5-1ad4e6b0ef7b"
+  },
+  {
+    "id": "ultimate-spider-man",
+    "title": "Ultimate Spider-Man",
+    "creator": "Jonathan Hickman & Marco Checchetto",
+    "year": 2024,
+    "publisher": "Marvel",
+    "total": 24,
+    "genres": [
+      "Superhero",
+      "Action",
+      "Drama"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/ultimate-spider-man-(2024)"
+  },
+  {
+    "id": "one-piece",
+    "title": "One Piece",
+    "creator": "Eiichiro Oda",
+    "year": 1997,
+    "publisher": "VIZ",
+    "total": null,
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Action"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/a1c7c817-4e59-43b7-9365-09675a149a6f"
+  },
+  {
+    "id": "daredevil",
+    "title": "Daredevil",
+    "creator": "Saladin Ahmed & Aaron Kuder",
+    "year": 2023,
+    "publisher": "Marvel",
+    "total": 25,
+    "genres": [
+      "Superhero",
+      "Crime",
+      "Drama"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/daredevil-(2023)"
+  },
+  {
+    "id": "invincible",
+    "title": "Invincible",
+    "creator": "Robert Kirkman & Cory Walker",
+    "year": 2003,
+    "publisher": "Image",
+    "total": 144,
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Action"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/invincible"
+  },
+  {
+    "id": "berserk",
+    "title": "Berserk",
+    "creator": "Kentaro Miura",
+    "year": 1989,
+    "publisher": "Dark Horse",
+    "total": null,
+    "genres": [
+      "Fantasy",
+      "Horror",
+      "Action"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/801513ba-a712-498c-8f57-cae55b38cc92"
+  },
+  {
+    "id": "wonder-woman",
+    "title": "Absolute Wonder Woman",
+    "creator": "Kelly Thompson & Hayden Sherman",
+    "year": 2024,
+    "publisher": "DC",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Fantasy",
+      "Adventure"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/absolute-wonder-woman-(2024)"
+  },
+  {
+    "id": "jujutsu-kaisen",
+    "title": "Jujutsu Kaisen",
+    "creator": "Gege Akutami",
+    "year": 2018,
+    "publisher": "VIZ",
+    "total": 30,
+    "genres": [
+      "Fantasy",
+      "Horror",
+      "Action"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/c52b2ce3-7f95-469c-96b0-479524fb7a1a"
+  },
+  {
+    "id": "saga",
+    "title": "Saga",
+    "creator": "Brian K. Vaughan & Fiona Staples",
+    "year": 2012,
+    "publisher": "Image",
+    "total": null,
+    "genres": [
+      "Sci-Fi",
+      "Fantasy",
+      "Drama"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/saga"
+  },
+  {
+    "id": "batman",
+    "title": "Batman",
+    "creator": "Matt Fraction & Jorge Jiménez",
+    "year": 2025,
+    "publisher": "DC",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Crime",
+      "Mystery"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/batman-(2025)"
+  },
+  {
+    "id": "dandadan",
+    "title": "Dandadan",
+    "creator": "Yukinobu Tatsu",
+    "year": 2021,
+    "publisher": "VIZ",
+    "total": null,
+    "genres": [
+      "Sci-Fi",
+      "Horror",
+      "Comedy"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/68112dc1-2b80-4f20-beb8-2f2a8716a430"
+  },
+  {
+    "id": "vagabond",
+    "title": "Vagabond",
+    "creator": "Takehiko Inoue",
+    "year": 1998,
+    "publisher": "VIZ",
+    "total": 37,
+    "genres": [
+      "Historical",
+      "Action",
+      "Drama"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/d1a9fdeb-f713-407f-960c-8326b586e6fd"
+  },
+  {
+    "id": "vinland-saga",
+    "title": "Vinland Saga",
+    "creator": "Makoto Yukimura",
+    "year": 2005,
+    "publisher": "Kodansha",
+    "total": 29,
+    "genres": [
+      "Historical",
+      "Adventure",
+      "Drama"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/5d1fc77e-706a-4fc5-bea8-486c9be0145d"
+  },
+  {
+    "id": "akira",
+    "title": "Akira",
+    "creator": "Katsuhiro Otomo",
+    "year": 1982,
+    "publisher": "Kodansha",
+    "total": 6,
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Thriller"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/175cf215-2122-4656-9fac-37ac092438af"
+  },
+  {
+    "id": "paper-girls",
+    "title": "Paper Girls",
+    "creator": "Brian K. Vaughan & Cliff Chiang",
+    "year": 2015,
+    "publisher": "Image",
+    "total": 30,
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Mystery"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/paper-girls"
+  },
+  {
+    "id": "superman",
+    "title": "Absolute Superman",
+    "creator": "Jason Aaron & Rafa Sandoval",
+    "year": 2024,
+    "publisher": "DC",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Action"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/absolute-superman-(2024)"
+  },
+  {
+    "id": "death-note",
+    "title": "Death Note",
+    "creator": "Tsugumi Ohba & Takeshi Obata",
+    "year": 2003,
+    "publisher": "VIZ",
+    "total": 12,
+    "genres": [
+      "Thriller",
+      "Crime",
+      "Mystery"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/75ee72ab-c6bf-4b87-badd-de839156934c"
+  },
+  {
+    "id": "watchmen",
+    "title": "Watchmen",
+    "creator": "Alan Moore & Dave Gibbons",
+    "year": 1986,
+    "publisher": "DC",
+    "total": 12,
+    "genres": [
+      "Superhero",
+      "Mystery",
+      "Sci-Fi"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/watchmen"
+  },
+  {
+    "id": "blue-lock",
+    "title": "Blue Lock",
+    "creator": "Muneyuki Kaneshiro & Yusuke Nomura",
+    "year": 2018,
+    "publisher": "Kodansha",
+    "total": null,
+    "genres": [
+      "Sports",
+      "Drama"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/4141c5dc-c525-4df5-afd7-cc7d192a832f"
+  },
+  {
+    "id": "spawn",
+    "title": "Spawn",
+    "creator": "Todd McFarlane",
+    "year": 1992,
+    "publisher": "Image",
+    "total": null,
+    "genres": [
+      "Horror",
+      "Superhero",
+      "Fantasy"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/spawn"
+  },
+  {
+    "id": "supergirl",
+    "title": "Supergirl: Woman of Tomorrow",
+    "creator": "Tom King & Bilquis Evely",
+    "year": 2021,
+    "publisher": "DC",
+    "total": 8,
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/supergirl-woman-of-tomorrow"
+  },
+  {
+    "id": "attack-on-titan",
+    "title": "Attack on Titan",
+    "creator": "Hajime Isayama",
+    "year": 2009,
+    "publisher": "Kodansha",
+    "total": 34,
+    "genres": [
+      "Fantasy",
+      "Horror",
+      "Action"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/304ceac3-8cdb-4fe7-acf7-2b6ff7a60613"
+  },
+  {
+    "id": "moon-knight",
+    "title": "Moon Knight: Fist of Khonshu",
+    "creator": "Jed MacKay & Alessandro Cappuccio",
+    "year": 2024,
+    "publisher": "Marvel",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Horror",
+      "Crime"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/moon-knight-fist-of-khonshu-(2024)"
+  },
+  {
+    "id": "frieren",
+    "title": "Frieren: Beyond Journey’s End",
+    "creator": "Kanehito Yamada & Tsukasa Abe",
+    "year": 2020,
+    "publisher": "VIZ",
+    "total": null,
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Drama"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/b0b721ff-c388-4486-aa0f-c2b0bb321512"
+  },
+  {
+    "id": "hellboy",
+    "title": "Hellboy: Seed of Destruction",
+    "creator": "Mike Mignola & John Byrne",
+    "year": 1994,
+    "publisher": "Dark Horse",
+    "total": 4,
+    "genres": [
+      "Horror",
+      "Fantasy",
+      "Mystery"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://openlibrary.org/works/OL5973388W"
+  },
+  {
+    "id": "monster",
+    "title": "Monster",
+    "creator": "Naoki Urasawa",
+    "year": 1994,
+    "publisher": "VIZ",
+    "total": 18,
+    "genres": [
+      "Mystery",
+      "Thriller",
+      "Crime"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/d9e30523-9d65-469e-92a2-302995770950"
+  },
+  {
+    "id": "20th-century-boys",
+    "title": "20th Century Boys",
+    "creator": "Naoki Urasawa",
+    "year": 1999,
+    "publisher": "VIZ",
+    "total": 22,
+    "genres": [
+      "Mystery",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/ad06790a-01e3-400c-a449-0ec152d6756a"
+  },
+  {
+    "id": "batman-year-one",
+    "title": "Batman: Year One",
+    "creator": "Frank Miller & David Mazzucchelli",
+    "year": 1987,
+    "publisher": "DC",
+    "total": 4,
+    "genres": [
+      "Superhero",
+      "Crime",
+      "Drama"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://prhcomics.com/book/?isbn=9781401207526"
+  },
+  {
+    "id": "amazing-spider-man",
+    "title": "The Amazing Spider-Man",
+    "creator": "Joe Kelly & Pepe Larraz",
+    "year": 2025,
+    "publisher": "Marvel",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Action",
+      "Comedy"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/amazing-spider-man-(2025)"
+  },
+  {
+    "id": "one-punch-man",
+    "title": "One-Punch Man",
+    "creator": "ONE & Yusuke Murata",
+    "year": 2012,
+    "publisher": "VIZ",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Comedy",
+      "Action"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/d8a959f7-648e-4c8d-8f23-f1f3f8e129f3"
+  },
+  {
+    "id": "spy-family",
+    "title": "Spy × Family",
+    "creator": "Tatsuya Endo",
+    "year": 2019,
+    "publisher": "VIZ",
+    "total": null,
+    "genres": [
+      "Comedy",
+      "Action",
+      "Drama"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/6b958848-c885-4735-9201-12ee77abcb3c"
+  },
+  {
+    "id": "naruto",
+    "title": "Naruto",
+    "creator": "Masashi Kishimoto",
+    "year": 1999,
+    "publisher": "VIZ",
+    "total": 72,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/6b1eb93e-473a-4ab3-9922-1a66d2a29a4a"
+  },
+  {
+    "id": "walking-dead",
+    "title": "The Walking Dead",
+    "creator": "Robert Kirkman & Tony Moore",
+    "year": 2003,
+    "publisher": "Image",
+    "total": 193,
+    "genres": [
+      "Horror",
+      "Drama",
+      "Thriller"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/the-walking-dead"
+  },
+  {
+    "id": "x-men",
+    "title": "X-Men",
+    "creator": "Jed MacKay & Ryan Stegman",
+    "year": 2024,
+    "publisher": "Marvel",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Action"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/x-men-(2024)"
+  },
+  {
+    "id": "the-power-fantasy",
+    "title": "The Power Fantasy",
+    "creator": "Kieron Gillen & Caspar Wijngaard",
+    "year": 2024,
+    "publisher": "Image",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/the-power-fantasy-(2024)"
+  },
+  {
+    "id": "sandman",
+    "title": "The Sandman",
+    "creator": "Neil Gaiman & Sam Kieth",
+    "year": 1989,
+    "publisher": "DC",
+    "total": 75,
+    "genres": [
+      "Fantasy",
+      "Horror",
+      "Drama"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://openlibrary.org/works/OL9200964W"
+  },
+  {
+    "id": "goodnight-punpun",
+    "title": "Goodnight Punpun",
+    "creator": "Inio Asano",
+    "year": 2007,
+    "publisher": "VIZ",
+    "total": 13,
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/4301d363-ee02-43f4-ae24-4cbf29a74830"
+  },
+  {
+    "id": "maus",
+    "title": "Maus",
+    "creator": "Art Spiegelman",
+    "year": 1980,
+    "publisher": "Pantheon",
+    "total": 2,
+    "genres": [
+      "Historical",
+      "Drama"
+    ],
+    "format": "Graphic novel",
+    "unit": "volume",
+    "source": "https://openlibrary.org/works/OL2056818W"
+  },
+  {
+    "id": "v-for-vendetta",
+    "title": "V for Vendetta",
+    "creator": "Alan Moore & David Lloyd",
+    "year": 1982,
+    "publisher": "DC",
+    "total": 10,
+    "genres": [
+      "Sci-Fi",
+      "Thriller",
+      "Crime"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://openlibrary.org/works/OL2897797W"
+  },
+  {
+    "id": "slam-dunk",
+    "title": "Slam Dunk",
+    "creator": "Takehiko Inoue",
+    "year": 1990,
+    "publisher": "VIZ",
+    "total": 31,
+    "genres": [
+      "Sports",
+      "Comedy",
+      "Drama"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/319df2e2-e6a6-4e3a-a31c-68539c140a84"
+  },
+  {
+    "id": "sakamoto-days",
+    "title": "Sakamoto Days",
+    "creator": "Yuto Suzuki",
+    "year": 2020,
+    "publisher": "VIZ",
+    "total": null,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Crime"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/9d9b04ad-9a83-49f4-8ae4-a9a3780fe9c0"
+  },
+  {
+    "id": "demon-slayer",
+    "title": "Demon Slayer: Kimetsu no Yaiba",
+    "creator": "Koyoharu Gotouge",
+    "year": 2016,
+    "publisher": "VIZ",
+    "total": 23,
+    "genres": [
+      "Fantasy",
+      "Action",
+      "Horror"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/789642f8-ca89-4e4e-8f7b-eee4d17ea08b"
+  },
+  {
+    "id": "tokyo-ghoul",
+    "title": "Tokyo Ghoul",
+    "creator": "Sui Ishida",
+    "year": 2011,
+    "publisher": "VIZ",
+    "total": 14,
+    "genres": [
+      "Horror",
+      "Fantasy",
+      "Drama"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/6a1d1cb1-ecd5-40d9-89ff-9d88e40b136b"
+  },
+  {
+    "id": "monstress",
+    "title": "Monstress",
+    "creator": "Marjorie Liu & Sana Takeda",
+    "year": 2015,
+    "publisher": "Image",
+    "total": null,
+    "genres": [
+      "Fantasy",
+      "Horror",
+      "Adventure"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://openlibrary.org/works/OL20033584W"
+  },
+  {
+    "id": "department-of-truth",
+    "title": "The Department of Truth",
+    "creator": "James Tynion IV & Martin Simmonds",
+    "year": 2020,
+    "publisher": "Image",
+    "total": null,
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://imagecomics.com/comics/series/the-department-of-truth"
+  },
+  {
+    "id": "something-is-killing-the-children",
+    "title": "Something Is Killing the Children",
+    "creator": "James Tynion IV & Werther Dell’Edera",
+    "year": 2019,
+    "publisher": "BOOM! Studios",
+    "total": null,
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://openlibrary.org/works/OL21668748W"
+  },
+  {
+    "id": "dark-knight-returns",
+    "title": "The Dark Knight Returns",
+    "creator": "Frank Miller & Klaus Janson",
+    "year": 1986,
+    "publisher": "DC",
+    "total": 4,
+    "genres": [
+      "Superhero",
+      "Crime",
+      "Thriller"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/batman-the-dark-knight-returns"
+  },
+  {
+    "id": "bleach",
+    "title": "Bleach",
+    "creator": "Tite Kubo",
+    "year": 2001,
+    "publisher": "VIZ",
+    "total": 74,
+    "genres": [
+      "Fantasy",
+      "Action",
+      "Adventure"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/239d6260-d71f-43b0-afff-074e3619e3de"
+  },
+  {
+    "id": "hunter-x-hunter",
+    "title": "Hunter × Hunter",
+    "creator": "Yoshihiro Togashi",
+    "year": 1998,
+    "publisher": "VIZ",
+    "total": null,
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Action"
+    ],
+    "format": "Manga",
+    "unit": "volume",
+    "source": "https://mangadex.org/title/db692d58-4b13-4174-ae8c-30c515c0689c"
+  },
+  {
+    "id": "transformers",
+    "title": "Transformers",
+    "creator": "Daniel Warren Johnson",
+    "year": 2023,
+    "publisher": "Image",
+    "total": null,
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Adventure"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/transformers-(2023)"
+  },
+  {
+    "id": "void-rivals",
+    "title": "Void Rivals",
+    "creator": "Robert Kirkman & Lorenzo De Felici",
+    "year": 2023,
+    "publisher": "Image",
+    "total": null,
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Mystery"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/void-rivals-(2023)"
+  },
+  {
+    "id": "nightwing",
+    "title": "Nightwing",
+    "creator": "Tim Seeley & Javier Fernández",
+    "year": 2016,
+    "publisher": "DC",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Crime",
+      "Action"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/nightwing-(2016)"
+  },
+  {
+    "id": "flash",
+    "title": "Absolute Flash",
+    "creator": "Jeff Lemire & Nick Robles",
+    "year": 2025,
+    "publisher": "DC",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Action"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/absolute-flash-(2025)"
+  },
+  {
+    "id": "green-lantern",
+    "title": "Green Lantern",
+    "creator": "Jeremy Adams & Xermánico",
+    "year": 2023,
+    "publisher": "DC",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/green-lantern-(2023)"
+  },
+  {
+    "id": "black-panther",
+    "title": "Ultimate Black Panther",
+    "creator": "Bryan Hill & Stefano Caselli",
+    "year": 2024,
+    "publisher": "Marvel",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Action",
+      "Drama"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/ultimate-black-panther-(2024)"
+  },
+  {
+    "id": "captain-america",
+    "title": "Captain America",
+    "creator": "J. Michael Straczynski & Jesús Saiz",
+    "year": 2023,
+    "publisher": "Marvel",
+    "total": 16,
+    "genres": [
+      "Superhero",
+      "Historical",
+      "Action"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/captain-america-(2023)"
+  },
+  {
+    "id": "doctor-strange",
+    "title": "Doctor Strange",
+    "creator": "Jed MacKay & Pasqual Ferry",
+    "year": 2023,
+    "publisher": "Marvel",
+    "total": 18,
+    "genres": [
+      "Superhero",
+      "Fantasy",
+      "Mystery"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/doctor-strange-(2023)"
+  },
+  {
+    "id": "fantastic-four",
+    "title": "Fantastic Four",
+    "creator": "Ryan North & Iban Coello",
+    "year": 2022,
+    "publisher": "Marvel",
+    "total": 33,
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/fantastic-four-(2022)"
+  },
+  {
+    "id": "hulk",
+    "title": "The Incredible Hulk",
+    "creator": "Phillip Kennedy Johnson & Nic Klein",
+    "year": 2023,
+    "publisher": "Marvel",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Horror",
+      "Action"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/incredible-hulk-(2023)"
+  },
+  {
+    "id": "iron-man",
+    "title": "Iron Man",
+    "creator": "Spencer Ackerman & Julius Ohta",
+    "year": 2024,
+    "publisher": "Marvel",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Action"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/iron-man-(2024)"
+  },
+  {
+    "id": "spider-gwen",
+    "title": "Spider-Gwen: The Ghost-Spider",
+    "creator": "Stephanie Phillips & Chris Campana",
+    "year": 2024,
+    "publisher": "Marvel",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Action",
+      "Drama"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/spider-gwen-the-ghost-spider-(2024)"
+  },
+  {
+    "id": "thor",
+    "title": "The Immortal Thor",
+    "creator": "Al Ewing & Martín Cóccolo",
+    "year": 2023,
+    "publisher": "Marvel",
+    "total": 25,
+    "genres": [
+      "Superhero",
+      "Fantasy",
+      "Adventure"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/immortal-thor-(2023)"
+  },
+  {
+    "id": "wolverine",
+    "title": "Wolverine",
+    "creator": "Saladin Ahmed & Martín Cóccolo",
+    "year": 2024,
+    "publisher": "Marvel",
+    "total": null,
+    "genres": [
+      "Superhero",
+      "Action",
+      "Drama"
+    ],
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/wolverine-(2024)"
+  }
+]

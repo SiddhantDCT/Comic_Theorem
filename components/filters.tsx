@@ -53,6 +53,7 @@ export function FilterBar({ filters }: { filters: Filters }) {
         onChange={(e) => apply({ sort: e.target.value })}
       >
         <option value="">Recommended</option>
+        <option value="score">Top rated</option>
         <option value="newest">Newest first</option>
         <option value="oldest">Oldest first</option>
         <option value="title">Title A–Z</option>

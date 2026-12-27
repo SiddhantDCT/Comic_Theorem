@@ -1,7 +1,8 @@
+import {currentCatalog} from '@/lib/live'
 import { weekly } from '@/lib/discovery'
-export function GET(request: Request) {
+export async function GET(request: Request) {
   const base = new URL(request.url).origin
-  const { start, picks } = weekly()
+  const { start, picks } = weekly(new Date(),(await currentCatalog()).books)
   const items = picks.map(
     (c) => `<item><title><![CDATA[${c.title}]]></title><link>${base}/?series=${c.id}</link>
   <description><![CDATA[${c.creator} — ${c.description}]]></description>

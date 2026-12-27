@@ -1,3 +1,4 @@
+import {currentCatalog} from '@/lib/live'
 import { search, type Filters } from '@/lib/discovery'
 import { FilterBar } from '@/components/filters'
 import { Grid } from '@/components/shelf'
@@ -14,7 +15,7 @@ export default async function Browse({
     const val = params[key]
     if (typeof val === 'string' && val) filters[key] = val.slice(0, 100)
   }
-  const results = search(filters)
+  const results = search(filters,(await currentCatalog()).books)
   return (
     <>
       <h1 className="heading">Browse</h1>

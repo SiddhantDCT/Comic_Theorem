@@ -1,15 +1,16 @@
+import {currentCatalog} from '@/lib/live'
 import { Hero, Lists, Shelf, ForYou } from '@/components/shelf'
-import { byId, trending } from '@/lib/catalog'
+import { byId, ranked } from '@/lib/catalog'
 import { weekly } from '@/lib/discovery'
 
-export default function Home() {
+export default async function Home() {
   return (
     <>
       <Hero />
-      <Shelf title="Trending now" comics={trending} kind="hot" href="/trending" />
+      <Shelf title="Trending now" comics={ranked((await currentCatalog()).books).slice(0,12)} kind="hot" href="/trending" />
       <ForYou />
       <Lists preview />
-      <Shelf title="Weekly picks" comics={weekly().picks} kind="calendar" href="/weekly" />
+      <Shelf title="Weekly picks" comics={weekly(new Date(),(await currentCatalog()).books).picks} kind="calendar" href="/weekly" />
     </>
   )
 }
