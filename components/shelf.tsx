@@ -1,0 +1,275 @@
+'use client'
+
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bookmark,
+  BookmarkCheck,
+  ChevronLeft,
+  ChevronRight,
+  Star,
+  CalendarDays,
+  LibraryBig,
+  Layers3,
+  Heart,
+} from 'lucide-react'
+import Link from 'next/link'
+import { useRef, useState } from 'react'
+import { collections, featured, select, type Comic } from '@/lib/catalog'
+import { recommendations } from '@/lib/discovery'
+import { useReader } from './reader'
+import { byId } from '@/lib/catalog'
+
+export function Save({ id, small = false }: { id: string; small?: boolean }) {
+  const { reader, toggle, busy } = useReader()
+  const saved = reader.items.some((e) => e.id === id)
+  const label = saved ? 'Remove from library' : 'Add to library'
+  return (
+    <button
+      className={(small ? 'quick-save' : 'btn save') + (saved ? ' saved' : '')}
+      aria-label={label + ' — ' + byId.get(id)?.title}
+      aria-pressed={saved}
+      title={label}
+      disabled={busy}
+      onClick={() => toggle(id)}
+    >
+      {saved ? <BookmarkCheck size={19} /> : <Bookmark size={18} strokeWidth={2.2} />}
+      {!small && (saved ? 'In library' : 'Add to library')}
+    </button>
+  )
+}
+
+export function Hero() {
+  const [index, setIndex] = useState(0)
+  const touch = useRef(0)
+  const { openSeries } = useReader()
+  const c = featured[index]
+  const step = (by: number) => setIndex((prev) => (prev + by + featured.length) % featured.length)
+  return (
+    <section
+      className={'hero slide-' + index}
+      aria-label="Featured series"
+      aria-roledescription="carousel"
+      onTouchStart={(e) => {
+        touch.current = e.touches[0].clientX
+      }}
+      onTouchEnd={(e) => {
+        const dx = e.changedTouches[0].clientX - touch.current
+        if (Math.abs(dx) > 60) step(dx > 0 ? -1 : 1)
+      }}
+    >
+      <div className="backdrop" aria-hidden="true">
+        {index === 0 && <img src="/art/musashi.webp" alt="" fetchPriority="high" />}
+      </div>
+      <div className="feature-copy" aria-live="polite">
+        <div className="sticker">
+          <Star size={14} fill="currentColor" strokeWidth={2.6} /> Spotlight
+        </div>
+        <h1>{index === 0 ? <img src="/art/title.webp" alt="Vagabond" fetchPriority="high" /> : c.title}</h1>
+        <div className="byline">
+          <span>{c.creator}</span>
+          <i />
+          {c.year}
+          <i />
+          {c.format}
+        </div>
+        <p>{c.description}</p>
+        <div className="action-row">
+          <button className="btn primary" onClick={() => openSeries(c.id)}>
+            View series <ArrowUpRight size={19} strokeWidth={2.5} />
+          </button>
+          <Save id={c.id} />
+        </div>
+      </div>
+      <div className="dots">
+        {featured.map((f, i) => (
+          <button
+            aria-label={'Show ' + f.title}
+            aria-pressed={i === index}
+            key={f.id}
+            onClick={() => setIndex(i)}
+          />
+        ))}
+      </div>
+      <div className="arrows">
+        <button className="round" aria-label="Previous spotlight" onClick={() => step(-1)}>
+          <ChevronLeft />
+        </button>
+        <button className="round" aria-label="Next spotlight" onClick={() => step(1)}>
+          <ChevronRight />
+        </button>
+      </div>
+    </section>
+  )
+}
+
+export function Cover({ comic: c, progress = false }: { comic: Comic; progress?: boolean }) {
+  const { openSeries, reader } = useReader()
+  const item = progress && reader.items.find((i) => i.id === c.id)
+  return (
+    <article className="comic">
+      <button onClick={() => openSeries(c.id)} className="cover-link">
+        <span className="cover">
+          <img src={'/covers/' + c.id + '.webp'} alt="" width="400" height="600" loading="lazy" />
+        </span>
+        <strong>{c.title}</strong>
+        <span className="credit">{c.creator}</span>
+        {item && (
+          <span className="progress">
+            {item.done
+              ? 'Completed'
+              : item.progress
+                ? (c.unit === 'issue' ? 'Issue ' : 'Vol. ') + item.progress + (c.total ? ' / ' + c.total : '')
+                : 'Want to read'}
+            {!!item.rating && (
+              <span>
+                <Star size={14} fill="#ffc522" />
+                {item.rating}
+              </span>
+            )}
+          </span>
+        )}
+      </button>
+      <Save id={c.id} small />
+    </article>
+  )
+}
+export function Grid({ comics, progress = false }: { comics: Comic[]; progress?: boolean }) {
+  return (
+    <div className="grid">
+      {comics.map((c) => (
+        <Cover key={c.id} comic={c} progress={progress} />
+      ))}
+    </div>
+  )
+}
+export function Fire() {
+  return (
+    <svg viewBox="0 0 36 42" aria-hidden="true" className="fire">
+      <path
+        d="M16 2C20 14 4 13 3 26C2 34 9 40 17 40C31 40 36 28 30 17C30 21 28 22 26 22C29 13 24 6 16 2Z"
+        fill="#ff5838"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M17 39C10 38 10 32 13 28C14 30 15 30 16 31C18 28 20 25 19 22C28 29 26 38 17 39Z"
+        fill="#ffce27"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+export function Shelf({
+  title,
+  comics,
+  href,
+  kind,
+}: {
+  title: string
+  comics: Comic[]
+  href?: string
+  kind: 'hot' | 'calendar' | 'heart' | 'book'
+}) {
+  const track = useRef<HTMLDivElement>(null)
+  function shift(direction: number) {
+    const el = track.current!
+    const end = el.scrollWidth - el.clientWidth
+    const step = el.children[1].getBoundingClientRect().x - el.children[0].getBoundingClientRect().x
+    const left =
+      direction < 0 && el.scrollLeft < 2
+        ? end
+        : direction > 0 && el.scrollLeft >= end - 2
+          ? 0
+          : el.scrollLeft + direction * step * Math.round(el.clientWidth / step)
+    el.scrollTo({
+      left,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }
+  return (
+    <section className="block">
+      <div className="section-bar">
+        <h2>
+          {kind === 'hot' ? (
+            <Fire />
+          ) : kind === 'calendar' ? (
+            <CalendarDays />
+          ) : kind === 'heart' ? (
+            <Heart />
+          ) : (
+            <LibraryBig />
+          )}
+          {title}
+        </h2>
+        {href && (
+          <Link className="see-all" href={href}>
+            View all <ArrowRight size={17} />
+          </Link>
+        )}
+        {comics.length > 6 && (
+          <div className="arrows rail-arrows">
+            <button className="round" aria-label={'Previous ' + title} onClick={() => shift(-1)}>
+              <ChevronLeft />
+            </button>
+            <button className="round" aria-label={'Next ' + title} onClick={() => shift(1)}>
+              <ChevronRight />
+            </button>
+          </div>
+        )}
+      </div>
+      <div className="rail" ref={track}>
+        {comics.map((c) => (
+          <Cover key={c.id} comic={c} />
+        ))}
+      </div>
+    </section>
+  )
+}
+export function ForYou() {
+  const { reader } = useReader()
+  const seeds = reader.items.filter((i) => !i.rating || i.rating > 2).map((i) => byId.get(i.id)!)
+  if (!seeds.length) return null
+  const picks = recommendations(seeds, new Set(reader.items.map((e) => e.id))).slice(0, 12)
+  if (!picks.length) return null
+  return <Shelf kind="heart" title="For you" comics={picks} />
+}
+export function Lists({ preview = false }: { preview?: boolean }) {
+  return (
+    <section className="block lists">
+      {preview && (
+        <div className="section-bar">
+          <h2>
+            <Layers3 />
+            Collections
+          </h2>
+          <Link className="see-all" href="/collections">
+            View all <ArrowRight size={17} />
+          </Link>
+        </div>
+      )}
+      <div className="list-grid">
+        {collections.slice(0, preview ? 3 : undefined).map((list, i) => (
+          <Link key={list.slug} className={'list color-' + i} href={'/collections?list=' + list.slug}>
+            <span>
+              <small>{list.ids.split(' ').length} titles</small>
+              <b>{list.title}</b>
+              <ArrowUpRight size={27} />
+            </span>
+            <span className="fan">
+              {select(list.ids)
+                .slice(0, 3)
+                .reverse()
+                .map((c) => (
+                  <img key={c.id} src={'/covers/' + c.id + '.webp'} alt="" loading="lazy" />
+                ))}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}

@@ -1,29 +1,36 @@
 import type { Metadata } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
-import { Analytics } from '@vercel/analytics/next'
-import GoogleSignInButton from './components/GoogleSignInButton';
+import { cookies } from 'next/headers'
+import '@fontsource-variable/dm-sans/wght.css'
+import '@fontsource/anton/latin-400.css'
+import '@fontsource/bangers/latin-400.css'
 import './globals.css'
-import Providers from './providers'
+import { cookieName, decode } from '@/lib/library'
+import { ReaderProvider } from '@/components/reader'
+import { Footer, Header } from '@/components/header'
+import { DialogLayer } from '@/components/dialogs'
 
 export const metadata: Metadata = {
-  title: 'Comic Theorem',
-  description: 'Created by SiddhantDCT',
-  generator: 'Siddhant Bhuyar',
+  title: { default: 'Comic Theorem — Discover comics & manga', template: '%s · Comic Theorem' },
+  description:
+    'Find your next comic or manga, explore handpicked collections and keep track of every volume in your library.',
+  alternates: { types: { 'application/rss+xml': '/feed.xml' } },
 }
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const reader = decode((await cookies()).get(cookieName)?.value)
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
-        <Providers>
-          {children}
-          <Analytics />
-        </Providers>
+    <html lang="en">
+      <body>
+        <ReaderProvider initial={reader}>
+          <a className="skip" href="#main">
+            Skip to content
+          </a>
+          <Header />
+          <main id="main" className="wrap">
+            {children}
+          </main>
+          <Footer />
+          <DialogLayer />
+        </ReaderProvider>
       </body>
     </html>
   )
