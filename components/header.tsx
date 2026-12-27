@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronDown, Menu, Rss, Search, X, Shuffle } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, Rss, Search, X, Shuffle, Zap, PenTool, Flame, Orbit } from 'lucide-react'
 import { catalog, type Comic } from '@/lib/catalog'
 import { useReader } from './reader'
 
@@ -31,12 +31,8 @@ export function Logo() {
   )
 }
 export function Avatar({ id }: { id: number }) {
-  return (
-    <span
-      className="avatar"
-      style={{ backgroundPosition: (id % 2 ? '100%' : '0') + ' ' + (id > 1 ? '100%' : '0') }}
-    />
-  )
+  const Icon=[Zap,PenTool,Flame,Orbit][id]||Zap
+  return <span className={'avatar avatar-'+id}><Icon size={21} strokeWidth={2.3}/></span>
 }
 const links = [
   ['Discover', '/'],
@@ -187,7 +183,7 @@ function QuickSearch() {
   )
 }
 export function Header() {
-  const { reader, setProfile, openSeries } = useReader()
+  const { reader, setProfile, openSeries,user,setAccount } = useReader()
   const pathname = usePathname()
   const [menu, setMenu] = useState(false)
   return (
@@ -227,7 +223,7 @@ export function Header() {
           >
             <Shuffle size={21} strokeWidth={2.3} />
           </button>
-          <button
+          {!user?<button className="btn primary sign-in" onClick={()=>{setMenu(false);setAccount(true)}}>Sign in</button>:<button
             className="profile"
             aria-label="Reader profile"
             onClick={() => {
@@ -237,7 +233,7 @@ export function Header() {
           >
             <Avatar id={reader.avatar} />
             <ChevronDown size={16} strokeWidth={2.4} />
-          </button>
+          </button>}
         </div>
       </div>
       {menu && <button className="menu-shade" aria-label="Close menu" onClick={() => setMenu(false)} />}

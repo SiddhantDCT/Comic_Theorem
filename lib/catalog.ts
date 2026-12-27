@@ -1,5 +1,3 @@
-// Print runs use issues for comics and original collected volumes for manga.
-// A null length means the run has no fixed limit in the tracker.
 type Row = [string, string, string, number, string, number | null, string, string]
 const rows: Row[] = [
   [

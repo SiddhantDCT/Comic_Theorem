@@ -42,7 +42,6 @@ export function search({ q = '', genre, publisher, format, sort }: Filters) {
   return results
 }
 
-// Weekly rotation is stable across sessions, changing Mondays at midnight UTC.
 export function weekly(date = new Date()) {
   const week = Math.floor((date.getTime() - Date.UTC(2024, 0, 1)) / 604800000)
   const start = new Date(Date.UTC(2024, 0, 1) + week * 604800000)

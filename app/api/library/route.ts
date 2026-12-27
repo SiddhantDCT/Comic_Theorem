@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { applyChange, cookieName, decode, encode, mutation } from '@/lib/library'
+import { applyChange, decode, encode, mutation } from '@/lib/library'
+import {identify} from '@/lib/account'
 const headers = { 'Cache-Control': 'private, no-store' }
-export function GET(req: NextRequest) {
-  return NextResponse.json(decode(req.cookies.get(cookieName)?.value), { headers })
+export async function GET(req: NextRequest) {
+  const account=await identify(req)
+  if(account instanceof NextResponse)return account
+  const data=req.cookies.get(account.cookie)?.value
+  const reader=decode(data)
+  return NextResponse.json(!data&&account.name?{...reader,name:account.name}:reader, { headers })
 }
 export async function PATCH(req: NextRequest) {
   const site = req.headers.get('sec-fetch-site')
@@ -12,19 +17,23 @@ export async function PATCH(req: NextRequest) {
   if (Number(req.headers.get('content-length')) > 16384) return new Response(null, { status: 413 })
   const body = await req.text()
   if (body.length > 16384) return new Response(null, { status: 413 })
-  let data: unknown
+  let payload: unknown
   try {
-    data = JSON.parse(body)
+    payload = JSON.parse(body)
   } catch {
     return NextResponse.json({ error: 'Invalid JSON.' }, { status: 400, headers })
   }
-  const change = mutation.safeParse(data)
+  const change = mutation.safeParse(payload)
   if (!change.success) return NextResponse.json({ error: 'Invalid reading data.' }, { status: 400, headers })
-  const reader = applyChange(decode(req.cookies.get(cookieName)?.value), change.data)
+  const account=await identify(req)
+  if(account instanceof NextResponse)return account
+  const data=req.cookies.get(account.cookie)?.value
+  const previous=decode(data)
+  const reader=applyChange(!data&&account.name?{...previous,name:account.name}:previous,change.data)
   const value = encode(reader)
   if (value.length > 3800) return new Response(null, { status: 413 })
   const response = NextResponse.json(reader, { headers })
-  response.cookies.set(cookieName, value, {
+  response.cookies.set(account.cookie, value, {
     maxAge: 31536000,
     sameSite: 'lax',
     httpOnly: true,

@@ -33,7 +33,6 @@ export function applyChange(prev: Reader, change: Change): Reader {
       return { ...prev, items: [change.entry, ...prev.items.filter((item) => item.id !== change.entry.id)] }
   }
 }
-// No authority or secrets in this cookie. Validate every read including restores.
 export function encode(reader: Reader) {
   return deflateRawSync(JSON.stringify(reader)).toString('base64url')
 }

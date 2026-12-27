@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { ArrowUpRight, Check, Download, Link2, Minus, Plus, Star, Upload, X } from 'lucide-react'
 import { useReader } from './reader'
+import { Account } from './account'
+import { logout,rename } from '@/lib/firebase-client'
 import { Avatar } from './header'
 import { Save } from './shelf'
 import { byId, type Comic } from '@/lib/catalog'
@@ -229,7 +231,7 @@ function Details({ c }: { c: Comic }) {
   )
 }
 function Profile() {
-  const { reader, update, busy, setProfile } = useReader()
+  const { reader, update, busy, setProfile,user,setAccount,notify } = useReader()
   const [name, setName] = useState(reader.name)
   const [avatar, setAvatar] = useState(reader.avatar)
   const [backup, setBackup] = useState<Reader | null>(null)
@@ -250,7 +252,8 @@ function Profile() {
   return (
     <Modal close={close} small>
       <h2 id="dialog-title">Reader profile</h2>
-      <p>Your library is saved in this browser. Export a backup to take it with you.</p>
+      <p>{user?<b className="user-email">{user.email}</b>:'Guest profile'} · Library saved in this browser</p>
+        {user?<button className="auth-link" onClick={async()=>{try{await logout();close();notify('Signed out')}catch{setError('Could not sign out. Try again.')}}}>Sign out</button>:<button className="auth-link" onClick={()=>{close();setAccount(true)}}>Sign in to your account</button>}
       <div className="profile-avatars">
         {[0, 1, 2, 3].map((n) => (
           <button
@@ -271,7 +274,10 @@ function Profile() {
         disabled={busy || !name.trim()}
         className="btn primary"
         onClick={async () => {
-          if (await update({ action: 'profile', avatar, name: name.trim() }, 'Profile updated')) close()
+          if (await update({ action: 'profile', avatar, name: name.trim() }, 'Profile updated')) {
+            if(user)try{await rename(name.trim())}catch{setError('Saved locally. Please sign in again to update your Firebase name.');return}
+            close()
+          }
           else setError('Couldn’t update your profile.')
         }}
       >
@@ -333,7 +339,8 @@ function Profile() {
   )
 }
 export function DialogLayer() {
-  const { profile } = useReader()
+  const { profile,account,setAccount } = useReader()
   const c = byId.get(useSearchParams().get('series') || '')
+  if(account)return <Modal close={()=>setAccount(false)} small><Account/></Modal>
   return profile ? <Profile /> : c ? <Details key={c.id} c={c} /> : null
 }

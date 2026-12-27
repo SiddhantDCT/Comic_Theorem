@@ -1,6 +1,7 @@
-/** @type {import('next').NextConfig} */
 const config = {
   poweredByHeader: false,
+  agentRules: false,
+  experimental: {agentUpgrade:false},
   devIndicators: false,
   ...(process.env.CODEX_PREVIEW_HOST && { allowedDevOrigins: [process.env.CODEX_PREVIEW_HOST] }),
   async headers() {

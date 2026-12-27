@@ -304,7 +304,7 @@ kbd {
   display: block;
   border-radius: 50%;
   border: 1.7px solid var(--ink);
-  background: #ffce00 url('/art/readers.webp') 0 0/200% 200%;
+  background: #ffce00;
   width: 42px;
   height: 42px;
   flex: none;
@@ -393,7 +393,6 @@ footer a {
   gap: 7px;
 }
 
-/* Spotlight */
 .hero {
   width: 100%;
   border: 2px solid;
@@ -589,7 +588,6 @@ footer a {
   line-height: 1.42;
 }
 
-/* Shelves */
 .block {
   margin-top: clamp(40px, 3.5vw, 60px);
 }
@@ -837,7 +835,6 @@ footer a:not(.brand):hover {
   transform: translate(-5%, -4%) rotate(-14deg);
 }
 
-/* Catalog and reader */
 .heading {
   font-size: clamp(40px, 4vw, 60px);
   margin-top: 17px;
@@ -1219,7 +1216,6 @@ dialog::backdrop {
   margin-top: 16px;
 }
 
-/* Tablet */
 @media (max-width: 1200px) {
   .wrap {
     width: 92%;
@@ -1961,3 +1957,23 @@ dialog::backdrop {
     height: 6.5cqw;
   }
 }
+.avatar{display:grid;place-items:center;background:var(--accent)}
+.avatar-1{background:#ffc5d5}.avatar-2{background:#ff764c}.avatar-3{background:#a1d8fb}
+.user-email{overflow-wrap:anywhere}
+.sign-in{font-size:14px;min-height:40px;padding:0 18px;white-space:nowrap}
+.auth-form label{font-size:14px;font-weight:700;display:block;margin-top:12px}
+.auth-form .btn{width:100%;margin-top:18px}
+.auth-form .google{background:white;border:1px solid #999}
+.or{display:flex;gap:12px;align-items:center;justify-content:center;font-weight:600;color:#656259;font-size:13px;margin:15px 0}
+.or:before,.or:after{height:1px;background:var(--line);flex:1;content:''}
+.auth-form .pass{display:flex;align-items:center;position:relative}
+.auth-form .pass input{padding-right:42px}
+.auth-form .pass .icon{position:absolute;right:5px;bottom:5px}
+.auth-link{margin-top:10px;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:700}
+.switch-account{font-size:14px;text-align:center;margin-top:9px}
+.auth-form [role=status]{font-size:14px;padding:10px 12px;background:#daefd4;margin-top:12px;border-radius:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite}
+@media(max-width:1060px){.sign-in{padding:0 12px;min-height:36px}.shuffle{display:none}}
+@media(max-width:660px){.sign-in{font-size:13px;min-height:34px}.topbar,.tools{gap:8px}.topbar .brand{margin-right:auto}}
+@media(max-width:380px){.sign-in{padding:0 9px}.topbar,.tools{gap:5px}.brand svg{width:30px}.topbar .brand span{font-size:18px}.topbar .icon{width:28px}}
