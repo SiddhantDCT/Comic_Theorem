@@ -1,3 +1,4 @@
+import {Stream} from '@/components/stream'
 import {Releases} from '@/components/releases'
 import {currentCatalog} from '@/lib/live'
 import { Hero, Lists, Shelf, ForYou } from '@/components/shelf'
@@ -17,7 +18,7 @@ export default async function Home({searchParams}:{searchParams: Promise<{series
       <Releases preview releases={data.releases}/>
       <Lists preview />
       <Shelf title="Weekly picks" comics={weekly(new Date(),data.books).picks} kind="calendar" href="/weekly" />
-    </>
+    <Stream seed={Math.floor(Date.now()/86400000)}/></>
   )
 }
 

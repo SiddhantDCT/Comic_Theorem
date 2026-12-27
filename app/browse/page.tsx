@@ -1,3 +1,4 @@
+import {Stream} from '@/components/stream'
 import {currentCatalog} from '@/lib/live'
 import { search, type Filters } from '@/lib/discovery'
 import { FilterBar } from '@/components/filters'
@@ -35,6 +36,7 @@ export default async function Browse({
           </Link>
         </div>
       )}
+      {!Object.keys(filters).length&&<Stream seed={Math.floor(Date.now()/86400000)}/>}
     </>
   )
 }

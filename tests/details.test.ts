@@ -36,3 +36,11 @@ test('only matched editions update prices, including legitimate free copies',()=
  assert.equal(check({}).price,0)
  for(const bad of [{trackId:3},{trackName:'A different volume'},{artistName:'Unknown'},{currency:'EUR'},{price:-1},{trackViewUrl:'https://example.com/'}])assert.equal(check(bad),undefined)
 })
+import {archive} from '../lib/archive'
+test('archive visits every listed issue once before rotating to a new order',()=>{
+ const cards=archive(catalog,88)
+ assert.equal(cards.length,catalog.reduce((n,b)=>n+b.issues.length,0))
+ assert.equal(new Set(cards.map(c=>c.series+'/'+c.number)).size,cards.length)
+ assert.deepEqual(cards,archive(catalog,88))
+ assert.notDeepEqual(cards.slice(0,6),archive(catalog,89).slice(0,6))
+})

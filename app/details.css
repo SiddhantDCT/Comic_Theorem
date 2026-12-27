@@ -97,3 +97,8 @@
 }
 .logged{display:flex;align-items:center;gap:4px}
 .log-issue{font-size:14px;min-height:40px;padding-inline:13px}
+.archive-grid{margin-bottom:32px;content-visibility:auto;contain-intrinsic-height:auto 950px}
+.load-more{display:flex;justify-content:center;gap:12px;margin:25px auto}
+.stream .section-bar{gap:12px}
+@media(max-width:660px){.stream .see-all{font-size:12px}.archive-grid{contain-intrinsic-height:auto 2500px}}
+.stream>.section-bar{position:sticky;top:0;background:var(--paper);padding:14px 0;z-index:4;border-bottom:1px solid var(--line)}
