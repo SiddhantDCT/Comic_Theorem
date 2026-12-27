@@ -150,3 +150,18 @@ nav a{transition:color .15s}
  .slide-3 .backdrop:after{background:linear-gradient(90deg,#161618 39%,#161618cd 42%,transparent 54%),linear-gradient(0deg,#0b0a0e90,transparent 28%)}
 }
 @media(max-width:660px){.hero.slide-3 .backdrop img{object-position:11% center}}
+.game-launch{position:fixed;bottom:clamp(14px,2vw,28px);right:clamp(13px,1.7vw,26px);z-index:6;width:51px;height:51px;border-radius:15px;border:2px solid #121315;background:var(--accent);display:grid;place-items:center;box-shadow:0 3px 0 #121315,0 6px 22px #0005;transition:.2s}
+.game-launch:hover{transform:translateY(-3px) rotate(-6deg)}
+.game{position:fixed;inset:auto 20px 22px auto;margin:0;width:min(415px,92vw);background:#16141f;color:white;border:2px solid #37313c;box-shadow:0 12px 56px #0008}
+.game::backdrop{backdrop-filter:none;background:#08070e65}
+.game-head,.game-actions{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.game-head h2{font:27px/1.2 var(--display);color:#ffda30;text-transform:uppercase;transform:skew(-6deg);margin-right:auto}
+.game-head span,.score{font:bold 14px/1.2 monospace;letter-spacing:1px}
+.playfield{display:block;position:relative;width:100%;touch-action:manipulation}
+.playfield canvas{display:block;image-rendering:pixelated;width:100%}
+.score{position:absolute;top:12px;left:15px;text-shadow:2px 2px #16141f}
+.start-label{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#ffda30;padding:10px 14px;color:#151515;font:900 16px/1 monospace;letter-spacing:1px;text-transform:uppercase;border:2px solid #16141f;box-shadow:3px 3px #16141f}
+.game-actions{padding:12px 14px 3px;height:42px}
+.game-actions p{margin-right:auto;font-weight:700;font-size:14px}
+.game-help{font-size:13px;padding:0 14px 16px;color:#bdbac6}
+@media(max-width:660px){.game-launch{height:41px;width:41px;border-radius:12px}.game-launch svg{width:23px}.game{inset:auto 4vw 15px auto}}

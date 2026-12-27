@@ -1,3 +1,4 @@
+import {Arcade} from '@/components/arcade'
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import '@fontsource-variable/dm-sans/wght.css'
@@ -34,6 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </main>
           <Footer />
           <DialogLayer />
+          <Arcade/>
         </ReaderProvider>
       </body>
     </html>
