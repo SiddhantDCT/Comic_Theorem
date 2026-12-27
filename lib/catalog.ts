@@ -14,7 +14,7 @@ export function ranked(books:Comic[]){
  const comics=top(false),manga=top(true)
  return Array.from({length:12},(_,i)=>[comics[i],manga[i]]).flat().filter(Boolean)
 }
-export const featured = select('vagabond absolute-batman one-piece berserk')
+export const spotlight = 'vagabond chainsaw-man one-piece bleach'
 export const collections = [
   {
     slug: 'after-dark',

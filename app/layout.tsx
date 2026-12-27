@@ -5,6 +5,7 @@ import '@fontsource/anton/latin-400.css'
 import '@fontsource/bangers/latin-400.css'
 import './globals.css'
 import './details.css'
+import './theme.css'
 import { cookieName, decode } from '@/lib/library'
 import { ReaderProvider } from '@/components/reader'
 import { Footer, Header } from '@/components/header'
@@ -17,15 +18,17 @@ export const metadata: Metadata = {
   alternates: { types: { 'application/rss+xml': '/feed.xml' } },
 }
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const reader = decode((await cookies()).get(cookieName)?.value)
+  const jar=await cookies()
+  const reader=decode(jar.get(cookieName)?.value)
+  const light=jar.get('ct-theme')?.value==='light'
   return (
-    <html lang="en">
+    <html lang="en" data-theme={light?"light":"dark"}>
       <body>
         <ReaderProvider initial={reader}>
           <a className="skip" href="#main">
             Skip to content
           </a>
-          <Header />
+          <Header light={light}/>
           <main id="main" className="wrap">
             {children}
           </main>

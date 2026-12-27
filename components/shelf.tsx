@@ -1,4 +1,5 @@
 'use client'
+import teasers from '@/data/spotlight.json'
 
 import {
   ArrowRight,
@@ -15,7 +16,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
-import { collections, featured, select, type Comic } from '@/lib/catalog'
+import { collections, select, type Comic } from '@/lib/catalog'
 import { recommendations } from '@/lib/discovery'
 import { useReader } from './reader'
 import { byId } from '@/lib/catalog'
@@ -39,7 +40,7 @@ export function Save({ id, small = false }: { id: string; small?: boolean }) {
   )
 }
 
-export function Hero() {
+export function Hero({featured}:{featured:Comic[]}) {
   const [index, setIndex] = useState(0)
   const touch = useRef(0)
   const { openSeries } = useReader()
@@ -58,14 +59,14 @@ export function Hero() {
         if (Math.abs(dx) > 60) step(dx > 0 ? -1 : 1)
       }}
     >
-      <div className="backdrop" aria-hidden="true">
-        {index === 0 && <img src="/art/musashi.webp" alt="" fetchPriority="high" />}
+      <div className="backdrop" key={c.id} aria-hidden="true">
+        <img src={"/spotlights/"+c.id+".webp"} alt="" fetchPriority="high" />
       </div>
-      <div className="feature-copy" aria-live="polite">
+      <div className="feature-copy" key={"copy"+c.id} aria-live="polite">
         <div className="sticker">
           <Star size={14} fill="currentColor" strokeWidth={2.6} /> Spotlight
         </div>
-        <h1>{index === 0 ? <img src="/art/title.webp" alt="Vagabond" fetchPriority="high" /> : c.title}</h1>
+        <h1>{c.title}</h1>
         <div className="byline">
           <span>{c.creator}</span>
           <i />
@@ -73,7 +74,7 @@ export function Hero() {
           <i />
           {c.format}
         </div>
-        <p>{c.description}</p>
+        <p>{teasers[c.id as keyof typeof teasers]}</p>
         <div className="action-row">
           <button className="btn primary" onClick={() => openSeries(c.id)}>
             View series <ArrowUpRight size={19} strokeWidth={2.5} />
@@ -92,6 +93,7 @@ export function Hero() {
         ))}
       </div>
       <div className="arrows">
+        <span className="counter">0{index+1} <span>/ 04</span></span>
         <button className="round" aria-label="Previous spotlight" onClick={() => step(-1)}>
           <ChevronLeft />
         </button>

@@ -66,3 +66,12 @@ Cover art belongs to its respective creators and publishers. These thumbnails id
 - [wolverine](<https://images.comicbookroundup.com/img/covers/w/wolverine-(2024)/1.webp>)
 - [wonder-woman](<https://images.comicbookroundup.com/img/covers/a/absolute-wonder-woman-(2024)/1.webp>)
 - [x-men](<https://images.comicbookroundup.com/img/covers/x/x-men-(2024)/1.webp>)
+
+## Spotlight illustrations
+
+Series headers from VIZ, credited to the original artists.
+
+- [vagabond](<https://dw9to29mmj727.cloudfront.net/promo/2016/5574-Tier05_SeriesHeaders_Vagabond_2000x800_v2.jpg>)
+- [one-piece](<https://dw9to29mmj727.cloudfront.net/promo/2016/5265-SeriesHeaders_OP_2000x800_wm.jpg>)
+- [chainsaw-man](<https://dw9to29mmj727.cloudfront.net/promo/2016/6128-580_SJMangaHeaders_ChainsawMan_2000x800_wm.jpg>)
+- [bleach](<https://dw9to29mmj727.cloudfront.net/promo/2016/7031-Header_BleachTYBW_Teaser04_2000x800-promo-1HauWpBjO6IwlKhJ929M8g.jpg>)
