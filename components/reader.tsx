@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { type Reader, type Change, newEntry, guest } from '@/lib/reader'
 import { CheckCircle2, CircleAlert } from 'lucide-react'
 
@@ -21,7 +21,6 @@ type State = {
   busy: boolean
   notify: (text: string, error?: boolean) => void
   openSeries: (id: string, replace?: boolean) => void
-  closeSeries: () => void
   profile: boolean
   setProfile: (open: boolean) => void
 }
@@ -39,8 +38,7 @@ export function ReaderProvider({ initial, children }: { initial: Reader; childre
   const [toast, setToast] = useState({ text: '', error: false })
   const lock = useRef(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const pathname = usePathname()
-  const params = useSearchParams()
+  const router=useRouter()
   const notify = useCallback((text: string, error = false) => {
     clearTimeout(timer.current)
     setToast({ text, error })
@@ -111,25 +109,14 @@ export function ReaderProvider({ initial, children }: { initial: Reader; childre
     if (reader.items.some((e) => e.id === id)) void update({ action: 'remove', id }, 'Removed from library')
     else void update({ action: 'save', entry: newEntry(id) }, 'Added to library')
   }
-  function openSeries(id: string, replace = false) {
-    const q = new URLSearchParams(params)
-    q.set('series', id)
-    const url = pathname + '?' + q
-    if (replace) window.history.replaceState({ fromGrid: history.state?.fromGrid }, '', url)
-    else window.history.pushState({ fromGrid: true }, '', url)
+  function openSeries(id:string,replace=false){
+  const url='/series/'+encodeURIComponent(id)
+  if(replace)router.replace(url)
+  else router.push(url)
   }
-  const closeSeries = useCallback(() => {
-    if (history.state?.fromGrid) {
-      history.back()
-      return
-    }
-    const url = new URL(location.href)
-    url.searchParams.delete('series')
-    window.history.replaceState({}, '', url.pathname + url.search)
-  }, [])
   return (
     <Context.Provider
-      value={{ reader, user, ready, account, setAccount, update, busy:busy||!ready, notify, toggle, profile, setProfile, openSeries, closeSeries }}
+      value={{ reader, user, ready, account, setAccount, update, busy:busy||!ready, notify, toggle, profile, setProfile, openSeries }}
     >
       {children}
       <div className={'toast' + (toast.text ? ' visible' : '')} role="status">

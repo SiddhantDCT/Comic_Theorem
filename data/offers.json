@@ -1,0 +1,458 @@
+{
+  "absolute-batman": {
+    "id": 6736718177,
+    "name": "Absolute Batman (2024-) #1",
+    "author": "Scott Snyder & Nick Dragotta",
+    "url": "https://books.apple.com/us/book/absolute-batman-2024-1/id6736718177",
+    "price": 4.99,
+    "checked": "2026-12-27T23:43:55.510Z"
+  },
+  "chainsaw-man": {
+    "id": 1532995974,
+    "name": "Chainsaw Man, Vol. 1",
+    "author": "Tatsuki Fujimoto",
+    "url": "https://books.apple.com/us/book/chainsaw-man-vol-1/id1532995974",
+    "price": 3.99,
+    "checked": "2026-12-27T23:43:58.259Z"
+  },
+  "one-piece": {
+    "id": 721979750,
+    "name": "One Piece, Vol. 1",
+    "author": "Eiichiro Oda",
+    "url": "https://books.apple.com/us/book/one-piece-vol-1/id721979750",
+    "price": 6.99,
+    "checked": "2026-12-27T23:44:04.942Z"
+  },
+  "daredevil": {
+    "id": 6498147855,
+    "name": "Daredevil",
+    "author": "Saladin Ahmed",
+    "url": "https://books.apple.com/us/book/daredevil/id6498147855",
+    "price": 8.99,
+    "checked": "2026-12-27T23:44:07.727Z"
+  },
+  "invincible": {
+    "id": 878508914,
+    "name": "Invincible #1",
+    "author": "Robert Kirkman & Cory Walker",
+    "url": "https://books.apple.com/us/book/invincible-1/id878508914",
+    "price": 0.0,
+    "checked": "2026-12-27T23:44:11.316Z"
+  },
+  "berserk": {
+    "id": 1260702180,
+    "name": "Berserk Volume 1",
+    "author": "Kentaro Miura",
+    "url": "https://books.apple.com/us/book/berserk-volume-1/id1260702180",
+    "price": 4.99,
+    "checked": "2026-12-27T23:44:14.588Z"
+  },
+  "wonder-woman": {
+    "id": 6737087399,
+    "name": "Absolute Wonder Woman (2024-) #1",
+    "author": "Kelly Thompson & Hayden Sherman",
+    "url": "https://books.apple.com/us/book/absolute-wonder-woman-2024-1/id6737087399",
+    "price": 4.99,
+    "checked": "2026-12-27T23:44:17.690Z"
+  },
+  "jujutsu-kaisen": {
+    "id": 1488520706,
+    "name": "Jujutsu Kaisen, Vol. 1",
+    "author": "Gege Akutami",
+    "url": "https://books.apple.com/us/book/jujutsu-kaisen-vol-1/id1488520706",
+    "price": 6.99,
+    "checked": "2026-12-27T23:44:21.071Z"
+  },
+  "saga": {
+    "id": 878461445,
+    "name": "Saga #1",
+    "author": "Brian K. Vaughan & Fiona Staples",
+    "url": "https://books.apple.com/us/book/saga-1/id878461445",
+    "price": 0.0,
+    "checked": "2026-12-27T23:44:24.030Z"
+  },
+  "batman": {
+    "id": 6770629388,
+    "name": "Batman Vol. 1: Daylight",
+    "author": "Matt Fraction & Jorge Jimenez",
+    "url": "https://books.apple.com/us/book/batman-vol-1-daylight/id6770629388",
+    "price": 19.99,
+    "checked": "2026-12-27T23:44:27.249Z"
+  },
+  "dandadan": {
+    "id": 1610390870,
+    "name": "Dandadan, Vol. 1",
+    "author": "Yukinobu Tatsu",
+    "url": "https://books.apple.com/us/book/dandadan-vol-1/id1610390870",
+    "price": 3.99,
+    "checked": "2026-12-27T23:44:30.354Z"
+  },
+  "vinland-saga": {
+    "id": 1029328992,
+    "name": "Vinland Saga Volume 1",
+    "author": "Makoto Yukimura",
+    "url": "https://books.apple.com/us/book/vinland-saga-volume-1/id1029328992",
+    "price": 11.99,
+    "checked": "2026-12-27T23:44:36.858Z"
+  },
+  "paper-girls": {
+    "id": 1044808804,
+    "name": "Paper Girls #1",
+    "author": "Brian K. Vaughan & Cliff Chiang",
+    "url": "https://books.apple.com/us/book/paper-girls-1/id1044808804",
+    "price": 0.0,
+    "checked": "2026-12-27T23:44:43.365Z"
+  },
+  "superman": {
+    "id": 6737125143,
+    "name": "Absolute Superman",
+    "author": "Jason Aaron & Rafa Sandoval",
+    "url": "https://books.apple.com/us/book/absolute-superman/id6737125143",
+    "price": 4.99,
+    "checked": "2026-12-27T23:44:46.629Z"
+  },
+  "death-note": {
+    "id": 722614959,
+    "name": "Death Note, Vol. 1",
+    "author": "Tsugumi Ohba",
+    "url": "https://books.apple.com/us/book/death-note-vol-1/id722614959",
+    "price": 6.99,
+    "checked": "2026-12-27T23:44:49.433Z"
+  },
+  "watchmen": {
+    "id": 664901114,
+    "name": "Watchmen (1986-) #1",
+    "author": "Alan Moore & Dave Gibbons",
+    "url": "https://books.apple.com/us/book/watchmen-1986-1/id664901114",
+    "price": 0.99,
+    "checked": "2026-12-27T23:44:53.081Z"
+  },
+  "blue-lock": {
+    "id": 1554825716,
+    "name": "Blue Lock Volume 1",
+    "author": "Muneyuki Kaneshiro",
+    "url": "https://books.apple.com/us/book/blue-lock-volume-1/id1554825716",
+    "price": 7.99,
+    "checked": "2026-12-27T23:44:56.245Z"
+  },
+  "spawn": {
+    "id": 963492341,
+    "name": "Spawn #1",
+    "author": "Todd McFarlane",
+    "url": "https://books.apple.com/us/book/spawn-1/id963492341",
+    "price": 0.0,
+    "checked": "2026-12-27T23:44:59.425Z"
+  },
+  "supergirl": {
+    "id": 1571839128,
+    "name": "Supergirl: Woman of Tomorrow (2021-2022) #1",
+    "author": "Tom King & Bilquis Evely",
+    "url": "https://books.apple.com/us/book/supergirl-woman-of-tomorrow-2021-2022-1/id1571839128",
+    "price": 4.99,
+    "checked": "2026-12-27T23:45:02.487Z"
+  },
+  "attack-on-titan": {
+    "id": 1029400763,
+    "name": "Attack on Titan Volume 1",
+    "author": "Hajime Isayama",
+    "url": "https://books.apple.com/us/book/attack-on-titan-volume-1/id1029400763",
+    "price": 7.99,
+    "checked": "2026-12-27T23:45:05.757Z"
+  },
+  "moon-knight": {
+    "id": 6747450848,
+    "name": "Moon Knight",
+    "author": "Jed Mackay",
+    "url": "https://books.apple.com/us/book/moon-knight/id6747450848",
+    "price": 16.99,
+    "checked": "2026-12-27T23:45:08.506Z"
+  },
+  "frieren": {
+    "id": 1574606329,
+    "name": "Frieren: Beyond Journey’s End, Vol. 1",
+    "author": "Kanehito Yamada",
+    "url": "https://books.apple.com/us/book/frieren-beyond-journeys-end-vol-1/id1574606329",
+    "price": 3.99,
+    "checked": "2026-12-27T23:45:11.940Z"
+  },
+  "hellboy": {
+    "id": 1086042439,
+    "name": "Hellboy™: Seed of Destruction #1",
+    "author": "Mike Mignola, John Byrne & Mark Chiarello",
+    "url": "https://books.apple.com/us/book/hellboy-seed-of-destruction-1/id1086042439",
+    "price": 1.99,
+    "checked": "2026-12-27T23:45:15.422Z"
+  },
+  "batman-year-one": {
+    "id": 551203431,
+    "name": "Batman: Year One",
+    "author": "Frank Miller & David Mazzucchelli",
+    "url": "https://books.apple.com/us/book/batman-year-one/id551203431",
+    "price": 11.99,
+    "checked": "2026-12-27T23:45:24.952Z"
+  },
+  "amazing-spider-man": {
+    "id": 6756325444,
+    "name": "Amazing Spider-Man Vol. 1",
+    "author": "Joe Kelly",
+    "url": "https://books.apple.com/us/book/amazing-spider-man-vol-1/id6756325444",
+    "price": 14.99,
+    "checked": "2026-12-27T23:45:27.992Z"
+  },
+  "one-punch-man": {
+    "id": 815251147,
+    "name": "One-Punch Man, Vol. 1",
+    "author": "ONE",
+    "url": "https://books.apple.com/us/book/one-punch-man-vol-1/id815251147",
+    "price": 3.99,
+    "checked": "2026-12-27T23:45:31.347Z"
+  },
+  "spy-family": {
+    "id": 1514334399,
+    "name": "Spy x Family, Vol. 1",
+    "author": "Tatsuya Endo",
+    "url": "https://books.apple.com/us/book/spy-x-family-vol-1/id1514334399",
+    "price": 3.99,
+    "checked": "2026-12-27T23:45:34.611Z"
+  },
+  "walking-dead": {
+    "id": 878428162,
+    "name": "The Walking Dead #1",
+    "author": "Robert Kirkman & Tony Moore",
+    "url": "https://books.apple.com/us/book/the-walking-dead-1/id878428162",
+    "price": 0.0,
+    "checked": "2026-12-27T23:45:41.073Z"
+  },
+  "x-men": {
+    "id": 6742912076,
+    "name": "X-Men By Jed Mackay Vol. 1",
+    "author": "Jed Mackay",
+    "url": "https://books.apple.com/us/book/x-men-by-jed-mackay-vol-1/id6742912076",
+    "price": 12.99,
+    "checked": "2026-12-27T23:45:44.034Z"
+  },
+  "the-power-fantasy": {
+    "id": 6612007255,
+    "name": "The Power Fantasy #1",
+    "author": "Kieron Gillen & Caspar Wijngaard",
+    "url": "https://books.apple.com/us/book/the-power-fantasy-1/id6612007255",
+    "price": 1.99,
+    "checked": "2026-12-27T23:45:47.386Z"
+  },
+  "sandman": {
+    "id": 642469670,
+    "name": "The Sandman (2010-) #1",
+    "author": "Neil Gaiman & Sam Kieth",
+    "url": "https://books.apple.com/us/book/the-sandman-2010-1/id642469670",
+    "price": 1.99,
+    "checked": "2026-12-27T23:45:50.626Z"
+  },
+  "goodnight-punpun": {
+    "id": 1085905165,
+    "name": "Goodnight Punpun, Vol. 1",
+    "author": "Inio Asano",
+    "url": "https://books.apple.com/us/book/goodnight-punpun-vol-1/id1085905165",
+    "price": 16.99,
+    "checked": "2026-12-27T23:45:53.382Z"
+  },
+  "v-for-vendetta": {
+    "id": 734893681,
+    "name": "V for Vendetta (1988-) #1",
+    "author": "Alan Moore & David Lloyd",
+    "url": "https://books.apple.com/us/book/v-for-vendetta-1988-1/id734893681",
+    "price": 1.99,
+    "checked": "2026-12-27T23:46:00.281Z"
+  },
+  "sakamoto-days": {
+    "id": 1575972533,
+    "name": "Sakamoto Days, Vol. 1",
+    "author": "Yuto Suzuki",
+    "url": "https://books.apple.com/us/book/sakamoto-days-vol-1/id1575972533",
+    "price": 6.99,
+    "checked": "2026-12-27T23:46:06.758Z"
+  },
+  "demon-slayer": {
+    "id": 1379937138,
+    "name": "Demon Slayer: Kimetsu no Yaiba, Vol. 1",
+    "author": "Koyoharu Gotouge",
+    "url": "https://books.apple.com/us/book/demon-slayer-kimetsu-no-yaiba-vol-1/id1379937138",
+    "price": 6.99,
+    "checked": "2026-12-27T23:46:10.038Z"
+  },
+  "tokyo-ghoul": {
+    "id": 972183697,
+    "name": "Tokyo Ghoul, Vol. 1",
+    "author": "Sui Ishida",
+    "url": "https://books.apple.com/us/book/tokyo-ghoul-vol-1/id972183697",
+    "price": 10.99,
+    "checked": "2026-12-27T23:46:12.959Z"
+  },
+  "monstress": {
+    "id": 1052951152,
+    "name": "Monstress #1",
+    "author": "Marjorie Liu & Sana Takeda",
+    "url": "https://books.apple.com/us/book/monstress-1/id1052951152",
+    "price": 0.0,
+    "checked": "2026-12-27T23:46:16.168Z"
+  },
+  "department-of-truth": {
+    "id": 1532702418,
+    "name": "The Department of Truth #1",
+    "author": "James Tynion IV & Martin Simmonds",
+    "url": "https://books.apple.com/us/book/the-department-of-truth-1/id1532702418",
+    "price": 1.99,
+    "checked": "2026-12-27T23:46:19.433Z"
+  },
+  "something-is-killing-the-children": {
+    "id": 6751849939,
+    "name": "Something is Killing the Children #1",
+    "author": "James Tynion IV & Werther Dell'Edera",
+    "url": "https://books.apple.com/us/book/something-is-killing-the-children-1/id6751849939",
+    "price": 3.99,
+    "checked": "2026-12-27T23:46:22.593Z"
+  },
+  "dark-knight-returns": {
+    "id": 631026113,
+    "name": "Batman: The Dark Knight Returns #1",
+    "author": "Frank Miller, Klaus Janson & Lynn Varley",
+    "url": "https://books.apple.com/us/book/batman-the-dark-knight-returns-1/id631026113",
+    "price": 2.99,
+    "checked": "2026-12-27T23:46:25.875Z"
+  },
+  "bleach": {
+    "id": 722014419,
+    "name": "Bleach, Vol. 1",
+    "author": "Tite Kubo",
+    "url": "https://books.apple.com/us/book/bleach-vol-1/id722014419",
+    "price": 3.99,
+    "checked": "2026-12-27T23:46:29.391Z"
+  },
+  "hunter-x-hunter": {
+    "id": 722009200,
+    "name": "Hunter x Hunter, Vol. 1",
+    "author": "Yoshihiro Togashi",
+    "url": "https://books.apple.com/us/book/hunter-x-hunter-vol-1/id722009200",
+    "price": 6.99,
+    "checked": "2026-12-27T23:46:32.097Z"
+  },
+  "transformers": {
+    "id": 6468613511,
+    "name": "Transformers #1",
+    "author": "Daniel Warren Johnson & Mike Spicer",
+    "url": "https://books.apple.com/us/book/transformers-1/id6468613511",
+    "price": 1.99,
+    "checked": "2026-12-27T23:46:35.389Z"
+  },
+  "void-rivals": {
+    "id": 6450318050,
+    "name": "Void Rivals #1",
+    "author": "Robert Kirkman, Matheus Lopes & Lorenzo De Felici",
+    "url": "https://books.apple.com/us/book/void-rivals-1/id6450318050",
+    "price": 1.99,
+    "checked": "2026-12-27T23:46:38.568Z"
+  },
+  "nightwing": {
+    "id": 1105206740,
+    "name": "Nightwing (2016-) #1",
+    "author": "Tim Seeley & Javier Fernandez",
+    "url": "https://books.apple.com/us/book/nightwing-2016-1/id1105206740",
+    "price": 2.99,
+    "checked": "2026-12-27T23:46:41.669Z"
+  },
+  "flash": {
+    "id": 6743402549,
+    "name": "Absolute Flash",
+    "author": "Jeff Lemire & Nick Robles",
+    "url": "https://books.apple.com/us/book/absolute-flash/id6743402549",
+    "price": 4.99,
+    "checked": "2026-12-27T23:46:44.924Z"
+  },
+  "green-lantern": {
+    "id": 6448070280,
+    "name": "Green Lantern (2023-) #1",
+    "author": "Jeremy Adams, Phillip Kennedy Johnson, Xermanico & Montos",
+    "url": "https://books.apple.com/us/book/green-lantern-2023-1/id6448070280",
+    "price": 4.99,
+    "checked": "2026-12-27T23:46:48.194Z"
+  },
+  "fantastic-four": {
+    "id": 6451263385,
+    "name": "Fantastic Four By Ryan North Vol. 1",
+    "author": "Ryan North",
+    "url": "https://books.apple.com/us/book/fantastic-four-by-ryan-north-vol-1/id6451263385",
+    "price": 10.99,
+    "checked": "2026-12-27T23:47:01.389Z"
+  },
+  "hulk": {
+    "id": 6475490564,
+    "name": "Incredible Hulk Vol. 1",
+    "author": "Phillip Kennedy Johnson",
+    "url": "https://books.apple.com/us/book/incredible-hulk-vol-1/id6475490564",
+    "price": 8.99,
+    "checked": "2026-12-27T23:47:03.826Z"
+  },
+  "iron-man": {
+    "id": 6747452126,
+    "name": "Iron Man Vol. 1",
+    "author": "Spencer Ackerman",
+    "url": "https://books.apple.com/us/book/iron-man-vol-1/id6747452126",
+    "price": 14.99,
+    "checked": "2026-12-27T23:47:06.948Z"
+  },
+  "thor": {
+    "id": 6479450981,
+    "name": "Immortal Thor",
+    "author": "Al Ewing",
+    "url": "https://books.apple.com/us/book/immortal-thor/id6479450981",
+    "price": 10.99,
+    "checked": "2026-12-27T23:47:13.417Z"
+  },
+  "wolverine": {
+    "id": 6745966580,
+    "name": "Wolverine By Saladin Ahmed Vol. 1",
+    "author": "Saladin Ahmed",
+    "url": "https://books.apple.com/us/book/wolverine-by-saladin-ahmed-vol-1/id6745966580",
+    "price": 14.99,
+    "checked": "2026-12-27T23:47:16.684Z"
+  },
+  "ultimate-spider-man": {
+    "id": 6698893266,
+    "name": "Ultimate Spider-Man By Jonathan Hickman",
+    "author": "Jonathan Hickman",
+    "url": "https://books.apple.com/us/book/ultimate-spider-man-by-jonathan-hickman/id6698893266",
+    "price": 19.99,
+    "checked": "2026-12-27T23:44:01.656Z"
+  },
+  "black-panther": {
+    "id": 6744368041,
+    "name": "Ultimate Black Panther By Bryan Hill Vol. 2",
+    "author": "Ryan Hill",
+    "url": "https://books.apple.com/us/book/ultimate-black-panther-by-bryan-hill-vol-2/id6744368041",
+    "price": 10.99,
+    "checked": "2026-12-27T23:46:51.290Z"
+  },
+  "captain-america": {
+    "id": 6503628533,
+    "name": "Captain America By J. Michael Straczynski",
+    "author": "J. Michael Straczynski",
+    "url": "https://books.apple.com/us/book/captain-america-by-j-michael-straczynski/id6503628533",
+    "price": 10.99,
+    "checked": "2026-12-27T23:46:54.164Z"
+  },
+  "doctor-strange": {
+    "id": 6468603125,
+    "name": "Doctor Strange By Jed Mackay",
+    "author": "Jed Mackay",
+    "url": "https://books.apple.com/us/book/doctor-strange-by-jed-mackay/id6468603125",
+    "price": 8.99,
+    "checked": "2026-12-27T23:46:57.481Z"
+  },
+  "spider-gwen": {
+    "id": 6741540497,
+    "name": "Spider-Gwen",
+    "author": "Stephanie Phillips",
+    "url": "https://books.apple.com/us/book/spider-gwen/id6741540497",
+    "price": 10.99,
+    "checked": "2026-12-27T23:47:10.149Z"
+  }
+}

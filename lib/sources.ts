@@ -1,3 +1,4 @@
+import {type Offer,offerIndex,lookup,verifyOffers} from './offers'
 import {load} from 'cheerio'
 import {z} from 'zod'
 import editions from '../data/editions.json'
@@ -19,7 +20,7 @@ export type Comic=Edition&{
  language:string
 }
 export type Release={title:string,cover:string,url:string,score:number|null,reviews:number}
-export type Snapshot={books:Comic[],releases:Release[],attempted:string,releaseDate:string}
+export type Snapshot={offers?:Record<string,Offer>,books:Comic[],releases:Release[],attempted:string,releaseDate:string}
 type Read=(url:string)=>Promise<string>
 const now=()=>new Date().toISOString()
 const unique=(items:string[])=>[...new Set(items.filter(Boolean))]
@@ -108,7 +109,9 @@ async function single(e:Edition,read:Read){
 export async function refresh(previous:Snapshot|undefined,read:Read,pace=400):Promise<Snapshot>{
  const books=new Map(previous?.books.map(c=>[c.id,c]))
  let releases=previous?.releases||[],releaseDate=previous?.releaseDate||''
+ let offers=previous?.offers||offerIndex
  const jobs:Array<()=>Promise<void>>=[]
+ jobs.push(async()=>{offers=verifyOffers(offers,await read(lookup))})
  jobs.push(async()=>{releases=releasesPage(await read('https://comicbookroundup.com/'));releaseDate=now()})
  const md=editions.filter(e=>e.source.startsWith('https://mangadex.org/'))
  for(let i=0;i<md.length;i+=12){
@@ -141,5 +144,5 @@ export async function refresh(previous:Snapshot|undefined,read:Read,pace=400):Pr
  await Promise.all([worker(),worker(),worker()])
  const ordered=editions.map(e=>books.get(e.id))
  if(ordered.some(e=>!e)||!releases.length)throw Error('No complete snapshot available. Missing '+editions.filter(e=>!books.has(e.id)).map(e=>e.id).join(','))
- return {books:ordered as Comic[],releases,releaseDate,attempted:now()}
+ return {offers,books:ordered as Comic[],releases,releaseDate,attempted:now()}
 }

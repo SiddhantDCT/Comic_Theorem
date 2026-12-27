@@ -1,0 +1,88 @@
+import {Suspense} from 'react'
+import Link from 'next/link'
+import {notFound} from 'next/navigation'
+import {ArrowLeft,ArrowUpRight,BookOpen,Star,ShoppingBag} from 'lucide-react'
+import {currentCatalog} from '@/lib/live'
+import {recommendations} from '@/lib/discovery'
+import {references,bookPreview,type Reference} from '@/lib/references'
+import {offerIndex} from '@/lib/offers'
+import {initialIssue,indexed} from '@/lib/issue-index'
+import {Journal,SeriesActions} from '@/components/series-actions'
+import {IssuePane} from '@/components/issue'
+import {Preview} from '@/components/preview'
+import {Grid} from '@/components/shelf'
+import type {Comic} from '@/lib/catalog'
+
+type Props={params:Promise<{id:string}>,searchParams:Promise<{issue?:string}>}
+const date=(s:string)=>new Date(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+async function find(id:string){
+ const data=await currentCatalog(),book=data.books.find(b=>b.id===id)
+ if(!book)notFound()
+ return book
+}
+export async function generateMetadata({params}:Props){
+ const book=await find((await params).id)
+ const root='https://'+(process.env.VERCEL_PROJECT_PRODUCTION_URL||'comic-theorem.vercel.app')
+ return {title:book.title,description:book.description.slice(0,170),alternates:{canonical:root+'/series/'+book.id},openGraph:{title:book.title+' · Comic Theorem',description:book.description.slice(0,220),images:[root+'/covers/'+book.id+'.webp']}}
+}
+async function Sample({book,refData}:{book:Comic,refData:Reference}){
+ const google=await bookPreview(refData)
+ return <><Preview title={book.title} google={google} cover={'/covers/'+book.id+'.webp'}/>{!google&&<small className="availability">No embeddable sample found.</small>}</>
+}
+function Out({href,children}:{href:string,children:React.ReactNode}){
+ return <a href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={15}/></a>
+}
+export default async function Page({params,searchParams}:Props){
+ const {id}=await params
+ const c=await find(id),ref=references[id]
+ const offer=((await currentCatalog()).offers||offerIndex)[id]
+ const number=initialIssue(c,(await searchParams).issue)
+ const sample=number?indexed[c.source+'/'+number]:undefined
+ const source=new URL(c.source).hostname
+ const meta=[
+ ['Publisher',c.publisher],['Publication',c.published],['Language',c.language],['Status',c.status],['Original title',ref.native|| (c.originalTitle!==c.title?c.originalTitle:'')],['Credits',c.creators.join(', ')],
+ ['Volumes',c.unit==='volume'&&c.total],['Chapters',c.chapters],['Issues indexed',c.issues.length||c.unit==='issue'&&c.total],['Audience',ref.demographic||ref.age],['Diamond ID',ref.diamond]
+ ]
+ const edition=[['Edition',ref.edition],['ISBN-13',ref.isbn],['Pages',ref.pages],['Format',ref.binding],['Edition date',ref.issued]]
+ const subjects=c.subjects.filter(s=>!c.genres.includes(s))
+ return <article className="series-page">
+ <Link href="/browse" className="back"><ArrowLeft size={17}/> Browse</Link>
+ <div className="series-intro">
+ <div className="poster"><img src={'/covers/'+id+'.webp'} alt={c.title+' cover'} fetchPriority="high"/></div>
+ <div className="series-copy">
+ <span className="eyebrow">{c.format} &nbsp; / &nbsp; {c.publisher} &nbsp; / &nbsp; {c.year}</span>
+ <h1>{c.title}</h1><p className="creator">{c.creator}</p>
+ {(c.score||c.followers)&&<div className="metrics">{c.score&&<span><Star size={17} fill="currentColor"/>{c.score.toFixed(1)} / 10</span>}{c.ratingCount?c.ratingCount.toLocaleString('en-US')+' critic reviews':c.score?'MangaDex score':''}
+ {!!c.followers&&<b>{c.followers.toLocaleString('en-US')} {c.format==='Manga'?'followers':'pull lists'}</b>}</div>}
+ <div className="tags">{c.genres.map(g=><Link key={g} href={'/browse?genre='+encodeURIComponent(g)}>{g}</Link>)}</div>
+ <p className="summary">{c.description}</p>
+ <SeriesActions book={c}>
+ {number?<a className="btn sample" href="#issues"><BookOpen size={18}/>{sample?.previews.length||ref.google?'Preview & reviews':'Issues & reviews'}</a>:
+ <Suspense fallback={<span className="searching">Checking previews…</span>}><Sample book={c} refData={ref}/></Suspense>}
+ </SeriesActions>
+ </div>
+ </div>
+ {number&&<IssuePane key={id+number} series={c} number={number} initial={sample} google={ref.google}/>}
+ <div className="info-columns">
+ <section><h2>Series details</h2><dl>{meta.map(([k,v])=>v?<div key={String(k)}><dt>{k}</dt><dd>{v}</dd></div>:null)}</dl>
+ {!!subjects.length&&<div className="tags">{subjects.map(s=><Link key={s} href={'/browse?q='+encodeURIComponent(s)}>{s}</Link>)}</div>}
+ <p className="fine">Series checked {date(c.refreshed)}</p>
+ <div className="sources"><Out href={c.source}>{source}</Out>
+ {ref.library&&<Out href={ref.library}>Open Library edition</Out>}
+ {ref.publisher&&ref.publisher!==c.source&&<Out href={ref.publisher}>Publisher</Out>}
+ <Out href={ref.coverCredit}>Cover credit</Out></div></section>
+ <section><h2><ShoppingBag size={24}/>Find a copy</h2>
+ {offer&&<div className="offer">
+ <span className="eyebrow">Apple Books · US digital</span>
+ <Out href={offer.url}>{offer.name}</Out>
+ <p>{offer.author}</p>
+ <b>{offer.price?'$'+offer.price.toFixed(2):'Free'}</b><small> USD · Checked {date(offer.checked)}</small>
+ </div>}
+ {ref.isbn&&<><dl>{edition.map(([k,v])=>v?<div key={k}><dt>{k}</dt><dd>{v}</dd></div>:null)}</dl>
+ <div className="sources"><Out href={'https://www.abebooks.com/servlet/SearchResults?isbn='+ref.isbn}>Compare used copies</Out><Out href={'https://www.barnesandnoble.com/s/'+ref.isbn}>Barnes & Noble</Out></div></>}
+ <p className="fine">Prices and availability vary by edition and region.</p></section>
+ </div>
+ <Journal id={c.id}/>
+ <section className="block"><div className="section-bar"><h2>More like this</h2></div><Grid comics={recommendations([c]).slice(0,6)}/></section>
+ </article>
+}

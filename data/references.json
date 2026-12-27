@@ -1,0 +1,526 @@
+{
+  "absolute-batman": {
+    "coverCredit": "https://static.dc.com/2024-09/ABS_BM_Cv1_00111_DIGITAL.jpg",
+    "publisher": "https://www.dc.com/comics/absolute-batman-2024/absolute-batman-1"
+  },
+  "chainsaw-man": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1974709930.jpg",
+    "isbn": "9781974709939",
+    "edition": "Chainsaw Man, Vol. 1",
+    "pages": 192,
+    "binding": "Paperback",
+    "issued": "2020",
+    "library": "https://openlibrary.org/books/OL30165195M",
+    "publisher": "https://www.viz.com/chainsaw-man",
+    "native": "チェンソーマン",
+    "demographic": "shounen"
+  },
+  "ultimate-spider-man": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/u/ultimate-spider-man-(2024)/1.webp"
+  },
+  "one-piece": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1569319014.jpg",
+    "isbn": "9781569319017",
+    "edition": "One Piece, Vol. 1",
+    "pages": 216,
+    "binding": "Paperback",
+    "issued": "June 2003",
+    "library": "https://openlibrary.org/books/OL8692999M",
+    "publisher": "https://www.viz.com/one-piece",
+    "native": "ワンピース",
+    "demographic": "shounen"
+  },
+  "daredevil": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/d/daredevil-(2023)/1.webp"
+  },
+  "invincible": {
+    "coverCredit": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/Invincible_01-1.jpg?mtime=1614296272",
+    "isbn": "9781582403205",
+    "edition": "Invincible, Vol. 1",
+    "pages": 120,
+    "binding": "Paperback",
+    "issued": "2003",
+    "library": "https://openlibrary.org/books/OL23024361M",
+    "publisher": "https://imagecomics.com/comics/releases/invincible-1",
+    "age": "M",
+    "diamond": "NOV021764",
+    "google": "6c8pAgAAQBAJ"
+  },
+  "berserk": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781593070205",
+    "isbn": "9781593070205",
+    "edition": "Berserk Volume 1",
+    "pages": 224,
+    "binding": "Paperback",
+    "issued": "2003-11-18",
+    "library": "https://openlibrary.org/books/OL8869705M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781593070205",
+    "native": "ベルセルク",
+    "demographic": "seinen"
+  },
+  "wonder-woman": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/a/absolute-wonder-woman-(2024)/1.webp"
+  },
+  "jujutsu-kaisen": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1974710025.jpg",
+    "isbn": "9781974710027",
+    "edition": "Jujutsu Kaisen, Vol. 1",
+    "pages": 192,
+    "binding": "Paperback",
+    "issued": "2019",
+    "library": "https://openlibrary.org/books/OL27912596M",
+    "native": "呪術廻戦",
+    "demographic": "shounen"
+  },
+  "saga": {
+    "coverCredit": "https://m.media-amazon.com/images/P/1607066017.01.L.jpg",
+    "isbn": "9781607066019",
+    "edition": "Saga",
+    "pages": 160,
+    "binding": "Paperback",
+    "issued": "2016",
+    "library": "https://openlibrary.org/books/OL25422572M",
+    "publisher": "https://imagecomics.com/comics/releases/saga-1",
+    "age": "M",
+    "diamond": "JAN120485",
+    "google": "lKsWAgAAQBAJ"
+  },
+  "batman": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/batman-(2025)/1.webp"
+  },
+  "dandadan": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1974734633.jpg",
+    "isbn": "9781974734634",
+    "edition": "Dandadan 1",
+    "pages": 212,
+    "binding": "Paperback",
+    "issued": "2022-10-11",
+    "library": "https://openlibrary.org/books/OL38581222M",
+    "native": "ダンダダン",
+    "demographic": "shounen"
+  },
+  "vagabond": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1421520540.jpg",
+    "isbn": "9781421520544",
+    "edition": "Vagabond VIZBIG Edition, Vol. 1",
+    "pages": 728,
+    "binding": "Paperback",
+    "issued": "September 16, 2008",
+    "library": "https://openlibrary.org/books/OL11822124M",
+    "publisher": "https://www.viz.com/vagabond",
+    "native": "バガボンド",
+    "demographic": "seinen"
+  },
+  "vinland-saga": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781612624204",
+    "isbn": "9781612624204",
+    "edition": "Vinland Saga 1",
+    "pages": 464,
+    "binding": "Hardcover",
+    "issued": "2013-10-14",
+    "library": "https://openlibrary.org/books/OL26790779M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781612624204",
+    "native": "ヴィンランド・サガ",
+    "demographic": "seinen"
+  },
+  "akira": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781935429005",
+    "isbn": "9781935429005",
+    "edition": "Akira 1",
+    "pages": 352,
+    "binding": "Paperback",
+    "issued": "Oct 13, 2009",
+    "library": "https://openlibrary.org/books/OL24453570M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781935429005",
+    "native": "アキラ",
+    "demographic": "seinen"
+  },
+  "paper-girls": {
+    "coverCredit": "https://m.media-amazon.com/images/P/1632156741.01.L.jpg",
+    "isbn": "9781632156747",
+    "edition": "Paper girls, Vol. 1",
+    "pages": 144,
+    "binding": "Paperback",
+    "issued": "2016",
+    "library": "https://openlibrary.org/books/OL27206438M",
+    "publisher": "https://imagecomics.com/comics/releases/paper-girls-1",
+    "age": "T+",
+    "diamond": "AUG150476",
+    "google": "DcueCgAAQBAJ"
+  },
+  "superman": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/a/absolute-superman-(2024)/1.webp"
+  },
+  "death-note": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1421501686.jpg",
+    "isbn": "9781421501680",
+    "edition": "Death Note, Volume 1",
+    "pages": 200,
+    "binding": "Comic",
+    "issued": "October 10, 2005",
+    "library": "https://openlibrary.org/books/OL8490509M",
+    "native": "デスノート",
+    "demographic": "shounen"
+  },
+  "watchmen": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781779501127",
+    "isbn": "9781779501127",
+    "edition": "Watchmen (2019 Edition)",
+    "pages": 448,
+    "issued": "2019",
+    "library": "https://openlibrary.org/books/OL27730595M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781779501127"
+  },
+  "blue-lock": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781646516544",
+    "isbn": "9781646516544",
+    "edition": "Blue Lock 1",
+    "pages": 208,
+    "binding": "paperback",
+    "issued": "Jun 21, 2022",
+    "library": "https://openlibrary.org/books/OL36661951M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781646516544",
+    "native": "ブルーロック",
+    "demographic": "shounen"
+  },
+  "spawn": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/spawn/360.webp",
+    "isbn": "9781607060710",
+    "edition": "Spawn Origins Collection Volume 1\r\n            \r\n                Spawn Origins",
+    "issued": "2009",
+    "library": "https://openlibrary.org/books/OL26124246M",
+    "publisher": "https://imagecomics.com/comics/releases/spawn-1",
+    "age": "T",
+    "diamond": "SPAWN0001",
+    "google": "Ew13BgAAQBAJ"
+  },
+  "supergirl": {
+    "coverCredit": "https://static.dc.com/dc/files/default_images/SGWOT_01_CV_60bfbf2427c685.29336998.jpg",
+    "isbn": "9781779515681",
+    "edition": "Supergirl: Woman of Tomorrow",
+    "pages": 224,
+    "binding": "Paperback",
+    "issued": "2022",
+    "library": "https://openlibrary.org/books/OL38057959M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781779515681"
+  },
+  "attack-on-titan": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781612620244",
+    "isbn": "9781612620244",
+    "edition": "Attack on Titan 1",
+    "pages": 208,
+    "issued": "2012",
+    "library": "https://openlibrary.org/books/OL25963812M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781612620244",
+    "native": "進撃の巨人",
+    "demographic": "shounen"
+  },
+  "moon-knight": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/m/moon-knight-fist-of-khonshu-(2024)/1.webp"
+  },
+  "frieren": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1974725766.jpg",
+    "isbn": "9781974725762",
+    "edition": "Frieren: Beyond Journey’s End 1",
+    "pages": 192,
+    "binding": "Paperback",
+    "issued": "2021-11-09",
+    "library": "https://openlibrary.org/books/OL34774000M",
+    "native": "葬送のフリーレン",
+    "demographic": "shounen"
+  },
+  "hellboy": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781506706665",
+    "isbn": "9781506706665",
+    "edition": "Hellboy Omnibus Volume 1: Seed of Destruction",
+    "pages": 368,
+    "issued": "2018",
+    "library": "https://openlibrary.org/books/OL26959348M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781506706665",
+    "google": "iXtXDwAAQBAJ"
+  },
+  "monster": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/142156906X.jpg",
+    "isbn": "9781421569062",
+    "edition": "Monster",
+    "pages": 426,
+    "binding": "Paperback",
+    "issued": "Jul 15, 2014",
+    "library": "https://openlibrary.org/books/OL26844413M",
+    "native": "モンスター",
+    "demographic": "seinen"
+  },
+  "20th-century-boys": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1421599619.jpg",
+    "isbn": "9781421599618",
+    "edition": "20th Century Boys",
+    "pages": 424,
+    "binding": "Paperback",
+    "issued": "2018",
+    "library": "https://openlibrary.org/books/OL26976190M",
+    "native": "20世紀少年",
+    "demographic": "seinen"
+  },
+  "batman-year-one": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781401207526",
+    "isbn": "9781401207526",
+    "edition": "Batman: Year One",
+    "pages": 144,
+    "issued": "2005",
+    "library": "https://openlibrary.org/books/OL3469446M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781401207526"
+  },
+  "amazing-spider-man": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/a/amazing-spider-man-(2025)/1.webp"
+  },
+  "one-punch-man": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1421585642.jpg",
+    "isbn": "9781421585642",
+    "edition": "One-Punch Man, Vol. 1",
+    "pages": 200,
+    "binding": "Manga",
+    "issued": "2015-Sep-01",
+    "library": "https://openlibrary.org/books/OL25785789M",
+    "native": "ワンパンマン",
+    "demographic": "seinen"
+  },
+  "spy-family": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1974715469.jpg",
+    "isbn": "9781974715466",
+    "edition": "Spy x Family, Vol. 1",
+    "pages": 220,
+    "binding": "Manga",
+    "issued": "2020-Jun-02",
+    "library": "https://openlibrary.org/books/OL28265740M",
+    "native": "スパイ ファミリー",
+    "demographic": "shounen"
+  },
+  "naruto": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1569319006.jpg",
+    "isbn": "9781569319000",
+    "edition": "Naruto, Vol 1",
+    "pages": 186,
+    "issued": "2003",
+    "library": "https://openlibrary.org/books/OL22760060M",
+    "native": "ナルト",
+    "demographic": "shounen"
+  },
+  "walking-dead": {
+    "coverCredit": "https://m.media-amazon.com/images/P/1582403589.01.L.jpg",
+    "isbn": "9781582406725",
+    "edition": "The Walking Dead, Vol. 1",
+    "pages": 144,
+    "binding": "Paperback",
+    "issued": "September 7, 2006",
+    "library": "https://openlibrary.org/books/OL8787092M",
+    "publisher": "https://imagecomics.com/comics/releases/the-walking-dead-1",
+    "age": "M",
+    "diamond": "AUG031264",
+    "google": "dRYVAgAAQBAJ"
+  },
+  "x-men": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/x/x-men-(2024)/1.webp"
+  },
+  "the-power-fantasy": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/the-power-fantasy-(2024)/1.webp",
+    "publisher": "https://imagecomics.com/comics/releases/the-power-fantasy-1"
+  },
+  "sandman": {
+    "coverCredit": "https://static.dc.com/dc/files/default_images/sandman_1_5bdcac3465cb99.69674278.jpg",
+    "isbn": "9781401225759",
+    "edition": "Preludes & Nocturnes",
+    "binding": "Paperback",
+    "issued": "2010",
+    "library": "https://openlibrary.org/books/OL24377265M"
+  },
+  "goodnight-punpun": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1421586207.jpg",
+    "isbn": "9781421586205",
+    "edition": "Goodnight Punpun 1",
+    "pages": 426,
+    "binding": "Paperback",
+    "issued": "2016-03-15",
+    "library": "https://openlibrary.org/books/OL27212768M",
+    "native": "おやすみプンプン",
+    "demographic": "seinen"
+  },
+  "maus": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9780679406419",
+    "isbn": "9780679406419",
+    "edition": "The Complete Maus",
+    "pages": 296,
+    "binding": "Hardcover",
+    "issued": "November 19, 1996",
+    "library": "https://openlibrary.org/books/OL7698522M",
+    "publisher": "https://prhcomics.com/book/?isbn=9780679406419",
+    "google": "ASajL1zsziAC"
+  },
+  "v-for-vendetta": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781401208417",
+    "isbn": "9781401208417",
+    "edition": "V for vendetta",
+    "pages": 286,
+    "issued": "2005",
+    "library": "https://openlibrary.org/books/OL23277389M"
+  },
+  "slam-dunk": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1421506793.jpg",
+    "isbn": "9781421506791",
+    "edition": "Slam Dunk, Vol. 1",
+    "pages": 208,
+    "binding": "Paperback",
+    "issued": "September 2, 2008",
+    "library": "https://openlibrary.org/books/OL11821851M",
+    "native": "スラム　ダンク",
+    "demographic": "shounen"
+  },
+  "sakamoto-days": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1974728943.jpg",
+    "isbn": "9781974728947",
+    "edition": "Sakamoto Days, Vol. 1",
+    "pages": 192,
+    "issued": "2022",
+    "library": "https://openlibrary.org/books/OL34228534M",
+    "native": "サカモト デイズ",
+    "demographic": "shounen"
+  },
+  "demon-slayer": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1974700526.jpg",
+    "isbn": "9781974700523",
+    "edition": "Demon slayer",
+    "pages": 152,
+    "issued": "2018",
+    "library": "https://openlibrary.org/books/OL26964452M",
+    "native": "鬼滅の刃",
+    "demographic": "shounen"
+  },
+  "tokyo-ghoul": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1421580365.jpg",
+    "isbn": "9781421580364",
+    "edition": "Tokyo Ghoul",
+    "issued": "2011",
+    "library": "https://openlibrary.org/books/OL26588605M",
+    "native": "東京喰種トーキョーグール",
+    "demographic": "seinen"
+  },
+  "monstress": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/m/monstress/50.webp",
+    "isbn": "9781632157096",
+    "edition": "Monstress, Vol. 1",
+    "pages": 202,
+    "binding": "Paperback",
+    "issued": "2016",
+    "library": "https://openlibrary.org/books/OL27213627M",
+    "publisher": "https://imagecomics.com/comics/releases/monstress-1",
+    "age": "M",
+    "diamond": "SEP150509",
+    "google": "dlnPCgAAQBAJ"
+  },
+  "department-of-truth": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/the-department-of-truth/25.webp",
+    "isbn": "9781534318335",
+    "edition": "Department of Truth, Vol 1",
+    "pages": 144,
+    "binding": "paperback",
+    "issued": "Mar 02, 2021",
+    "library": "https://openlibrary.org/books/OL32174102M",
+    "publisher": "https://imagecomics.com/comics/releases/the-department-of-truth-1",
+    "age": "M",
+    "diamond": "JUL200012",
+    "google": "9Hf9DwAAQBAJ"
+  },
+  "something-is-killing-the-children": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/something-is-killing-the-children/35.webp",
+    "isbn": "9781684155583",
+    "edition": "Something is Killing the Children Vol. 1",
+    "pages": 128,
+    "binding": "Paperback",
+    "issued": "2020",
+    "library": "https://openlibrary.org/books/OL29471415M",
+    "publisher": "https://prhcomics.com/book/?isbn=9781684155583"
+  },
+  "dark-knight-returns": {
+    "coverCredit": "https://images.penguinrandomhouse.com/cover/9781401263119",
+    "isbn": "9781401263119",
+    "edition": "Batman: the Dark Knight Returns",
+    "issued": "2016",
+    "library": "https://openlibrary.org/books/OL27207986M"
+  },
+  "bleach": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1591164419.jpg",
+    "isbn": "9781591164418",
+    "edition": "Bleach Volume 1",
+    "pages": 200,
+    "binding": "Paperback",
+    "issued": "2006",
+    "library": "https://openlibrary.org/books/OL25665637M",
+    "publisher": "https://www.viz.com/bleach",
+    "native": "ブリーチ",
+    "demographic": "shounen"
+  },
+  "hunter-x-hunter": {
+    "coverCredit": "https://dw9to29mmj727.cloudfront.net/products/1591167531.jpg",
+    "isbn": "9781591167532",
+    "edition": "Hunter × Hunter, Volume 1",
+    "pages": 184,
+    "binding": "Paperback",
+    "issued": "2005-04-05",
+    "library": "https://openlibrary.org/books/OL8853031M",
+    "native": "ハンター×ハンター",
+    "demographic": "shounen"
+  },
+  "transformers": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/transformers-(2023)/1.webp",
+    "isbn": "9781534398177",
+    "edition": "Transformers Volume 1 Robots in Disguise",
+    "pages": 144,
+    "issued": "2024",
+    "library": "https://openlibrary.org/books/OL50622270M",
+    "publisher": "https://imagecomics.com/comics/releases/transformers-1",
+    "age": "T"
+  },
+  "void-rivals": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/v/void-rivals-(2023)/1.webp",
+    "publisher": "https://imagecomics.com/comics/releases/void-rivals-1",
+    "age": "T",
+    "diamond": "APR230038",
+    "google": "M7rDEAAAQBAJ"
+  },
+  "nightwing": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/n/nightwing-(2016)/100.webp",
+    "publisher": "https://www.dc.com/comics/nightwing-2016/nightwing-1"
+  },
+  "flash": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/a/absolute-flash-(2025)/1.webp"
+  },
+  "green-lantern": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/g/green-lantern-(2023)/1.webp"
+  },
+  "black-panther": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/u/ultimate-black-panther-(2024)/1.webp"
+  },
+  "captain-america": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/c/captain-america-(2023)/1.webp"
+  },
+  "doctor-strange": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/d/doctor-strange-(2023)/1.webp"
+  },
+  "fantastic-four": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/f/fantastic-four-(2022)/1.webp"
+  },
+  "hulk": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/i/incredible-hulk-(2023)/1.webp"
+  },
+  "iron-man": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/i/iron-man-(2024)/1.webp"
+  },
+  "spider-gwen": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/spider-gwen-the-ghost-spider-(2024)/1.webp"
+  },
+  "thor": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/i/immortal-thor-(2023)/1.webp"
+  },
+  "wolverine": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/w/wolverine-(2024)/1.webp"
+  }
+}

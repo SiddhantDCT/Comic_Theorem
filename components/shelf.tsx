@@ -104,11 +104,11 @@ export function Hero() {
 }
 
 export function Cover({ comic: c, progress = false }: { comic: Comic; progress?: boolean }) {
-  const { openSeries, reader } = useReader()
+  const { reader } = useReader()
   const item = progress && reader.items.find((i) => i.id === c.id)
   return (
     <article className="comic">
-      <button onClick={() => openSeries(c.id)} className="cover-link">
+      <Link prefetch={false} href={"/series/"+c.id} className="cover-link">
         <span className="cover">
           <img src={'/covers/' + c.id + '.webp'} alt="" width="400" height="600" loading="lazy" />
         </span>
@@ -129,7 +129,7 @@ export function Cover({ comic: c, progress = false }: { comic: Comic; progress?:
             )}
           </span>
         )}
-      </button>
+      </Link>
       <Save id={c.id} small />
     </article>
   )

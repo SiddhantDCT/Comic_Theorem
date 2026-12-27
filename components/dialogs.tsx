@@ -1,18 +1,15 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
-import { ArrowUpRight, Check, Download, Link2, Minus, Plus, Star, Upload, X } from 'lucide-react'
+import { Download, Minus, Plus, Star, Upload, X } from 'lucide-react'
 import { useReader } from './reader'
 import { Account } from './account'
 import { logout,rename } from '@/lib/firebase-client'
 import { Avatar } from './header'
-import { Save } from './shelf'
-import { byId, type Comic } from '@/lib/catalog'
-import { recommendations } from '@/lib/discovery'
+import { type Comic } from '@/lib/catalog'
 import { type Entry, type Reader } from '@/lib/reader'
 
-function Modal({
+export function Modal({
   children,
   close,
   small = false,
@@ -55,7 +52,7 @@ function Modal({
   )
 }
 
-function Tracker({ c, item }: { c: Comic; item: Entry }) {
+export function Tracker({ c, item }: { c: Comic; item: Entry }) {
   const { update, busy } = useReader()
   const [value, setValue] = useState(String(item.progress))
   const [error, setError] = useState(false)
@@ -149,85 +146,6 @@ function Tracker({ c, item }: { c: Comic; item: Entry }) {
       </div>
       {error && <small role="alert">Save failed. Please try again.</small>}
     </div>
-  )
-}
-function Details({ c }: { c: Comic }) {
-  const { reader, openSeries, closeSeries } = useReader()
-  const entry = reader.items.find((i) => i.id === c.id)
-  const [copy, setCopy] = useState('')
-  const related = recommendations([c]).slice(0, 4)
-  async function share() {
-    const link = location.origin + '/?series=' + c.id
-    try {
-      await navigator.clipboard.writeText(link)
-      setCopy('Copied')
-    } catch {
-      setCopy(link)
-    }
-  }
-  return (
-    <Modal close={closeSeries}>
-      <div className="detail">
-        <div className="detail-cover">
-          <img src={'/covers/' + c.id + '.webp'} alt={c.title + ' cover'} />
-        </div>
-        <div className="synopsis">
-          <span className="eyebrow">
-            {c.publisher} · {c.year} · {c.format}
-            {c.total ? ' · ' + c.total + ' ' + c.unit + 's' : ''}
-          </span>
-          <h2 id="dialog-title">{c.title}</h2>
-          <b>{c.creator}</b>
-          <div className="tags">
-            {c.genres.map((g) => (
-              <a key={g} href={'/browse?genre=' + g}>
-                {g}
-              </a>
-            ))}
-          </div>
-          <p>{c.description}</p>
-          <div className="detail-actions">
-            <Save id={c.id} />
-            <button className="btn" onClick={share} title="Copy series link" aria-label="Copy series link">
-              {copy === 'Copied' ? (
-                <>
-                  <Check size={17} />
-                  Copied
-                </>
-              ) : (
-                <Link2 size={18} />
-              )}
-            </button>
-          </div>
-          {copy.startsWith('http') && (
-            <input aria-label="Series link" value={copy} readOnly onFocus={(e) => e.target.select()} />
-          )}
-          {entry && <Tracker c={c} item={entry} />}
-          <a
-            className="find"
-            href={
-              'https://search.worldcat.org/search?q=' +
-              encodeURIComponent(c.title + ' ' + c.creator.split(' & ')[0])
-            }
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Find a copy in a library <ArrowUpRight size={16} />
-          </a>
-        </div>
-      </div>
-      <section className="related">
-        <h3>More like this</h3>
-        <div>
-          {related.map((rec) => (
-            <button key={rec.id} onClick={() => openSeries(rec.id, true)}>
-              <img src={'/covers/' + rec.id + '.webp'} alt="" />
-              <span>{rec.title}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-    </Modal>
   )
 }
 function Profile() {
@@ -340,7 +258,6 @@ function Profile() {
 }
 export function DialogLayer() {
   const { profile,account,setAccount } = useReader()
-  const c = byId.get(useSearchParams().get('series') || '')
   if(account)return <Modal close={()=>setAccount(false)} small><Account/></Modal>
-  return profile ? <Profile /> : c ? <Details key={c.id} c={c} /> : null
+  return profile ? <Profile /> : null
 }

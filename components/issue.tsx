@@ -1,0 +1,67 @@
+'use client'
+import {useEffect,useState} from 'react'
+import {ChevronLeft,ChevronRight,ArrowUpRight} from 'lucide-react'
+import {Preview} from './preview'
+import type {Issue} from '@/lib/issues'
+import type {Comic} from '@/lib/catalog'
+
+export function Art({src,alt,fallback}:{src:string,alt:string,fallback?:string}){
+ const [failed,setFailed]=useState(false)
+ if(failed&&!fallback)return <span className="art-fallback">{alt}</span>
+ return <img src={failed?fallback:src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>
+}
+export function IssuePane({initial,series,number,slug,google}:{initial?:Issue,series?:Comic,number?:string,slug?:string,google?:string}){
+ const [n,setNumber]=useState(number||'')
+ const [issue,setIssue]=useState<Issue|undefined>(initial)
+ const [error,setError]=useState(false)
+ const [retry,setRetry]=useState(0)
+ const options=series?.issues||[],pos=options.indexOf(n)
+ function choose(next:string){
+  setError(false)
+  setNumber(next)
+  setIssue(next===number?initial:undefined)
+  const url=new URL(location.href)
+  url.searchParams.set('issue',next)
+  window.history.replaceState(null,'',url)
+ }
+ const query=series?'series='+series.id+'&number='+encodeURIComponent(n):'release='+encodeURIComponent(slug||'')
+ useEffect(()=>{
+  const controller=new AbortController()
+  fetch('/api/issue?'+query,{signal:controller.signal}).then(async res=>{
+    if(!res.ok)throw Error()
+    const data=await res.json()
+    if(!controller.signal.aborted)setIssue(data)
+  }).catch(()=>{if(!controller.signal.aborted)setError(true)})
+  return ()=>controller.abort()
+ },[query,retry])
+ return <section className="issue-pane" id="issues">
+ {series&&<div className="issue-selection"><h2>Inside the issue</h2>
+ <div className="arrows">
+ <button className="round" aria-label="Previous issue" disabled={pos===options.length-1} onClick={()=>choose(options[pos+1])}><ChevronLeft/></button>
+ <select aria-label="Select issue" value={n} onChange={e=>choose(e.target.value)}>{options.map(k=><option key={k} value={k}>Issue #{k}</option>)}</select>
+ <button className="round" aria-label="Next issue" disabled={pos<=0} onClick={()=>choose(options[pos-1])}><ChevronRight/></button>
+ </div></div>}
+ {!issue?error?<div className="issue-retry">Issue information is unavailable. <button className="btn" onClick={()=>{setError(false);setRetry(retry+1)}}>Try again</button></div>:<p role="status" className="searching">Checking issue details and preview availability…</p>:
+ <IssueContent key={issue.url} issue={issue} series={series} google={n==='1'?google:undefined}/>}
+ </section>
+}
+function IssueContent({issue:i,series,google}:{issue:Issue,series?:Comic,google?:string}){
+ return <>
+ <div className="issue-info">
+ <div className="issue-art"><Art src={i.cover} alt={i.title} fallback={series?'/covers/'+series.id+'.webp':undefined}/></div>
+ <div>
+ <span className="eyebrow">{i.publisher} · {i.date}</span>
+ {series?<h3>{i.title}</h3>:<h1>{i.title}</h1>}
+ <div className="issue-credits">{i.credits.map(([k,v])=><span key={k}><b>{k}</b> {v}</span>)}</div>
+ {i.description!==series?.description&&<p>{i.description}</p>}
+ <div className="issue-actions"><Preview title={i.title} cover={i.cover} pages={i.previews} google={google}/>
+ {i.critic&&<span>Critics <b>{i.critic}/10</b></span>}{i.reader&&<span>Readers <b>{i.reader}/10</b></span>}</div>
+ {!i.previews.length&&!google&&<small>No public sample found for this issue.</small>}
+ </div></div>
+ {!!i.reviews.length&&<div className="review-grid">{i.reviews.map(r=><blockquote key={r.url}>
+ <p>“{r.text}”</p>
+ <a href={r.url} target="_blank" rel="noreferrer">{r.name}<ArrowUpRight size={15}/></a>
+ </blockquote>)}</div>}
+ <a className="source-link" href={i.url} target="_blank" rel="noreferrer">Issue data and reviews via Comic Book Roundup <ArrowUpRight size={14}/></a>
+ </>
+}

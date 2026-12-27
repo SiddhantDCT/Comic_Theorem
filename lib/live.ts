@@ -3,7 +3,7 @@ import {getCache} from '@vercel/functions'
 import initial from '../data/snapshot.json'
 import type {Snapshot} from './sources'
 
-const key='catalog-v3'
+const key='catalog-v4'
 const store=getCache({namespace:'comic-theorem'})
 const fallback:Snapshot=initial
 export async function latest():Promise<Snapshot>{
@@ -16,7 +16,7 @@ export async function latest():Promise<Snapshot>{
 export const currentCatalog=cache(latest)
 export function summary(snapshot:Snapshot){
  const refreshed=snapshot.books.filter(b=>b.refreshed.slice(0,10)===snapshot.attempted.slice(0,10))
- return {titles:snapshot.books.length,checkedAt:snapshot.attempted,refreshed:refreshed.length,latestReleases:snapshot.releases.length,releasesCheckedAt:snapshot.releaseDate}
+ return {offersChecked:Object.values(snapshot.offers||{}).filter(o=>o.checked.slice(0,10)===snapshot.attempted.slice(0,10)).length,titles:snapshot.books.length,checkedAt:snapshot.attempted,refreshed:refreshed.length,latestReleases:snapshot.releases.length,releasesCheckedAt:snapshot.releaseDate}
 }
 export async function daily(){
  const previous=await latest()
