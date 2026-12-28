@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { refresh, seriesPage } from '../lib/sources'
+import weeks from '../data/calendar.json'
 import initial from '../data/snapshot.json'
 import editions from '../data/editions.json'
 import { ranked } from '../lib/catalog'
@@ -22,12 +23,13 @@ test('published catalog records have a usable source and a dated synopsis', () =
 test('a provider outage retains all previous data and never overwrites source timestamps', async (t) => {
   t.mock.method(console, 'warn', () => {})
   const stale = await refresh(
-    initial,
+    {...initial,weeks},
     async () => {
       throw Error('offline')
     },
     0,
   )
+  assert.deepEqual(stale.weeks,weeks)
   assert.deepEqual(stale.books, initial.books)
   assert.deepEqual(stale.releases, initial.releases)
   assert.equal(stale.releaseDate, initial.releaseDate)

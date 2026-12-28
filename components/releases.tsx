@@ -13,7 +13,7 @@ export function Releases({ releases, preview = false }: { releases: Release[]; p
             New releases
           </h2>
           <Link className="see-all" href="/releases">
-            View all <ArrowRight size={17} />
+            Release calendar <ArrowRight size={17} />
           </Link>
         </div>
       )}

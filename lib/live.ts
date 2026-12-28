@@ -1,13 +1,14 @@
-import {readText} from './protection'
+import calendar from '../data/calendar.json'
+import { readText } from './protection'
 import { offerIndex } from './offers'
 import { cache } from 'react'
 import { getCache } from '@vercel/functions'
 import initial from '../data/snapshot.json'
 import type { Snapshot } from './sources'
 
-const key = 'catalog-v4'
+const key = 'catalog-v5'
 const store = getCache({ namespace: 'comic-theorem' })
-const fallback: Snapshot = { offers: offerIndex, ...initial }
+const fallback: Snapshot = { weeks: calendar, offers: offerIndex, ...initial }
 export async function latest(): Promise<Snapshot> {
   try {
     const snapshot = (await store.get(key)) as Snapshot | null
@@ -32,6 +33,8 @@ export function summary(snapshot: Snapshot) {
     titles: snapshot.books.length,
     checkedAt: snapshot.attempted,
     refreshed: refreshed.length,
+    calendarIssues: snapshot.weeks?.reduce((sum, w) => sum + w.items.length, 0) ?? 0,
+    calendarWeeks: snapshot.weeks?.map((w) => ({ date: w.date, checked: w.checked })),
     latestReleases: snapshot.releases.length,
     releasesCheckedAt: snapshot.releaseDate,
   }
@@ -51,17 +54,23 @@ export async function daily() {
       async (url) => {
         if (Date.now() - started > 230000) throw Error('Refresh time limit')
         const response = await fetch(url, {
-          cache: 'no-store', redirect:'error',
+          cache: 'no-store',
+          redirect: 'error',
           signal: AbortSignal.timeout(12500),
           headers: { 'User-Agent': 'ComicTheorem/2.1 (+https://comic-theorem.vercel.app)' },
         })
         if (!response.ok) throw Error(new URL(url).hostname + ' responded ' + response.status)
-        return readText(response,3_000_000)
+        return readText(response, 3_000_000)
       },
       800,
     )
     const updated = next.books.filter((b, i) => b.refreshed !== previous.books[i].refreshed).length
-    if (updated || next.releaseDate !== previous.releaseDate || next.offers !== previous.offers)
+    if (
+      next.weeks?.some((w) => !previous.weeks?.some((old) => old === w)) ||
+      updated ||
+      next.releaseDate !== previous.releaseDate ||
+      next.offers !== previous.offers
+    )
       await store.set(key, next, { ttl: 2592000 })
     await store.set(key + '-run', date, { ttl: updated >= next.books.length * 0.9 ? 86400 : 10800 })
     return {

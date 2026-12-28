@@ -12,7 +12,8 @@ export function initialIssue(c: Comic, value?: string) {
 export function findRelease(data: Snapshot, slug: string) {
   return (
     data.releases.find((r) => releaseSlug(r) === slug) ||
-    Object.values(indexed).find((r) => releaseSlug(r) === slug)
+    Object.values(indexed).find((r) => releaseSlug(r) === slug) ||
+    data.weeks?.flatMap((w) => w.items).find((i) => releaseSlug(i) === slug)
   )
 }
 export async function issueInfo(url: string) {
