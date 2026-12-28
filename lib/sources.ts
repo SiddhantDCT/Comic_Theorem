@@ -1,5 +1,5 @@
 import { type Offer, offerIndex, lookup, verifyOffers } from './offers'
-import { load } from 'cheerio'
+import {attr,byId,documentOf,elements,inside,textOf} from './html'
 import { z } from 'zod'
 import editions from '../data/editions.json'
 
@@ -65,61 +65,25 @@ function base(e: Edition, description: string): Comic {
   }
 }
 export function seriesPage(e: Edition, html: string) {
-  const $ = load(html)
-  const section = $('.issue-details').first()
-  const title = trim(section.find('h1').text()).replace(/\s+\(\d{4}\)$/, '')
-  if (!title || !section.find('.issue-subhead').length) throw Error('Missing series')
-  const source = new URL(e.source)
-  const data = base(e, $('#description').text())
-  const dates = trim(section.find('.issue-subhead span').last().text())
-  if (
-    !section
-      .find('a[href]')
-      .toArray()
-      .some((a) =>
-        $(a)
-          .attr('href')
-          ?.startsWith(source.pathname + '/'),
-      ) &&
-    !$('a[href]')
-      .toArray()
-      .some((a) =>
-        $(a)
-          .attr('href')
-          ?.startsWith(source.pathname + '/'),
-      )
-  )
-    throw Error('Series identity changed')
-  const issueRows = $('tr').filter((_, row) =>
-    $(row)
-      .find('td a[href]')
-      .toArray()
-      .some((a) => {
-        const path = $(a).attr('href') || ''
-        return (
-          path.startsWith(source.pathname + '/') &&
-          /^\d+(\.\d+)?$/.test(path.slice(source.pathname.length + 1))
-        )
-      }),
-  )
-  const issues = unique(
-    issueRows.toArray().map((row) =>
-      $(row)
-        .find('a[href^="' + source.pathname + '/"]')
-        .first()
-        .text()
-        .trim(),
-    ),
-  ).filter((i) => /^\d+(\.\d+)?$/.test(i))
-  const first = issueRows.filter((_, row) => $(row).find('a[href="' + source.pathname + '/1"]').length > 0)
-  const credits = unique(
-    (first.length ? first : issueRows.last())
-      .find('a[href*="/writer-artist/"]')
-      .toArray()
-      .map((a) => trim($(a).text())),
-  )
-  const reviews = section.find('.review-section')
-  const count = number(reviews.find('.review-count').first().text().replace(/\D/g, ''))
+ const page=documentOf(html)
+ const section=inside(page,'issue-details')
+ const title=textOf(elements(section,'h1')[0]).replace(/\s+\(\d{4}\)$/,'')
+ if(!title||!inside(section,'issue-subhead'))throw Error('Missing series')
+ const prefix=new URL(e.source).pathname+'/'
+ const data=base(e,textOf(byId(page,'description')))
+ const dates=textOf(elements(inside(section,'issue-subhead'),'span').at(-1))
+ const rows=elements(page,'tr').flatMap(row=>{
+  const links=elements(row,'a')
+  const path=links.map(l=>attr(l,'href')).find(path=>path.startsWith(prefix)&&/^\d+(\.\d+)?$/.test(path.slice(prefix.length)))
+  return path?[{number:path.slice(prefix.length),links}]:[]
+ })
+ if(!rows.length)throw Error('Series identity changed')
+ const issues=unique(rows.map(row=>row.number))
+ const first=rows.find(row=>row.number==='1')||rows[rows.length-1]
+ const credits=unique(first.links.filter(a=>attr(a,'href').includes('/writer-artist/')).map(a=>textOf(a)))
+ const reviews=inside(section,'review-section')
+ const count=number(textOf(inside(reviews,'review-count')).replace(/\D/g,''))
+ const critic=elements(reviews,undefined,'review').find(e=>!attr(e,'class').includes('user'))
   return {
     ...data,
     title,
@@ -129,9 +93,9 @@ export function seriesPage(e: Edition, html: string) {
     year: Number(dates.match(/\d{4}/)?.[0]) || e.year,
     published: /\d{4}/.test(dates) ? dates : data.published,
     status: dates.includes('Present') ? 'Ongoing' : data.status,
-    score: score(reviews.find('.review:not(.user) span').first().text()),
+    score: score(textOf(elements(critic,'span')[0])),
     ratingCount: count,
-    followers: number($('#pull-lists-tab').text().replace(/\D/g, '')),
+    followers: number(textOf(byId(page,'pull-lists-tab')).replace(/\D/g, '')),
     issues,
   }
 }
@@ -187,29 +151,25 @@ function mangaBook(
 }
 
 export function releasesPage(html: string): Release[] {
-  const $ = load(html),
-    entries = new Map<string, Release>()
-  $('a.cover-image').each((_, el) => {
-    const a = $(el),
-      path = a.attr('href') || '',
-      image = a.find('img'),
-      src = image.attr('src') || ''
-    const title = trim(image.attr('alt') || '')
+ const entries=new Map<string,Release>()
+ for(const a of elements(documentOf(html),'a','cover-image')){
+ const path=attr(a,'href'), image=elements(a,'img')[0],src=attr(image,'src')
+ const title=trim(attr(image,'alt'))
     if (
       !title ||
       !/^\/comic-books\/reviews\/[\w!()-]+\/[\w!()-]+\/[\w.-]+$/i.test(path) ||
       !src.startsWith('https://images.comicbookroundup.com/img/covers/')
     )
-      return
+      continue
     entries.set(path, {
       title,
       cover: src.replace('_small.', '.'),
       url: 'https://comicbookroundup.com' + path,
-      score: score(a.parent().find('.review span').text()),
-      reviews: number(a.parent().find('.review-count').text().replace(/\D/g, '')) || 0,
+      score: score(textOf(inside(a.parentNode,'review'))),
+      reviews: number(textOf(inside(a.parentNode,'review-count')).replace(/\D/g, '')) || 0,
     })
-    if (entries.size === 24) return false
-  })
+    if (entries.size === 24) break
+  }
   if (entries.size < 4) throw Error('Missing releases')
   return Array.from(entries.values())
 }
@@ -224,8 +184,8 @@ async function single(e: Edition, read: Read) {
   }
   const html = await read(e.source)
   if (e.source.startsWith('https://comicbookroundup.com/')) return seriesPage(e, html)
-  const $ = load(html)
-  return base(e, $('meta[name=description]').attr('content') || '')
+ const desc=elements(documentOf(html),'meta').find(el=>attr(el,'name')==='description')
+ return base(e,attr(desc,'content'))
 }
 
 export async function refresh(previous: Snapshot | undefined, read: Read, pace = 400): Promise<Snapshot> {

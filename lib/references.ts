@@ -1,3 +1,4 @@
+import {readText} from './protection'
 import refs from '../data/references.json'
 export type Reference = {
   coverCredit: string
@@ -24,7 +25,7 @@ export async function bookPreview(ref: Reference) {
       signal: AbortSignal.timeout(4500),
     })
     if (!res.ok) throw Error()
-    const text = await res.text()
+    const text = await readText(res,128_000)
     const book = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))[key]
     if (
       !book ||

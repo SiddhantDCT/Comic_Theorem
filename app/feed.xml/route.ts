@@ -1,11 +1,12 @@
+import {xmlText} from '@/lib/protection'
 import { currentCatalog } from '@/lib/live'
 import { weekly } from '@/lib/discovery'
-export async function GET(request: Request) {
-  const base = new URL(request.url).origin
+export async function GET() {
+  const base = 'https://comic-theorem.vercel.app'
   const { start, picks } = weekly(new Date(), (await currentCatalog()).books)
   const items = picks.map(
-    (c) => `<item><title><![CDATA[${c.title}]]></title><link>${base}/series/${c.id}</link>
-  <description><![CDATA[${c.creator} — ${c.description}]]></description>
+    (c) => `<item><title>${xmlText(c.title)}</title><link>${base}/series/${c.id}</link>
+  <description>${xmlText(c.creator)} — ${xmlText(c.description)}</description>
   <guid isPermaLink="false">${start.getTime()}-${c.id}</guid><pubDate>${start.toUTCString()}</pubDate></item>`,
   )
   return new Response(

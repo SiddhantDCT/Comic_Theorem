@@ -9,20 +9,21 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "refresh": "tsx scripts/refresh.ts",
-    "refresh:issues": "tsx scripts/issues.ts"
+    "refresh:issues": "tsx scripts/issues.ts",
+    "check:secrets": "node scripts/check-secrets.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "6.0.0",
     "@fontsource/anton": "6.0.1",
     "@fontsource/bangers": "6.0.1",
     "@vercel/functions": "4.0.8",
-    "cheerio": "1.2.0",
     "firebase": "13.5.1",
     "lucide-react": "1.96.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "parse5": "8.1.1"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

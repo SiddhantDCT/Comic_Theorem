@@ -1,3 +1,4 @@
+import {readText} from './protection'
 import { offerIndex } from './offers'
 import { cache } from 'react'
 import { getCache } from '@vercel/functions'
@@ -50,12 +51,12 @@ export async function daily() {
       async (url) => {
         if (Date.now() - started > 230000) throw Error('Refresh time limit')
         const response = await fetch(url, {
-          cache: 'no-store',
+          cache: 'no-store', redirect:'error',
           signal: AbortSignal.timeout(12500),
           headers: { 'User-Agent': 'ComicTheorem/2.1 (+https://comic-theorem.vercel.app)' },
         })
         if (!response.ok) throw Error(new URL(url).hostname + ' responded ' + response.status)
-        return response.text()
+        return readText(response,3_000_000)
       },
       800,
     )

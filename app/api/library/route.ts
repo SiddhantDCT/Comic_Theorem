@@ -1,3 +1,4 @@
+import {readText,sameSiteMutation} from '@/lib/protection'
 import { NextRequest, NextResponse } from 'next/server'
 import { applyChange, decode, encode, mutation } from '@/lib/library'
 import { identify } from '@/lib/account'
@@ -10,13 +11,11 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(!data && account.name ? { ...reader, name: account.name } : reader, { headers })
 }
 export async function PATCH(req: NextRequest) {
-  const site = req.headers.get('sec-fetch-site')
-  if (site && site !== 'same-origin') return new Response(null, { status: 403 })
-  if (!req.headers.get('content-type')?.startsWith('application/json'))
+  if (!sameSiteMutation(req)) return new Response(null, { status: 403 })
+  if (!req.headers.get('content-type')?.split(';')[0].trim().toLowerCase().match(/^application\/json$/))
     return new Response(null, { status: 415 })
-  if (Number(req.headers.get('content-length')) > 16384) return new Response(null, { status: 413 })
-  const body = await req.text()
-  if (body.length > 16384) return new Response(null, { status: 413 })
+  const body=await readText(req,16384).catch(()=>null)
+  if(body===null)return new Response(null,{status:413,headers})
   let payload: unknown
   try {
     payload = JSON.parse(body)
