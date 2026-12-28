@@ -1,3 +1,6 @@
+import { CastStrip } from '@/components/cast'
+import { Headlines } from '@/components/headlines'
+import { channels } from '@/lib/channel-cache'
 import { Stream } from '@/components/stream'
 import { Releases } from '@/components/releases'
 import { currentCatalog } from '@/lib/live'
@@ -12,7 +15,7 @@ import { redirect } from 'next/navigation'
 export default async function Home({ searchParams }: { searchParams: Promise<{ series?: string }> }) {
   const { series } = await searchParams
   if (series && byId.has(series)) redirect('/series/' + series)
-  const data = await currentCatalog()
+  const [data, { press }] = await Promise.all([currentCatalog(), channels()])
   return (
     <>
       <Showcase />
@@ -26,7 +29,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       <ReadingStrip samples={samples().slice(0, 12)} />
       <Features />
       <ForYou />
+      <CastStrip />
       <Releases preview releases={data.releases} />
+      <Headlines
+        stories={[press.dc[0], press.image[0], press.idw[0]].sort((a, b) => b.date.localeCompare(a.date))}
+        preview
+      />
       <Lists preview />
       <Shelf
         title="Weekly picks"

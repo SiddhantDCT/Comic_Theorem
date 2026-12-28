@@ -6,6 +6,11 @@ Comic Theorem is a comic and manga discovery site and personal reading tracker. 
 
 ## Things to try
 
+- Hover over a cover or focus it with the keyboard to see a genre badge. The homepage rotates through seven spotlights. Use the arrow controls, swipe, or pause motion from the banner or the More menu. The page respects reduced motion on first visit.
+- [Compare two characters](https://comic-theorem.vercel.app/characters?compare=batman,spider-man), then jump into a related series. The character guide has 44 profiles. Its six power ratings are fan estimates.
+- Find a comic behind a [movie or TV series](https://comic-theorem.vercel.app/screen), browse [publisher news](https://comic-theorem.vercel.app/news) or watch the day and night runs of [Panel Street](https://comic-theorem.vercel.app/videos). Trailer listings link to DC’s official video page.
+- Compare reader and critic ratings for first issues in [Community](https://comic-theorem.vercel.app/community). Use **Biggest split** to find the most divisive titles. [Shop](https://comic-theorem.vercel.app/shop) filters US digital editions by price and wishlist.
+
 - Read [Pepper&Carrot](https://comic-theorem.vercel.app/read/pepper-carrot/1) in a vertical strip or turn pages with the arrow keys or a swipe. Log episodes in your library, bookmark a preview for later or return to the last page you opened.
 - Explore the publisher directory to find a new imprint, or search the reading room by series, publisher and genre.
 - Search with **Ctrl / Cmd + K**. Filter by creator, publisher, genre or format. Save favorite books to get recommendations.
@@ -23,11 +28,16 @@ Next.js App Router serves the pages and JSON endpoints. The catalog refreshes th
 | Source | Use |
 | --- | --- |
 | [Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/peppercarrot.html) | English episodes by David Revoy and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Chapter thumbnails are cropped. The first three episodes are served locally as compressed WebP files. Other pages and animations load from the artist’s site. |
+| [DC](https://www.dc.com/characters) and [Superhero API](https://akabab.github.io/superhero-api/) | Profiles, first appearances and portraits. Superhero API supplies the fan ratings. |
+| [DC Movies](https://www.dc.com/movies) and [TVmaze](https://www.tvmaze.com/api) | Film and TV details and posters. The TVmaze entries include shortened summaries and are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
+| [DC](https://www.dc.com/comics), [Image Comics](https://imagecomics.com/news) and [IDW](https://idwpublishing.com/blogs/news.atom) | News headlines and links. [DC Video](https://www.dc.com/videos) supplies trailer listings. |
 | MangaDex | Series metadata, creators, publication status, tags, followers and Bayesian scores |
 | Comic Book Roundup | Series, issue lists, ratings, pull lists, weekly release dates, public preview URLs and attributed critic excerpts |
 | Open Library, VIZ, DC, Image Comics and Penguin Random House | Work records, edition details, ISBNs, publisher pages and illustrations |
 | Google Books | In-site previews for embeddable editions, subject to regional availability |
 | Apple Books | US digital editions matched by product ID, title, author, currency and store URL |
+
+The daily refresh also checks publisher headlines, DC video listings and TVmaze network and status fields. The site keeps the last successful results per feed. Profiles, movie records and the first-issue scores in Community come from the bundled indexes.
 
 Print comparison links use an ISBN when available or the series title, year and publisher. Digital listings show the edition and last price check. A price observation does not guarantee availability or the lowest price. Previews stay within the site and use public samples or the provider’s embedded reader. Each series shows sources. Artwork and reviews belong to their respective publishers, creators and reviewers. See [cover and spotlight credits](COVERS.md).
 
@@ -67,6 +77,7 @@ Run `npm run check:secrets` after staging changes to check the Git index for com
 | Route | Behavior |
 | --- | --- |
 | `GET /api/catalog` | Catalog, latest releases, calendar coverage and check times |
+| `GET /api/channels` | Character profiles, screen adaptations, news, video listings and feed check times |
 | `GET /api/search` | Query by q, genre, format, publisher, sort, offset and limit |
 | `GET /api/issue` | Known series and issue number, or a current release slug |
 | `GET /api/discover` | Deterministic issue batches by seed and offset |
@@ -75,5 +86,7 @@ Run `npm run check:secrets` after staging changes to check the Git index for com
 | `GET /feed.xml` | Six new picks each Monday |
 
 ## Maintenance
+
+[Character records](data/characters.json) and [screen records](data/screen.json) use stable series IDs to link back to the catalog. Each includes a source URL and original artwork URL. The [publisher snapshot](data/dispatch.json) is the fallback for the feeds in `lib/dispatch.ts`. When a publisher changes its markup, update the parser and the corresponding tests.
 
 Keep the series IDs in `data/editions.json` stable. Match edition references in `data/references.json` and verified Apple Books product IDs in `data/offers.json`. Use `npm run refresh` to update the bundled catalog and `npm run refresh:issues` to refresh the fallback issue index. Review data changes before committing. The production cron updates the runtime cache independently of Git.

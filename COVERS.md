@@ -179,3 +179,11 @@ Publisher marks identify the works in the directory. All marks belong to their o
 ## Open comics
 
 [Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/peppercarrot.html) © David Revoy and contributors, English edition. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Chapter thumbnails and the cover were resized or cropped. Bundled pages were converted to WebP. Episode links, dates, original page order and animation references are in `data/episodes.json` and `lib/episodes.ts`.
+
+## Profiles, film and television
+
+[Character credits](data/characters.json) and [movie and TV credits](data/screen.json) list the source page and the original thumbnail URL in each record. DC and Superhero API supply the character images. Film posters come from DC. TV show records come from [TVmaze](https://www.tvmaze.com/api), with summaries shortened for display under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Artwork belongs to its respective owners.
+
+## Headlines and motion
+
+[News and video listings](data/dispatch.json) reference publisher thumbnails hosted by DC, Image Comics and IDW. The links lead to the publishers’ own sites. The silent gameplay videos in [public/motion](public/motion) were recorded from the [Panel Street renderer](components/street/paint.ts). The five additional loops are original abstract motion graphics for the homepage.

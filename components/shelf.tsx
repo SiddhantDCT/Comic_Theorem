@@ -40,12 +40,13 @@ export function Save({ id, small = false }: { id: string; small?: boolean }) {
   )
 }
 
-type Tile = Pick<Comic, 'title' | 'id' | 'creator' | 'year' | 'format' | 'unit' | 'total'>
+type Tile = Pick<Comic, 'title' | 'id' | 'creator' | 'year' | 'format' | 'unit' | 'total'> &
+  Partial<Pick<Comic, 'score'>>
 export function Cover({ comic: c, progress = false }: { comic: Tile; progress?: boolean }) {
   const { reader } = useReader()
   const item = progress && reader.items.find((i) => i.id === c.id)
   return (
-    <article className="comic">
+    <article className="comic" data-series={c.id} data-score={c.score}>
       <Link prefetch={false} href={'/series/' + c.id} className="cover-link">
         <span className="cover">
           <img

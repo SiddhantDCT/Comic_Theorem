@@ -1,4 +1,5 @@
 'use client'
+import { ChannelNav } from './channels-nav'
 import { Ninja } from '@/components/ninja'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
@@ -10,7 +11,7 @@ import {
   Rss,
   Search,
   X,
-  Shuffle,
+  Bookmark,
   Zap,
   PenTool,
   Flame,
@@ -53,13 +54,6 @@ export function Avatar({ id }: { id: number }) {
     </span>
   )
 }
-const links = [
-  ['Discover', '/'],
-  ['Browse', '/browse'],
-  ['Read', '/read'],
-  ['Collections', '/collections'],
-  ['My Library', '/library'],
-]
 function QuickSearch() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -79,7 +73,7 @@ function QuickSearch() {
       ) {
         e.preventDefault()
         setOpen(true)
-        input.current?.focus()
+        requestAnimationFrame(() => input.current?.focus())
       }
     }
     function outside(e: PointerEvent) {
@@ -227,7 +221,7 @@ function ThemeButton({ initial }: { initial: boolean }) {
   )
 }
 export function Header({ light }: { light: boolean }) {
-  const { reader, setProfile, openSeries, user, setAccount } = useReader()
+  const { reader, setProfile, user, setAccount } = useReader()
   const pathname = usePathname()
   const [menu, setMenu] = useState(false)
   return (
@@ -242,32 +236,19 @@ export function Header({ light }: { light: boolean }) {
           {menu ? <X /> : <Menu />}
         </button>
         <Logo />
-        <nav className={menu ? 'expanded' : ''} aria-label="Main">
-          {links.map(([name, url]) => (
-            <Link
-              key={url}
-              onClick={() => setMenu(false)}
-              href={url}
-              aria-current={pathname === url ? 'page' : undefined}
-            >
-              {name}
-            </Link>
-          ))}
-        </nav>
+        <ChannelNav menu={menu} close={() => setMenu(false)} />
         <div className="tools">
           <QuickSearch />
           <ThemeButton initial={light} />
-          <button
-            className="icon shuffle"
-            aria-label="Surprise me"
-            title="Surprise me"
-            onClick={() => {
-              setMenu(false)
-              openSeries(catalog[Math.floor(Math.random() * catalog.length)].id)
-            }}
+          <Link
+            className="icon library-shortcut"
+            href="/library"
+            onClick={() => setMenu(false)}
+            aria-label="My Library"
+            title="My Library"
           >
-            <Shuffle size={21} strokeWidth={2.3} />
-          </button>
+            <Bookmark size={20} fill={pathname === '/library' ? 'currentColor' : 'none'} />
+          </Link>
           {!user ? (
             <button
               className="btn primary sign-in"
@@ -305,7 +286,8 @@ export function Footer() {
         <span>Cover art belongs to its respective creators and publishers.</span>
         <Link href="/publishers">Publishers</Link>
         <Link href="/releases">New releases</Link>
-        <Link href="/weekly">Weekly picks</Link>
+        <Link href="/community">Community</Link>
+        <Link href="/screen">Movies &amp; TV</Link>
         <a href="/feed.xml">
           <Rss size={16} /> RSS
         </a>

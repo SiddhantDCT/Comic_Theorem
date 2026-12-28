@@ -1,3 +1,5 @@
+import adaptations from '@/data/screen.json'
+import { Personas } from '@/components/cast'
 import { ReadLink } from '@/components/reading-history'
 import { Episodes } from '@/components/reading-room'
 import { Ninja } from '@/components/ninja'
@@ -92,6 +94,7 @@ export default async function Page({ params, searchParams }: Props) {
     ['Format', ref.binding],
     ['Edition date', ref.issued],
   ]
+  const related = adaptations.filter((work) => work.series === id)
   const subjects = c.subjects.filter((s) => !c.genres.includes(s))
   return (
     <article className="series-page">
@@ -248,6 +251,31 @@ export default async function Page({ params, searchParams }: Props) {
         </section>
       </div>
       <Journal id={c.id} />
+      <Personas series={c.id} />
+      {related.length > 0 && (
+        <section className="block">
+          <div className="section-bar">
+            <h2>On screen</h2>
+            <Link className="see-all" href="/screen">
+              All movies & TV <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className="related-films">
+            {related.map((work) => (
+              <Link key={work.id} href={'/screen?work=' + work.id} prefetch={false}>
+                <img src={work.image} alt="" loading="lazy" />
+                <span>
+                  {work.title}
+                  <small>
+                    {work.format} · {work.year}
+                  </small>
+                </span>
+                <ArrowUpRight size={18} />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="block">
         <div className="section-bar">
           <h2>More like this</h2>

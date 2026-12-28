@@ -19,7 +19,7 @@ export function Releases({ releases, preview = false }: { releases: Release[]; p
       )}
       <div className="grid">
         {releases.slice(0, preview ? 6 : undefined).map((r) => (
-          <article key={r.url} className="comic">
+          <article key={r.url} className="comic" data-kind="New issue" data-score={r.score}>
             <Link prefetch={false} className="cover-link" href={'/releases/' + releaseSlug(r)}>
               <span className="cover">
                 <Art src={r.cover} alt={r.title} />

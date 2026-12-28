@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from 'react'
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight } from 'lucide-react'
 import { byId } from '@/lib/catalog'
 import { Ninja } from './ninja'
+import { LoopFilm, PauseMotion, useMotion, useVisible } from './motion'
 import { Save } from './shelf'
 import { Mark } from './mark'
 import { ReadLink } from './reading-history'
@@ -53,6 +54,7 @@ export function Features() {
     <section className="feature-pair block">
       <Link className="promo imprints" href="/publishers">
         <PublisherWall />
+        <LoopFilm film="prism" />
         <span className="promo-copy">
           <strong>
             Big names.
@@ -65,7 +67,7 @@ export function Features() {
         </span>
       </Link>
       <Link className="promo city-card" href="/street" prefetch={false}>
-        <img src="/street.webp" alt="" loading="lazy" />
+        <LoopFilm film="night" />
         <span className="promo-copy">
           <strong>
             Walk down
@@ -80,10 +82,32 @@ export function Features() {
     </section>
   )
 }
-const slides = ['Discover', 'Publishers', 'Vagabond', 'Chainsaw Man', 'One Piece', 'Bleach']
+const slides = ['Discover', 'Publishers', 'Vagabond', 'Chainsaw Man', 'One Piece', 'Bleach', 'Panel Street']
+const films = ['prism', 'prism', 'petals', 'ink', 'confetti', 'shards'] as const
+const duration = 9500
 const choices = ['vagabond', 'chainsaw-man', 'one-piece', 'bleach']
 export function Showcase() {
   const [slide, setSlide] = useState(0)
+  const { playing } = useMotion()
+  const { el, visible } = useVisible()
+  const [focused, focus] = useState(false)
+  const [hover, setHover] = useState(false)
+  const autoplay = playing && visible && !focused && !hover
+  const clock = useRef(duration)
+  useEffect(() => {
+    clock.current = duration
+    focus(false)
+    setHover(false)
+  }, [slide, playing])
+  useEffect(() => {
+    if (!autoplay) return
+    const start = performance.now()
+    const timeout = window.setTimeout(() => setSlide((s) => (s + 1) % slides.length), clock.current)
+    return () => {
+      clearTimeout(timeout)
+      clock.current = Math.max(0, clock.current - (performance.now() - start))
+    }
+  }, [autoplay, slide])
   const [waiting, wait] = useState('')
   const artwork = useRef<HTMLImageElement>(null)
   const touch = useRef({ x: 0, y: 0 })
@@ -110,6 +134,8 @@ export function Showcase() {
   const next = (d: number) => setSlide((s) => (s + d + slides.length) % slides.length)
   return (
     <section
+      ref={el}
+      data-active={autoplay}
       aria-label="Discover Comic Theorem"
       aria-roledescription="carousel"
       className={'showcase exhibit-' + slide}
@@ -122,7 +148,7 @@ export function Showcase() {
         if (Math.abs(dx) > Math.max(55, Math.abs(t.clientY - touch.current.y))) next(dx < 0 ? 1 : -1)
       }}
       onPointerMove={(e) => {
-        if (e.pointerType !== 'mouse') return
+        if (!playing || e.pointerType !== 'mouse') return
         const box = e.currentTarget.getBoundingClientRect()
         e.currentTarget.style.setProperty('--sway', ((e.clientX - box.left) / box.width - 0.5) * -24 + 'px')
         e.currentTarget.style.setProperty('--lift', ((e.clientY - box.top) / box.height - 0.5) * -16 + 'px')
@@ -154,19 +180,32 @@ export function Showcase() {
           </div>
         ) : slide === 1 ? (
           <PublisherWall />
+        ) : slide === 6 ? (
+          <LoopFilm film="night" />
         ) : (
           <picture>
             <source media="(max-width:900px)" srcSet={'/spotlights/' + key + '-small.webp'} />
             <img alt="" fetchPriority="high" src={'/spotlights/' + key + '.webp'} ref={artwork} />
           </picture>
         )}
+        {films[slide] && <LoopFilm film={films[slide]} />}
       </div>
       {waiting === key && (
         <div className="exhibit-pending">
           <Ninja label="Loading artwork" />
         </div>
       )}
-      <div key={'content' + key} className="exhibit-copy" aria-live="polite">
+      <div
+        key={'content' + key}
+        className="exhibit-copy"
+        aria-live={autoplay ? 'off' : 'polite'}
+        onFocus={() => focus(true)}
+        onBlur={() => focus(false)}
+        onPointerOver={(e) => {
+          if (e.pointerType === 'mouse') setHover(!!(e.target as Element).closest('a, button'))
+        }}
+        onPointerLeave={() => setHover(false)}
+      >
         {slide === 0 ? (
           <>
             <h1>
@@ -196,6 +235,20 @@ export function Showcase() {
               </Link>
             </div>
           </>
+        ) : slide === 6 ? (
+          <>
+            <h1>
+              Panel
+              <br />
+              Street<span>.</span>
+            </h1>
+            <p>One street. Fourteen genres. Walk into a shop and find your next comic.</p>
+            <div className="exhibit-actions">
+              <Link className="btn primary" href="/street" prefetch={false}>
+                Play now <ArrowRight />
+              </Link>
+            </div>
+          </>
         ) : (
           book && (
             <>
@@ -215,7 +268,7 @@ export function Showcase() {
           )
         )}
       </div>
-      <div className="slide-pips">
+      <div className="slide-pips" key="dots">
         {slides.map((name, i) => (
           <button
             aria-label={'Show ' + name}
@@ -226,6 +279,7 @@ export function Showcase() {
         ))}
       </div>
       <div className="turns">
+        <PauseMotion />
         <button className="round" aria-label="Previous spotlight" onClick={() => next(-1)}>
           <ChevronLeft />
         </button>

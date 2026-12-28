@@ -16,7 +16,11 @@ function Cards({ items, rail = false }: { items: Choice[]; rail?: boolean }) {
           done = state.finished.includes(item.id)
         const progress = state.positions[item.id]
         return (
-          <article key={item.id} className={'comic ' + (book ? 'short-story' : '')}>
+          <article
+            key={item.id}
+            data-kind={item.genres[0]}
+            className={'comic ' + (book ? 'short-story' : '')}
+          >
             <Link prefetch={false} className="cover-link" href={'/read/' + item.id}>
               <span className="cover">
                 <img loading="lazy" decoding="async" src={item.image} alt="" referrerPolicy="no-referrer" />

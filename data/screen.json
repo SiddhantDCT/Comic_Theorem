@@ -1,0 +1,601 @@
+[
+  {
+    "id": "supergirl-2026",
+    "title": "Supergirl",
+    "year": 2026,
+    "format": "Movie",
+    "source": "DC",
+    "url": "https://www.dc.com/movies/supergirl-2026",
+    "series": "supergirl",
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "detail": "Directed by Craig Gillespie",
+    "note": "Milly Alcock, Matthias Schoenaerts, Eve Ridley, David Krumholtz, Emily Beecham, David Corenswet",
+    "image": "/directory/poster-supergirl-2026.jpg",
+    "imageCredit": "https://static.dc.com/2026-05/2026_05_27_SupergirlMovie_Profile.png?w=384",
+    "tvId": 0
+  },
+  {
+    "id": "superman-2025",
+    "title": "Superman",
+    "year": 2025,
+    "format": "Movie",
+    "source": "DC",
+    "url": "https://www.dc.com/movies/superman-2025",
+    "series": "superman-2023",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "detail": "Directed by James Gunn",
+    "note": "David Corenswet, Rachel Brosnahan, Nicholas Hoult, Edi Gathegi, Anthony Carrigan, Nathan Fillion",
+    "image": "/directory/poster-superman-2025.jpg",
+    "imageCredit": "https://static.dc.com/2025-06/Superman2025_ProdPage_Profile.jpg?w=384",
+    "tvId": 0
+  },
+  {
+    "id": "tv-60920",
+    "title": "The Penguin",
+    "year": 2024,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/60920/the-penguin",
+    "series": "batman-2016",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "detail": "Scripted · HBO · Ended",
+    "note": "Starring Colin Farrell as Oz Cobb (aka The Penguin), the DC Studios series continues filmmaker Matt Reeves' The Batman epic crime saga that began with Warner Bros. Pictures' global blockbuster The Batman. Developed by showrunner Lauren…",
+    "image": "/directory/poster-60920.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/536/1340329.jpg",
+    "tvId": 60920
+  },
+  {
+    "id": "tv-73023",
+    "title": "Dandadan",
+    "year": 2024,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/73023/dandadan",
+    "series": "dandadan",
+    "genres": [
+      "Action",
+      "Anime",
+      "Fantasy"
+    ],
+    "detail": "Animation · AbemaTV · To Be Determined",
+    "note": "When high schooler Momo, from a family of spirit mediums, first meets her classmate Okarun, an occult geek, they argue—Momo believes in ghosts but denies aliens, and Okarun believes in aliens but denies ghosts. When it turns out both…",
+    "image": "/directory/poster-73023.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/537/1344868.jpg",
+    "tvId": 73023
+  },
+  {
+    "id": "tv-58951",
+    "title": "X-Men '97",
+    "year": 2024,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/58951/x-men-97",
+    "series": "x-men",
+    "genres": [
+      "Action",
+      "Science-Fiction"
+    ],
+    "detail": "Animation · Disney+ · Running",
+    "note": "X-Men '97 revisits the iconic era of the 1990s as The X-Men, a band of mutants who use their uncanny gifts to protect a world that hates and fears them, are challenged like never before, forced to face a dangerous and unexpected new future.",
+    "image": "/directory/poster-58951.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/630/1576859.jpg",
+    "tvId": 58951
+  },
+  {
+    "id": "the-flash-2023",
+    "title": "The Flash",
+    "year": 2023,
+    "format": "Movie",
+    "source": "DC",
+    "url": "https://www.dc.com/movies/the-flash-2023",
+    "series": "flash-2023",
+    "genres": [
+      "Action"
+    ],
+    "detail": "Directed by Andy Muschietti",
+    "note": "Ezra Miller, Sasha Calle, Michael Shannon, Ron Livingston, Maribel Verdú, Kiersey Clemons",
+    "image": "/directory/poster-the-flash-2023.jpg",
+    "imageCredit": "https://static.dc.com/2023-05/Movies_Thumb_TheFlash.jpg?w=384",
+    "tvId": 0
+  },
+  {
+    "id": "aquaman-and-the-lost-kingdom-2023",
+    "title": "Aquaman and the Lost Kingdom",
+    "year": 2023,
+    "format": "Movie",
+    "source": "DC",
+    "url": "https://www.dc.com/movies/aquaman-and-the-lost-kingdom-2023",
+    "series": "aquaman",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "detail": "Directed by James Wan",
+    "note": "Jason Momoa, Patrick Wilson, Amber Heard, Yahya Abdul-Mateen II, Nicole Kidman, Dolph Lundgren",
+    "image": "/directory/poster-aquaman-and-the-lost-kingdom-2023.jpg",
+    "imageCredit": "https://static.dc.com/2023-12/Movies_Thumb_AquamanTheLostKingdom_1222.jpg?w=384",
+    "tvId": 0
+  },
+  {
+    "id": "batman-the-doom-that-came-to-gotham-2023",
+    "title": "Batman: The Doom That Came to Gotham",
+    "year": 2023,
+    "format": "Movie",
+    "source": "DC",
+    "url": "https://www.dc.com/movies/batman-the-doom-that-came-to-gotham-2023",
+    "series": "batman",
+    "genres": [
+      "Action",
+      "Horror"
+    ],
+    "detail": "Directed by Sam Liu, Christopher Berkeley",
+    "note": "David Giuntoli, Tati Gabrielle, Christopher Gorham, Patrick Fabian, John DiMaggio, David Dastmalchian",
+    "image": "/directory/poster-batman-the-doom-that-came-to-gotham-2023.jpg",
+    "imageCredit": "https://static.dc.com/2023-04/Movies_Thumb_BatmanDoomCame2Gotham.jpg?w=384",
+    "tvId": 0
+  },
+  {
+    "id": "tv-46065",
+    "title": "One Piece",
+    "year": 2023,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/46065/one-piece",
+    "series": "one-piece",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "detail": "Scripted · Netflix · Running",
+    "note": "With his straw hat and ragtag crew, young pirate Monkey D. Luffy goes on an epic voyage for treasure in this live-action adaptation of the popular manga.",
+    "image": "/directory/poster-46065.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/617/1543011.jpg",
+    "tvId": 46065
+  },
+  {
+    "id": "the-batman-2022",
+    "title": "The Batman",
+    "year": 2022,
+    "format": "Movie",
+    "source": "DC",
+    "url": "https://www.dc.com/movies/the-batman-2022",
+    "series": "batman-year-one",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Crime & Gangster"
+    ],
+    "detail": "Directed by Matt Reeves",
+    "note": "Robert Pattinson, Zoë Kravitz, Paul Dano, Jeffrey Wright, John Turturro, Peter Sarsgaard",
+    "image": "/directory/poster-the-batman-2022.jpg",
+    "imageCredit": "https://static.dc.com/dc/files/default_images/Movies-Thumb_TheBatman_2_6205b82ee37268.37925455.jpg?w=384",
+    "tvId": 0
+  },
+  {
+    "id": "tv-42827",
+    "title": "The Sandman",
+    "year": 2022,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/42827/the-sandman",
+    "series": "sandman",
+    "genres": [
+      "Drama",
+      "Fantasy"
+    ],
+    "detail": "Scripted · Netflix · Ended",
+    "note": "A rich blend of modern myth and dark fantasy in which contemporary fiction, historical drama and legend are seamlessly interwoven, The Sandman follows the people and places affected by Morpheus, the Dream King, as he mends the cosmic —…",
+    "image": "/directory/poster-42827.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/423/1059631.jpg",
+    "tvId": 42827
+  },
+  {
+    "id": "tv-63451",
+    "title": "Chainsaw Man",
+    "year": 2022,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/63451/chainsaw-man",
+    "series": "chainsaw-man",
+    "genres": [
+      "Anime",
+      "Horror",
+      "Supernatural"
+    ],
+    "detail": "Animation · TV Tokyo · Running",
+    "note": "Denji has a simple dream—to live a happy and peaceful life, spending time with a girl he likes. This is a far cry from reality, however, as Denji is forced by the yakuza into killing devils in order to pay off his crushing debts. Using…",
+    "image": "/directory/poster-63451.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/422/1056726.jpg",
+    "tvId": 63451
+  },
+  {
+    "id": "tv-43518",
+    "title": "Moon Knight",
+    "year": 2022,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/43518/moon-knight",
+    "series": "moon-knight",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "detail": "Scripted · Disney+ · Ended",
+    "note": "When Steven Grant, a mild-mannered gift-shop employee, becomes plagued with blackouts and memories of another life, he discovers he has dissociative identity disorder and shares a body with mercenary Marc Spector. As Steven/Marc's…",
+    "image": "/directory/poster-43518.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/407/1019370.jpg",
+    "tvId": 43518
+  },
+  {
+    "id": "tv-60383",
+    "title": "Blue Lock",
+    "year": 2022,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/60383/blue-lock",
+    "series": "blue-lock",
+    "genres": [
+      "Anime",
+      "Sports"
+    ],
+    "detail": "Animation · BS11 · Running",
+    "note": "Japan keeps loosing the World Cup, over and over. After Isagi Yoichi, a forward for a high school team, gets eliminated in the last game in the qualifier for nationals, gets invited to a program called \"Blue Lock\" Their coach will be…",
+    "image": "/directory/poster-60383.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/425/1064782.jpg",
+    "tvId": 60383
+  },
+  {
+    "id": "tv-37196",
+    "title": "Invincible",
+    "year": 2021,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/37196/invincible",
+    "series": "invincible",
+    "genres": [
+      "Drama",
+      "Action",
+      "Science-Fiction"
+    ],
+    "detail": "Animation · Prime Video · Running",
+    "note": "Based on the eponymous comic book, Invincible revolves around Mark Grayson, a normal teenager except for the fact that his father is the most powerful superhero on the planet. Shortly after his 17th birthday, Mark begins to develop…",
+    "image": "/directory/poster-37196.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/618/1545777.jpg",
+    "tvId": 37196
+  },
+  {
+    "id": "tv-48450",
+    "title": "Jujutsu Kaisen",
+    "year": 2020,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/48450/jujutsu-kaisen",
+    "series": "jujutsu-kaisen",
+    "genres": [
+      "Action",
+      "Anime",
+      "Horror",
+      "Supernatural"
+    ],
+    "detail": "Animation · MBS · To Be Determined",
+    "note": "Although Yuji Itadori looks like your average teenager, his immense physical strength is something to behold! Every sports club wants him to join, but Itadori would rather hang out with the school outcasts in the Occult Research Club.…",
+    "image": "/directory/poster-48450.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/608/1521905.jpg",
+    "tvId": 48450
+  },
+  {
+    "id": "tv-37776",
+    "title": "Batwoman",
+    "year": 2019,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/37776/batwoman",
+    "series": "batwoman",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Science-Fiction"
+    ],
+    "detail": "Scripted · The CW · Ended",
+    "note": "Kate Kane, armed with a passion for social justice and a flair for speaking her mind, soars onto the streets of Gotham as Batwoman, an out lesbian and highly trained street fighter primed to snuff out the failing city's criminal…",
+    "image": "/directory/poster-37776.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/361/903721.jpg",
+    "tvId": 37776
+  },
+  {
+    "id": "tv-33452",
+    "title": "Harley Quinn",
+    "year": 2019,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/33452/harley-quinn",
+    "series": "harley-quinn",
+    "genres": [
+      "Comedy",
+      "Action",
+      "Crime"
+    ],
+    "detail": "Animation · HBO Max · To Be Determined",
+    "note": "Harley Quinn, based on the DC characters, focuses on Harley Quinn who has finally broken things off once and for all with the Joker and attempts to make it on her own as the criminal Queenpin of Gotham City. The series features Harley…",
+    "image": "/directory/poster-33452.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/547/1368613.jpg",
+    "tvId": 33452
+  },
+  {
+    "id": "tv-36745",
+    "title": "Doom Patrol",
+    "year": 2019,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/36745/doom-patrol",
+    "series": "doom-patrol",
+    "genres": [
+      "Drama",
+      "Action",
+      "Science-Fiction"
+    ],
+    "detail": "Scripted · HBO Max · Ended",
+    "note": "A re-imagining of one of DC's most beloved group of outcast super heroes: Robotman, Negative Man, Elasti-Woman and Crazy Jane, led by modern-day mad scientist Dr. Niles Caulder (The Chief). The Doom Patrol's members each suffered…",
+    "image": "/directory/poster-36745.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/481/1204053.jpg",
+    "tvId": 36745
+  },
+  {
+    "id": "tv-42155",
+    "title": "Vinland Saga",
+    "year": 2019,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/42155/vinland-saga",
+    "series": "vinland-saga",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Anime"
+    ],
+    "detail": "Animation · NHK · Running",
+    "note": "For a thousand years, the Vikings have made quite a name and reputation for themselves as the strongest families with a thirst for violence. Thorfinn, the son of one of the Vikings' greatest warriors, spends his boyhood in a battlefield…",
+    "image": "/directory/poster-42155.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/508/1270295.jpg",
+    "tvId": 42155
+  },
+  {
+    "id": "tv-27557",
+    "title": "Titans",
+    "year": 2018,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/27557/titans",
+    "series": "titans",
+    "genres": [
+      "Drama",
+      "Action",
+      "Science-Fiction"
+    ],
+    "detail": "Scripted · HBO Max · Ended",
+    "note": "Titans follows young heroes from across the DC Universe as they come of age and find belonging in a gritty take on the classic Teen Titans franchise. Dick Grayson and Rachel Roth, a special young girl possessed by a strange darkness,…",
+    "image": "/directory/poster-27557.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/457/1143752.jpg",
+    "tvId": 27557
+  },
+  {
+    "id": "wonder-woman-2017",
+    "title": "Wonder Woman",
+    "year": 2017,
+    "format": "Movie",
+    "source": "DC",
+    "url": "https://www.dc.com/movies/wonder-woman-2017",
+    "series": "wonder-woman-2023",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "detail": "Directed by Patty Jenkins",
+    "note": "Gal Gadot, Chris Pine, Connie Nielsen, Robin Wright, David Thewlis, Danny Huston",
+    "image": "/directory/poster-wonder-woman-2017.jpg",
+    "imageCredit": "https://static.dc.com/dc/files/default_images/Movies-Thumb_WonderWomanMovie2017_59a4b5f04e7ea5.00139244.jpg?w=384",
+    "tvId": 0
+  },
+  {
+    "id": "tv-16544",
+    "title": "Marvel's The Punisher",
+    "year": 2017,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/16544/marvels-the-punisher",
+    "series": "punisher",
+    "genres": [
+      "Drama",
+      "Action",
+      "Crime"
+    ],
+    "detail": "Scripted · Netflix · Ended",
+    "note": "After exacting revenge on those responsible for the death of his wife and children, Frank Castle uncovers a conspiracy that runs far deeper than New York's criminal underworld. Now known throughout the city as The Punisher, he must…",
+    "image": "/directory/poster-16544.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/500/1250736.jpg",
+    "tvId": 16544
+  },
+  {
+    "id": "tv-1369",
+    "title": "Marvel's Daredevil",
+    "year": 2015,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/1369/marvels-daredevil",
+    "series": "daredevil",
+    "genres": [
+      "Drama",
+      "Action",
+      "Crime"
+    ],
+    "detail": "Scripted · Netflix · Ended",
+    "note": "Matt Murdock, a Marvel Comics hero who's a lawyer by day but fights the bad guys at night to avenge the murder of his father, a boxer. But what sets Matt apart from most superheroes isn't his back story it's his handicap. Matt is blind,…",
+    "image": "/directory/poster-1369.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/171/429391.jpg",
+    "tvId": 1369
+  },
+  {
+    "id": "tv-1850",
+    "title": "Supergirl",
+    "year": 2015,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/1850/supergirl",
+    "series": "supergirl-2025",
+    "genres": [
+      "Drama",
+      "Action",
+      "Science-Fiction"
+    ],
+    "detail": "Scripted · The CW · Ended",
+    "note": "Supergirl is an action-adventure drama based on the DC Comics character Kara Zor-El, Superman's (Kal-El) cousin who, after 12 years of keeping her powers a secret on Earth, decides to finally embrace her superhuman abilities and be the…",
+    "image": "/directory/poster-1850.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/486/1215665.jpg",
+    "tvId": 1850
+  },
+  {
+    "id": "tv-4201",
+    "title": "One-Punch Man",
+    "year": 2015,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/4201/one-punch-man",
+    "series": "one-punch-man",
+    "genres": [
+      "Comedy",
+      "Action",
+      "Anime"
+    ],
+    "detail": "Animation · TV Tokyo · Running",
+    "note": "One-Punch Man is a super hero who has trained so hard that his hair has fallen out, and who can overcome any enemy with one punch. However, because he is so strong, he has become bored and frustrated with winning all his battles so easily.",
+    "image": "/directory/poster-4201.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/598/1496471.jpg",
+    "tvId": 4201
+  },
+  {
+    "id": "tv-13",
+    "title": "The Flash",
+    "year": 2014,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/13/the-flash",
+    "series": "flash-2023",
+    "genres": [
+      "Drama",
+      "Action",
+      "Science-Fiction"
+    ],
+    "detail": "Scripted · The CW · Ended",
+    "note": "After a particle accelerator causes a freak storm, CSI Investigator Barry Allen is struck by lightning and falls into a coma. Months later he awakens with the power of super speed, granting him the ability to move through Central City…",
+    "image": "/directory/poster-13.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/448/1121792.jpg",
+    "tvId": 13
+  },
+  {
+    "id": "tv-919",
+    "title": "Attack on Titan",
+    "year": 2013,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/919/attack-on-titan",
+    "series": "attack-on-titan",
+    "genres": [
+      "Action",
+      "Anime",
+      "Fantasy",
+      "Horror"
+    ],
+    "detail": "Animation · NHK · Ended",
+    "note": "Known in Japan as Shingeki no Kyojin, many years ago, the last remnants of humanity were forced to retreat behind the towering walls of a fortified city to escape the massive, man-eating Titans that roamed the land outside their…",
+    "image": "/directory/poster-919.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/632/1582290.jpg",
+    "tvId": 919
+  },
+  {
+    "id": "tv-73",
+    "title": "The Walking Dead",
+    "year": 2010,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/73/the-walking-dead",
+    "series": "walking-dead",
+    "genres": [
+      "Drama",
+      "Action",
+      "Horror"
+    ],
+    "detail": "Scripted · AMC+ · Ended",
+    "note": "The Walking Dead tells the story of the months and years that follow after a zombie apocalypse. It follows a group of survivors, led by former police officer Rick Grimes, who travel in search of a safe and secure home. As the world…",
+    "image": "/directory/poster-73.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/424/1061900.jpg",
+    "tvId": 73
+  },
+  {
+    "id": "tv-40",
+    "title": "Death Note",
+    "year": 2006,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/40/death-note",
+    "series": "death-note",
+    "genres": [
+      "Anime",
+      "Fantasy",
+      "Thriller"
+    ],
+    "detail": "Animation · NTV · Ended",
+    "note": "Death Note is an anime series based around a manga of the same name whereby a human finds a death god's notebook. Any person's name written in this notebook will die. The main character who finds this noteboook is Light Yagami who faces…",
+    "image": "/directory/poster-40.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/499/1249019.jpg",
+    "tvId": 40
+  },
+  {
+    "id": "tv-951",
+    "title": "Ben 10",
+    "year": 2005,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/951/ben-10",
+    "series": "ben-10",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science-Fiction"
+    ],
+    "detail": "Animation · Cartoon Network · Ended",
+    "note": "First premiering in January 2006, Ben 10 is a Cartoon Network Original Animation Series that finds our hero, 10-year-old Ben Tennyson, discovering an alien \"Omnitrix\" watch that allows him the ability to transform into any one of ten…",
+    "image": "/directory/poster-951.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/6/16288.jpg",
+    "tvId": 951
+  },
+  {
+    "id": "tv-490",
+    "title": "Star Trek",
+    "year": 1966,
+    "format": "TV",
+    "source": "TVmaze",
+    "url": "https://www.tvmaze.com/shows/490/star-trek",
+    "series": "star-trek",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science-Fiction"
+    ],
+    "detail": "Scripted · NBC · Ended",
+    "note": "The original Star Trek series focuses on the 23rd century adventures of Captain James T. Kirk and the U.S.S. Enterprise (NCC-1701), a powerful interstellar spacecraft dispatched by Earth-based Starfleet Command to explore the galaxy.…",
+    "image": "/directory/poster-490.jpg",
+    "imageCredit": "https://static.tvmaze.com/uploads/images/medium_portrait/496/1242166.jpg",
+    "tvId": 490
+  }
+]

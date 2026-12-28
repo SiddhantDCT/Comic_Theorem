@@ -53,7 +53,9 @@ export function Street() {
   const [genre, color] = stops[index]
   const active = byGenre[index]
   useEffect(() => {
-    const slug = new URLSearchParams(location.search).get('genre')
+    const params = new URLSearchParams(location.search)
+    if (params.get('game') === 'dash') setMode('dash')
+    const slug = params.get('genre')
     const n = names.indexOf(slug || '')
     if (n >= 0) {
       position.current = target.current = n

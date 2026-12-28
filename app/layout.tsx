@@ -13,6 +13,9 @@ import './ninja.css'
 import '@fontsource-variable/inter-tight/wght.css'
 import './store.css'
 import './reading.css'
+import './pulse.css'
+import './channels.css'
+import { MotionProvider, Atmosphere } from '@/components/motion'
 import { cookieName, decode } from '@/lib/library'
 import { ReaderProvider } from '@/components/reader'
 import { Footer, Header } from '@/components/header'
@@ -31,19 +34,22 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" data-theme={light ? 'light' : 'dark'}>
       <body>
-        <ReaderProvider initial={reader}>
-          <a className="skip" href="#main">
-            Skip to content
-          </a>
-          <Header light={light} />
-          <main id="main" className="wrap">
-            {children}
-          </main>
-          <Footer />
-          <DialogLayer />
-          <Arcade />
-          <Navigation />
-        </ReaderProvider>
+        <MotionProvider>
+          <ReaderProvider initial={reader}>
+            <Atmosphere />
+            <a className="skip" href="#main">
+              Skip to content
+            </a>
+            <Header light={light} />
+            <main id="main" className="wrap">
+              {children}
+            </main>
+            <Footer />
+            <DialogLayer />
+            <Arcade />
+            <Navigation />
+          </ReaderProvider>
+        </MotionProvider>
       </body>
     </html>
   )
