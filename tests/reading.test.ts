@@ -45,6 +45,7 @@ test('reader routes identify distinct issues with public samples', () => {
     assert.match(p.id, /^[a-z0-9-]+\/\d+(\.\d+)?$/)
     const series = byId.get(p.series)!
     const issue = indexed[series.source + '/' + p.number]
+    if (p.image.startsWith('/')) assert.ok(existsSync('public' + p.image))
     assert.equal(p.title, issue.title)
     assert.ok(series.issues.includes(p.number))
     assert.equal(p.count, issue.previews.length)

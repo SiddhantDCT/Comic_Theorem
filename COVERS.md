@@ -172,6 +172,10 @@ Publisher marks identify the works in the directory. All marks belong to their o
 - [boom](<https://www.boom-studios.com/wp-content/uploads/2023/02/boom-logo-header.webp>)
 - [dark](<https://images.darkhorse.com/wagtail/production/images/dhlogo.original.svg>)
 
+## Issue covers
+
+[Issue cover sources](data/issue-covers.json) pairs additional cover thumbnails with their original Comic Book Roundup URLs. Each issue listing credits its publisher and creators.
+
 ## Open comics
 
 [Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/index.html) © David Revoy and contributors, English edition. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Chapter thumbnails and the cover were resized or cropped. Bundled pages were converted to WebP. Episode links, dates, original page order and animation references are in `data/episodes.json` and `lib/episodes.ts`.

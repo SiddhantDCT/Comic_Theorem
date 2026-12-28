@@ -1197,9 +1197,9 @@ dialog::backdrop {
     display: none;
   }
   .rail {
-    margin-right: -4.5vw;
-    scroll-padding-inline-end: 4.5vw;
-    padding-right: 4.5vw;
+    margin-right: -4vw;
+    scroll-padding-inline-end: 4vw;
+    padding-right: 4vw;
     grid-auto-columns: calc((100% - var(--gap) * 2) / 2.65);
   }
   .quick-save:not(.saved) {
