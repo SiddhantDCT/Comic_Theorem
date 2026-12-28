@@ -1,4 +1,4 @@
-import {Arcade} from '@/components/arcade'
+import { Arcade } from '@/components/arcade'
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import '@fontsource-variable/dm-sans/wght.css'
@@ -19,23 +19,23 @@ export const metadata: Metadata = {
   alternates: { types: { 'application/rss+xml': '/feed.xml' } },
 }
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const jar=await cookies()
-  const reader=decode(jar.get(cookieName)?.value)
-  const light=jar.get('ct-theme')?.value==='light'
+  const jar = await cookies()
+  const reader = decode(jar.get(cookieName)?.value)
+  const light = jar.get('ct-theme')?.value === 'light'
   return (
-    <html lang="en" data-theme={light?"light":"dark"}>
+    <html lang="en" data-theme={light ? 'light' : 'dark'}>
       <body>
         <ReaderProvider initial={reader}>
           <a className="skip" href="#main">
             Skip to content
           </a>
-          <Header light={light}/>
+          <Header light={light} />
           <main id="main" className="wrap">
             {children}
           </main>
           <Footer />
           <DialogLayer />
-          <Arcade/>
+          <Arcade />
         </ReaderProvider>
       </body>
     </html>

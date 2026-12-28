@@ -13,9 +13,19 @@ const normalize = (s: string) =>
     .replace(/×/g, 'x')
     .replace(/[^a-z0-9]/g, '')
 
-
-export function search({ q = '', genre, publisher, format, sort }: Filters,books=catalog) {
-  const searchable=books.map(c=>[c.title,c.originalTitle,c.creator,c.publisher,c.format,...c.genres,...c.creators,...c.subjects].map(normalize))
+export function search({ q = '', genre, publisher, format, sort }: Filters, books = catalog) {
+  const searchable = books.map((c) =>
+    [
+      c.title,
+      c.originalTitle,
+      c.creator,
+      c.publisher,
+      c.format,
+      ...c.genres,
+      ...c.creators,
+      ...c.subjects,
+    ].map(normalize),
+  )
   const words = q.slice(0, 100).split(/\s+/).map(normalize).filter(Boolean)
   if (q.trim() && !words.length) return []
   const key = normalize(q)
@@ -26,7 +36,7 @@ export function search({ q = '', genre, publisher, format, sort }: Filters,books
       (!format || c.format === format) &&
       words.every((word) => searchable[i].some((s) => s.includes(word))),
   )
-  if (sort === 'score') return results.sort((a,b)=>(b.score||0)-(a.score||0))
+  if (sort === 'score') return results.sort((a, b) => (b.score || 0) - (a.score || 0))
   if (sort === 'newest') return results.sort((a, b) => b.year - a.year)
   if (sort === 'oldest') return results.sort((a, b) => a.year - b.year)
   if (sort === 'title') return results.sort((a, b) => a.title.localeCompare(b.title))
@@ -44,7 +54,7 @@ export function search({ q = '', genre, publisher, format, sort }: Filters,books
   return results
 }
 
-export function weekly(date = new Date(),books=catalog) {
+export function weekly(date = new Date(), books = catalog) {
   const week = Math.floor((date.getTime() - Date.UTC(2024, 0, 1)) / 604800000)
   const start = new Date(Date.UTC(2024, 0, 1) + week * 604800000)
   const picks = Array.from(

@@ -42,22 +42,30 @@ test('full catalog round-trips within cookie budget', () => {
   assert.ok(cookie.length < 3800)
   assert.deepEqual(decode(cookie), reader)
 })
-import {tracked,toggleList} from '../lib/reader'
-test('planning, wishlisting and bucket lists are independent and preserve progress',()=>{
- const id='one-piece'
- let reader=applyChange(guest,toggleList(undefined,id,'wishlist'))
- assert.equal(tracked(reader.items[0]),false)
- reader=applyChange(reader,toggleList(reader.items[0],id,'shelved'))
- assert.equal(tracked(reader.items[0]),true)
- reader=applyChange(reader,toggleList({...reader.items[0],chapter:237.5,progress:31},id,'bucket'))
- assert.deepEqual(decode(encode(reader)),reader)
- assert.equal(reader.items[0].chapter,237.5)
- assert.equal(reader.items[0].wishlist,true)
- reader=applyChange(reader,toggleList(reader.items[0],id,'shelved'))
- assert.ok(reader.items[0].wishlist&&reader.items[0].bucket)
- assert.equal(tracked(reader.items[0]),false)
- assert.deepEqual(decode(encode(reader)),reader)
- for(const changes of [{id:'bleach',chapter:687},{chapter:-1},{chapter:3.12},{id:'absolute-batman',chapter:12}]){
-  assert.equal(mutation.safeParse({action:'save',entry:{...newEntry(id),...changes}}).success,false)
- }
+import { tracked, toggleList } from '../lib/reader'
+test('planning, wishlisting and bucket lists are independent and preserve progress', () => {
+  const id = 'one-piece'
+  let reader = applyChange(guest, toggleList(undefined, id, 'wishlist'))
+  assert.equal(tracked(reader.items[0]), false)
+  reader = applyChange(reader, toggleList(reader.items[0], id, 'shelved'))
+  assert.equal(tracked(reader.items[0]), true)
+  reader = applyChange(reader, toggleList({ ...reader.items[0], chapter: 237.5, progress: 31 }, id, 'bucket'))
+  assert.deepEqual(decode(encode(reader)), reader)
+  assert.equal(reader.items[0].chapter, 237.5)
+  assert.equal(reader.items[0].wishlist, true)
+  reader = applyChange(reader, toggleList(reader.items[0], id, 'shelved'))
+  assert.ok(reader.items[0].wishlist && reader.items[0].bucket)
+  assert.equal(tracked(reader.items[0]), false)
+  assert.deepEqual(decode(encode(reader)), reader)
+  for (const changes of [
+    { id: 'bleach', chapter: 687 },
+    { chapter: -1 },
+    { chapter: 3.12 },
+    { id: 'absolute-batman', chapter: 12 },
+  ]) {
+    assert.equal(
+      mutation.safeParse({ action: 'save', entry: { ...newEntry(id), ...changes } }).success,
+      false,
+    )
+  }
 })

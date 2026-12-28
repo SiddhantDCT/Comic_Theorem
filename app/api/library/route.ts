@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { applyChange, decode, encode, mutation } from '@/lib/library'
-import {identify} from '@/lib/account'
+import { identify } from '@/lib/account'
 const headers = { 'Cache-Control': 'private, no-store' }
 export async function GET(req: NextRequest) {
-  const account=await identify(req)
-  if(account instanceof NextResponse)return account
-  const data=req.cookies.get(account.cookie)?.value
-  const reader=decode(data)
-  return NextResponse.json(!data&&account.name?{...reader,name:account.name}:reader, { headers })
+  const account = await identify(req)
+  if (account instanceof NextResponse) return account
+  const data = req.cookies.get(account.cookie)?.value
+  const reader = decode(data)
+  return NextResponse.json(!data && account.name ? { ...reader, name: account.name } : reader, { headers })
 }
 export async function PATCH(req: NextRequest) {
   const site = req.headers.get('sec-fetch-site')
@@ -25,11 +25,14 @@ export async function PATCH(req: NextRequest) {
   }
   const change = mutation.safeParse(payload)
   if (!change.success) return NextResponse.json({ error: 'Invalid reading data.' }, { status: 400, headers })
-  const account=await identify(req)
-  if(account instanceof NextResponse)return account
-  const data=req.cookies.get(account.cookie)?.value
-  const previous=decode(data)
-  const reader=applyChange(!data&&account.name?{...previous,name:account.name}:previous,change.data)
+  const account = await identify(req)
+  if (account instanceof NextResponse) return account
+  const data = req.cookies.get(account.cookie)?.value
+  const previous = decode(data)
+  const reader = applyChange(
+    !data && account.name ? { ...previous, name: account.name } : previous,
+    change.data,
+  )
   const value = encode(reader)
   if (value.length > 3800) return new Response(null, { status: 413 })
   const response = NextResponse.json(reader, { headers })

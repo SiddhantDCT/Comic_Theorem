@@ -2,7 +2,21 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronDown, Menu, Rss, Search, X, Shuffle, Zap, PenTool, Flame, Orbit,Sun,Moon } from 'lucide-react'
+import {
+  ArrowRight,
+  ChevronDown,
+  Menu,
+  Rss,
+  Search,
+  X,
+  Shuffle,
+  Zap,
+  PenTool,
+  Flame,
+  Orbit,
+  Sun,
+  Moon,
+} from 'lucide-react'
 import { catalog, type Comic } from '@/lib/catalog'
 import { useReader } from './reader'
 
@@ -31,8 +45,12 @@ export function Logo() {
   )
 }
 export function Avatar({ id }: { id: number }) {
-  const Icon=[Zap,PenTool,Flame,Orbit][id]||Zap
-  return <span className={'avatar avatar-'+id}><Icon size={21} strokeWidth={2.3}/></span>
+  const Icon = [Zap, PenTool, Flame, Orbit][id] || Zap
+  return (
+    <span className={'avatar avatar-' + id}>
+      <Icon size={21} strokeWidth={2.3} />
+    </span>
+  )
 }
 const links = [
   ['Discover', '/'],
@@ -182,20 +200,28 @@ function QuickSearch() {
     </div>
   )
 }
-function ThemeButton({initial}:{initial:boolean}){
- const [light,setLight]=useState(initial)
- const title=light?'Switch to dark mode':'Switch to light mode'
- function swap(){
-  const name=light?'dark':'light'
-  document.cookie='ct-theme='+name+'; Path=/; Max-Age=31536000; SameSite=Lax'
-  const apply=()=>{document.documentElement.dataset.theme=name;setLight(!light)}
-  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(apply)
-  else apply()
- }
- return <button aria-label={title} title={title} className="icon theme" onClick={swap}>{light?<Moon size={20}/>:<Sun size={21}/>}</button>
+function ThemeButton({ initial }: { initial: boolean }) {
+  const [light, setLight] = useState(initial)
+  const title = light ? 'Switch to dark mode' : 'Switch to light mode'
+  function swap() {
+    const name = light ? 'dark' : 'light'
+    document.cookie = 'ct-theme=' + name + '; Path=/; Max-Age=31536000; SameSite=Lax'
+    const apply = () => {
+      document.documentElement.dataset.theme = name
+      setLight(!light)
+    }
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.startViewTransition(apply)
+    else apply()
+  }
+  return (
+    <button aria-label={title} title={title} className="icon theme" onClick={swap}>
+      {light ? <Moon size={20} /> : <Sun size={21} />}
+    </button>
+  )
 }
-export function Header({light}:{light:boolean}) {
-  const { reader, setProfile, openSeries,user,setAccount } = useReader()
+export function Header({ light }: { light: boolean }) {
+  const { reader, setProfile, openSeries, user, setAccount } = useReader()
   const pathname = usePathname()
   const [menu, setMenu] = useState(false)
   return (
@@ -224,7 +250,7 @@ export function Header({light}:{light:boolean}) {
         </nav>
         <div className="tools">
           <QuickSearch />
-          <ThemeButton initial={light}/>
+          <ThemeButton initial={light} />
           <button
             className="icon shuffle"
             aria-label="Surprise me"
@@ -236,17 +262,29 @@ export function Header({light}:{light:boolean}) {
           >
             <Shuffle size={21} strokeWidth={2.3} />
           </button>
-          {!user?<button className="btn primary sign-in" onClick={()=>{setMenu(false);setAccount(true)}}>Sign in</button>:<button
-            className="profile"
-            aria-label="Reader profile"
-            onClick={() => {
-              setMenu(false)
-              setProfile(true)
-            }}
-          >
-            <Avatar id={reader.avatar} />
-            <ChevronDown size={16} strokeWidth={2.4} />
-          </button>}
+          {!user ? (
+            <button
+              className="btn primary sign-in"
+              onClick={() => {
+                setMenu(false)
+                setAccount(true)
+              }}
+            >
+              Sign in
+            </button>
+          ) : (
+            <button
+              className="profile"
+              aria-label="Reader profile"
+              onClick={() => {
+                setMenu(false)
+                setProfile(true)
+              }}
+            >
+              <Avatar id={reader.avatar} />
+              <ChevronDown size={16} strokeWidth={2.4} />
+            </button>
+          )}
         </div>
       </div>
       {menu && <button className="menu-shade" aria-label="Close menu" onClick={() => setMenu(false)} />}
@@ -259,7 +297,8 @@ export function Footer() {
       <div className="wrap">
         <Logo />
         <span>Cover art belongs to its respective creators and publishers.</span>
-        <Link href="/releases">New releases</Link><Link href="/weekly">Weekly picks</Link>
+        <Link href="/releases">New releases</Link>
+        <Link href="/weekly">Weekly picks</Link>
         <a href="/feed.xml">
           <Rss size={16} /> RSS
         </a>

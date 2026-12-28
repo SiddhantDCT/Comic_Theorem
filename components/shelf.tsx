@@ -19,7 +19,7 @@ import { useRef, useState } from 'react'
 import { collections, select, type Comic } from '@/lib/catalog'
 import { recommendations } from '@/lib/discovery'
 import { useReader } from './reader'
-import {tracked} from '@/lib/reader'
+import { tracked } from '@/lib/reader'
 import { byId } from '@/lib/catalog'
 
 export function Save({ id, small = false }: { id: string; small?: boolean }) {
@@ -41,7 +41,7 @@ export function Save({ id, small = false }: { id: string; small?: boolean }) {
   )
 }
 
-export function Hero({featured}:{featured:Comic[]}) {
+export function Hero({ featured }: { featured: Comic[] }) {
   const [index, setIndex] = useState(0)
   const touch = useRef(0)
   const { openSeries } = useReader()
@@ -61,9 +61,9 @@ export function Hero({featured}:{featured:Comic[]}) {
       }}
     >
       <div className="backdrop" key={c.id} aria-hidden="true">
-        <img src={"/spotlights/"+c.id+".webp"} alt="" fetchPriority="high" />
+        <img src={'/spotlights/' + c.id + '.webp'} alt="" fetchPriority="high" />
       </div>
-      <div className="feature-copy" key={"copy"+c.id} aria-live="polite">
+      <div className="feature-copy" key={'copy' + c.id} aria-live="polite">
         <div className="sticker">
           <Star size={14} fill="currentColor" strokeWidth={2.6} /> Spotlight
         </div>
@@ -94,7 +94,9 @@ export function Hero({featured}:{featured:Comic[]}) {
         ))}
       </div>
       <div className="arrows">
-        <span className="counter">0{index+1} <span>/ 04</span></span>
+        <span className="counter">
+          0{index + 1} <span>/ 04</span>
+        </span>
         <button className="round" aria-label="Previous spotlight" onClick={() => step(-1)}>
           <ChevronLeft />
         </button>
@@ -111,7 +113,7 @@ export function Cover({ comic: c, progress = false }: { comic: Comic; progress?:
   const item = progress && reader.items.find((i) => i.id === c.id)
   return (
     <article className="comic">
-      <Link prefetch={false} href={"/series/"+c.id} className="cover-link">
+      <Link prefetch={false} href={'/series/' + c.id} className="cover-link">
         <span className="cover">
           <img src={'/covers/' + c.id + '.webp'} alt="" width="400" height="600" loading="lazy" />
         </span>
@@ -122,12 +124,16 @@ export function Cover({ comic: c, progress = false }: { comic: Comic; progress?:
             {item.done
               ? 'Completed'
               : item.chapter
-                 ? 'Ch. '+item.chapter+(item.progress?' · Vol. '+item.progress:'')
-                 : !tracked(item)
-                 ? [item.wishlist?'Wishlist':'',item.bucket?'Bucket list':''].filter(Boolean).join(' · ')
-                 : item.progress
-                ? (c.unit === 'issue' ? 'Issue ' : 'Vol. ') + item.progress + (c.total ? ' / ' + c.total : '')
-                : 'Want to read'}
+                ? 'Ch. ' + item.chapter + (item.progress ? ' · Vol. ' + item.progress : '')
+                : !tracked(item)
+                  ? [item.wishlist ? 'Wishlist' : '', item.bucket ? 'Bucket list' : '']
+                      .filter(Boolean)
+                      .join(' · ')
+                  : item.progress
+                    ? (c.unit === 'issue' ? 'Issue ' : 'Vol. ') +
+                      item.progress +
+                      (c.total ? ' / ' + c.total : '')
+                    : 'Plan to read'}
             {!!item.rating && (
               <span>
                 <Star size={14} fill="#ffc522" />

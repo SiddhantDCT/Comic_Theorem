@@ -1,5 +1,5 @@
-import {Stream} from '@/components/stream'
-import {currentCatalog} from '@/lib/live'
+import { Stream } from '@/components/stream'
+import { currentCatalog } from '@/lib/live'
 import { search, type Filters } from '@/lib/discovery'
 import { FilterBar } from '@/components/filters'
 import { Grid } from '@/components/shelf'
@@ -16,7 +16,7 @@ export default async function Browse({
     const val = params[key]
     if (typeof val === 'string' && val) filters[key] = val.slice(0, 100)
   }
-  const results = search(filters,(await currentCatalog()).books)
+  const results = search(filters, (await currentCatalog()).books)
   return (
     <>
       <h1 className="heading">Browse</h1>
@@ -36,7 +36,7 @@ export default async function Browse({
           </Link>
         </div>
       )}
-      {!Object.keys(filters).length&&<Stream seed={Math.floor(Date.now()/86400000)}/>}
+      {!Object.keys(filters).length && <Stream seed={Math.floor(Date.now() / 86400000)} />}
     </>
   )
 }
