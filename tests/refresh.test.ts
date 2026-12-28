@@ -9,7 +9,7 @@ test('published catalog records have a usable source and a dated synopsis', () =
   for (const book of initial.books) {
     assert.match(
       book.source,
-      /^https:\/\/(openlibrary.org|mangadex.org|comicbookroundup.com|imagecomics.com|prhcomics.com)\//,
+      /^https:\/\/(openlibrary.org|mangadex.org|comicbookroundup.com|imagecomics.com|prhcomics.com|www\.peppercarrot\.com)\//,
     )
     assert.ok(Number.isFinite(Date.parse(book.refreshed)))
     assert.ok(book.description.trim().length >= 18)

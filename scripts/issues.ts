@@ -1,5 +1,6 @@
 import { writeFile, readFile } from 'node:fs/promises'
 import { parseIssue, type Issue } from '../lib/issues'
+import { indexed } from '../lib/issue-index'
 import snapshot from '../data/snapshot.json'
 async function main() {
   const entries = Object.fromEntries(
@@ -25,6 +26,7 @@ async function main() {
         : await fetch(url, { signal: AbortSignal.timeout(15000) }).then((r) => r.text())
       output[url] = parseIssue(url, response)
     } catch {
+      if (indexed[url]) output[url] = indexed[url]
       console.warn('Skipped', id)
     }
     if (!process.env.HTML_DIR) await new Promise((r) => setTimeout(r, 800))

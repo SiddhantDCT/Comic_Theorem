@@ -192,6 +192,17 @@ async function single(e: Edition, read: Read) {
   }
   const html = await read(e.source)
   if (e.source.startsWith('https://comicbookroundup.com/')) return seriesPage(e, html)
+  if (e.id === 'pepper-carrot') {
+    if (!html.includes('ep39_The-Tavern') || !html.includes('Pepper')) throw Error('Episode listing changed')
+    return {
+      ...base(
+        e,
+        'Pepper is a young witch learning the magic of Chaosah. Her orange cat Carrot keeps her company through potion contests, magical mishaps and adventures across Hereva.',
+      ),
+      status: '',
+      originalTitle: 'Pepper&Carrot',
+    }
+  }
   const desc = elements(documentOf(html), 'meta').find((el) => attr(el, 'name') === 'description')
   return base(e, attr(desc, 'content'))
 }

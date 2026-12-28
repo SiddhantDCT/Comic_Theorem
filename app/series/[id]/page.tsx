@@ -1,3 +1,5 @@
+import { ReadLink } from '@/components/reading-history'
+import { Episodes } from '@/components/reading-room'
 import { Ninja } from '@/components/ninja'
 import { tile } from '@/lib/catalog'
 import { Suspense } from 'react'
@@ -77,6 +79,7 @@ export default async function Page({ params, searchParams }: Props) {
     ['Credits', c.creators.join(', ')],
     ['Volumes', c.unit === 'volume' && c.total],
     ['Chapters', c.chapters],
+    ['Episodes', c.unit === 'episode' && c.total],
     ['Issues indexed', c.issues.length || (c.unit === 'issue' && c.total)],
     ['Audience', ref.demographic || ref.age],
     ['Diamond ID', ref.diamond],
@@ -133,7 +136,9 @@ export default async function Page({ params, searchParams }: Props) {
           </div>
           <p className="summary">{c.description}</p>
           <SeriesActions book={c}>
-            {number ? (
+            {c.id === 'pepper-carrot' ? (
+              <ReadLink className="btn primary" series />
+            ) : number ? (
               <a className="btn sample" href="#issues">
                 <BookOpen size={18} />
                 {sample?.previews.length || ref.google ? 'Preview & reviews' : 'Issues & reviews'}
@@ -149,6 +154,7 @@ export default async function Page({ params, searchParams }: Props) {
       {number && (
         <IssuePane key={id + number} series={c} number={number} initial={sample} google={ref.google} />
       )}
+      {c.id === 'pepper-carrot' && <Episodes />}
       <div className="info-columns">
         <section>
           <h2>Series details</h2>
@@ -191,6 +197,21 @@ export default async function Page({ params, searchParams }: Props) {
               <p>{offer.author}</p>
               <b>{offer.price ? '$' + offer.price.toFixed(2) : 'Free'}</b>
               <small> USD · Checked {date(offer.checked)}</small>
+            </div>
+          )}
+          {ref.shop && (
+            <div className="sources">
+              <Out href={ref.shop}>{c.id === 'pepper-carrot' ? 'Artist’s shop' : 'Search Apple Books'}</Out>
+              {c.id !== 'pepper-carrot' && (
+                <Out
+                  href={
+                    'https://www.ebay.com/sch/i.html?_nkw=' +
+                    encodeURIComponent(c.title + ' ' + c.year + ' ' + c.publisher + ' comic')
+                  }
+                >
+                  Compare print listings
+                </Out>
+              )}
             </div>
           )}
           {ref.isbn && (

@@ -1,6 +1,4 @@
 'use client'
-import { Ninja } from '@/components/ninja'
-import teasers from '@/data/spotlight.json'
 
 import {
   ArrowRight,
@@ -16,7 +14,7 @@ import {
   Heart,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { collections, select, type Comic } from '@/lib/catalog'
 import { recommendations } from '@/lib/discovery'
 import { useReader } from './reader'
@@ -43,122 +41,6 @@ export function Save({ id, small = false }: { id: string; small?: boolean }) {
 }
 
 type Tile = Pick<Comic, 'title' | 'id' | 'creator' | 'year' | 'format' | 'unit' | 'total'>
-function artwork(id: string, small = false) {
-  return '/spotlights/' + id + (small ? '-small' : '') + '.webp'
-}
-export function Hero({ featured }: { featured: Tile[] }) {
-  const [index, setIndex] = useState(0)
-  const [awaitingArt, waitForArt] = useState(true)
-  const touch = useRef(0)
-  const { openSeries } = useReader()
-  const c = featured[index]
-  const selected = useRef(0)
-  const wrap = (value: number) => (value + featured.length) % featured.length
-  const warm = (i: number) => {
-    const img = new Image()
-    img.src = artwork(featured[i].id, matchMedia('(max-width: 900px)').matches)
-    return img
-  }
-  const show = async (i: number) => {
-    selected.current = i
-    const img = warm(i)
-    try {
-      await img.decode()
-    } catch {}
-    if (i === selected.current) setIndex(i)
-  }
-  const step = (by: number) => void show(wrap(selected.current + by))
-  const startY = useRef(0)
-  return (
-    <section
-      className={'hero slide-' + index}
-      aria-label="Featured series"
-      aria-roledescription="carousel"
-      onTouchStart={(e) => {
-        touch.current = e.touches[0].clientX
-        startY.current = e.touches[0].clientY
-      }}
-      onTouchEnd={(e) => {
-        const dx = e.changedTouches[0].clientX - touch.current
-        if (Math.abs(dx) > Math.max(60, Math.abs(e.changedTouches[0].clientY - startY.current)))
-          step(dx > 0 ? -1 : 1)
-      }}
-    >
-      <div className="backdrop" key={c.id} aria-hidden="true">
-        {awaitingArt && (
-          <span className="ninja-art">
-            <Ninja label="Loading artwork" />
-          </span>
-        )}
-        <picture>
-          <source media="(max-width:900px)" srcSet={artwork(c.id, true)} />
-          <img
-            onLoad={() => waitForArt(false)}
-            onError={() => waitForArt(false)}
-            src={artwork(c.id)}
-            alt=""
-            fetchPriority="high"
-          />
-        </picture>
-      </div>
-      <div className="feature-copy" key={'copy' + c.id} aria-live="polite">
-        <div className="sticker">
-          <Star size={14} fill="currentColor" strokeWidth={2.6} /> Spotlight
-        </div>
-        <h1>{c.title}</h1>
-        <div className="byline">
-          <span>{c.creator}</span>
-          <i />
-          {c.year}
-          <i />
-          {c.format}
-        </div>
-        <p>{teasers[c.id as keyof typeof teasers]}</p>
-        <div className="action-row">
-          <button className="btn primary" onClick={() => openSeries(c.id)}>
-            View series <ArrowUpRight size={19} strokeWidth={2.5} />
-          </button>
-          <Save id={c.id} />
-        </div>
-      </div>
-      <div className="dots">
-        {featured.map((f, i) => (
-          <button
-            aria-label={'Show ' + f.title}
-            aria-pressed={i === index}
-            key={f.id}
-            onPointerEnter={() => warm(i)}
-            onClick={() => show(i)}
-          />
-        ))}
-      </div>
-      <div className="arrows">
-        <span className="counter">
-          0{index + 1} <span>/ 04</span>
-        </span>
-        <button
-          className="round"
-          aria-label="Previous spotlight"
-          onPointerEnter={() => warm(wrap(index + -1))}
-          onFocus={() => warm(wrap(index + -1))}
-          onClick={() => step(-1)}
-        >
-          <ChevronLeft />
-        </button>
-        <button
-          className="round"
-          aria-label="Next spotlight"
-          onPointerEnter={() => warm(wrap(index + 1))}
-          onFocus={() => warm(wrap(index + 1))}
-          onClick={() => step(1)}
-        >
-          <ChevronRight />
-        </button>
-      </div>
-    </section>
-  )
-}
-
 export function Cover({ comic: c, progress = false }: { comic: Tile; progress?: boolean }) {
   const { reader } = useReader()
   const item = progress && reader.items.find((i) => i.id === c.id)
@@ -188,7 +70,7 @@ export function Cover({ comic: c, progress = false }: { comic: Tile; progress?: 
                       .filter(Boolean)
                       .join(' · ')
                   : item.progress
-                    ? (c.unit === 'issue' ? 'Issue ' : 'Vol. ') +
+                    ? (c.unit === 'issue' ? 'Issue ' : c.unit === 'episode' ? 'Ep. ' : 'Vol. ') +
                       item.progress +
                       (c.total ? ' / ' + c.total : '')
                     : 'Plan to read'}
@@ -335,7 +217,7 @@ export function Lists({ preview = false }: { preview?: boolean }) {
       )}
       <div className="list-grid">
         {collections.slice(0, preview ? 3 : undefined).map((list, i) => (
-          <Link key={list.slug} className={'list color-' + i} href={'/collections?list=' + list.slug}>
+          <Link key={list.slug} className={'list color-' + (i % 6)} href={'/collections?list=' + list.slug}>
             <span>
               <small>{list.ids.split(' ').length} titles</small>
               <b>{list.title}</b>

@@ -35,7 +35,7 @@ export function Logo() {
         />
         <path
           d="M26 2h17L30 17h9L18 41l4-18h-8z"
-          fill="#ffca13"
+          fill="#c9fa33"
           stroke="currentColor"
           strokeWidth="2.6"
           strokeLinejoin="round"
@@ -56,6 +56,7 @@ export function Avatar({ id }: { id: number }) {
 const links = [
   ['Discover', '/'],
   ['Browse', '/browse'],
+  ['Read', '/read'],
   ['Collections', '/collections'],
   ['My Library', '/library'],
 ]
@@ -302,6 +303,7 @@ export function Footer() {
       <div className="wrap">
         <Logo />
         <span>Cover art belongs to its respective creators and publishers.</span>
+        <Link href="/publishers">Publishers</Link>
         <Link href="/releases">New releases</Link>
         <Link href="/weekly">Weekly picks</Link>
         <a href="/feed.xml">

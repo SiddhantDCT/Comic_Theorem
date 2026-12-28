@@ -6,7 +6,7 @@ import { getCache } from '@vercel/functions'
 import initial from '../data/snapshot.json'
 import type { Snapshot } from './sources'
 
-const key = 'catalog-v5'
+const key = 'catalog-v6'
 const store = getCache({ namespace: 'comic-theorem' })
 const fallback: Snapshot = { weeks: calendar, offers: offerIndex, ...initial }
 export async function latest(): Promise<Snapshot> {

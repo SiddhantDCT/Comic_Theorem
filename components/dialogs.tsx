@@ -162,7 +162,7 @@ export function Tracker({ c, item }: { c: Comic; item: Entry }) {
         </div>
       )}
       <div className="stat-row">
-        <span>{c.unit === 'issue' ? 'Issues' : 'Volumes'} read</span>
+        <span>{c.unit === 'issue' ? 'Issues' : c.unit === 'episode' ? 'Episodes' : 'Volumes'} read</span>
         <Stepper
           current={item.progress}
           max={c.total}
@@ -200,7 +200,7 @@ function Profile() {
   const close = () => setProfile(false)
   async function importFile(file: File) {
     try {
-      if (file.size > 16384) throw new Error()
+      if (file.size > 32768) throw new Error()
       const data = JSON.parse(await file.text())
       if (!Array.isArray(data?.items) || !Number.isInteger(data.avatar) || typeof data.name !== 'string')
         throw new Error()

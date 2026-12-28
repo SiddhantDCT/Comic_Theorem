@@ -522,5 +522,330 @@
   },
   "wolverine": {
     "coverCredit": "https://images.comicbookroundup.com/img/covers/w/wolverine-(2024)/1.webp"
+  },
+  "wonder-woman-2023": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/w/wonder-woman-(2023)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Wonder%20Woman%20Tom%20King"
+  },
+  "universal-monsters-the-bride-of-frankenstein-lives": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/u/universal-monsters-bride-of-frankenstein-lives-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Universal%20Monsters%3A%20The%20Bride%20of%20Frankenstein%20Lives%20Kelly%20Thompson"
+  },
+  "daredevil-2026": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/d/daredevil-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Daredevil%20Stephanie%20Phillips"
+  },
+  "superman-2023": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/superman-(2023)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Superman%20Joshua%20Williamson"
+  },
+  "zatanna": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/z/zatanna-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Zatanna%20Jamal%20Campbell"
+  },
+  "uncanny-x-men": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/u/uncanny-x-men-(2024)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Uncanny%20X-Men%20Gail%20Simone"
+  },
+  "flash-2023": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/f/flash-(2023)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Flash%20Simon%20Spurrier"
+  },
+  "harley-quinn": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/h/harley-quinn-(2021)/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Harley%20Quinn%20Stephanie%20Phillips"
+  },
+  "justice-league-unlimited": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/j/justice-league-unlimited-(2024)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Justice%20League%20Unlimited%20Mark%20Waid"
+  },
+  "hornsby-halo": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/h/hornsby--halo-(image)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Hornsby%20%26%20Halo%20Peter%20J.%20Tomasi"
+  },
+  "miles-morales-spider-man": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/m/miles-morales-spider-man-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Miles%20Morales%3A%20Spider-Man%20Bryan%20Hill"
+  },
+  "feral": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/f/feral-(2024)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Feral%20Tony%20Fleecs"
+  },
+  "hyde-street": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/h/hyde-street-(2024)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Hyde%20Street%20Geoff%20Johns"
+  },
+  "punisher": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/p/punisher-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Punisher%20Ben%20Percy"
+  },
+  "vampirella": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/v/vampirella-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Vampirella%20Christopher%20Priest"
+  },
+  "teenage-mutant-ninja-turtles-shredder": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/teenage-mutant-ninja-turtles-shredder-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Teenage%20Mutant%20Ninja%20Turtles%3A%20Shredder%20Dan%20Watters"
+  },
+  "the-horror-of-godzilla": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/the-horror-of-godzilla-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=The%20Horror%20of%20Godzilla%20Ethan%20S.%20Parker"
+  },
+  "capes": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/c/capes-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Capes%20Robert%20Kirkman"
+  },
+  "the-scorched": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/the-scorched-(2022)/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=The%20Scorched%20Sean%20Lewis"
+  },
+  "the-amazing-venom": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/the-amazing-venom-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=The%20Amazing%20Venom%20Jordan%20Morris"
+  },
+  "sabrina-the-teenage-witch": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/sabrina-the-teenage-witch-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Sabrina%20the%20Teenage%20Witch%20Corinna%20Bechko"
+  },
+  "conan-the-barbarian": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/c/conan-the-barbarian-(2023)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Conan%20The%20Barbarian%20Jim%20Zub"
+  },
+  "avengers": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/a/avengers-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Avengers%20Chip%20Zdarsky"
+  },
+  "midnight-spider-man": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/m/midnight-spider-man-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Midnight%20Spider-Man%20Phillip%20Kennedy%20Johnson"
+  },
+  "batman-superman-worlds-finest": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/batman--superman-worlds-finest-(2022)/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Batman%20%2F%20Superman%3A%20World's%20Finest%20Mark%20Waid"
+  },
+  "iron-man-2026": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/i/iron-man-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Iron%20Man%20Joshua%20Williamson"
+  },
+  "batwoman": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/batwoman-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Batwoman%20Greg%20Rucka"
+  },
+  "titans": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/titans-(2023)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Titans%20Tom%20Taylor"
+  },
+  "superman-unlimited": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/superman-unlimited-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Superman%20Unlimited%20Dan%20Slott"
+  },
+  "star-trek": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/star-trek-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Star%20Trek%20Christopher%20Cantwell"
+  },
+  "power-rangers-unlimited": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/p/power-rangers-unlimited-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Power%20Rangers%20Unlimited%20Joey%20Esposito"
+  },
+  "fantastic-four-2025": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/f/fantastic-four-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Fantastic%20Four%20Ryan%20North"
+  },
+  "end-of-life": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/e/end-of-life-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=End%20of%20Life%20Kyle%20Starks"
+  },
+  "deathstroke-the-terminator": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/d/deathstroke-the-terminator-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Deathstroke%3A%20The%20Terminator%20Tony%20Fleecs"
+  },
+  "dorc": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/d/dorc-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=D'Orc%20Brett%20Bean"
+  },
+  "redcoat": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/r/redcoat-(2024)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Redcoat%20Geoff%20Johns"
+  },
+  "catwoman": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/c/catwoman-(2018)/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Catwoman%20Joelle%20Jones"
+  },
+  "lobo": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/l/lobo-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Lobo%20Skottie%20Young"
+  },
+  "death-vigil": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/d/death-vigil-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Death%20Vigil%20Stjepan%20Sejic"
+  },
+  "spectacular-spider-man-brand-new-day": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/spectacular-spider-man-brand-new-day-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Spectacular%20Spider-Man%3A%20Brand%20New%20Day%20Dan%20Slott"
+  },
+  "doom-patrol": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/d/doom-patrol-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Doom%20Patrol%20Darcy%20Van%20Poelgeest"
+  },
+  "legion-of-super-heroes": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/l/legion-of-super-heroes-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Legion%20of%20Super-Heroes%20Joshua%20Williamson"
+  },
+  "teen-titans": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/teen-titans-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Teen%20Titans%20Kyle%20Higgins"
+  },
+  "barbara-gordon-breakout": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/barbara-gordon-breakout-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Barbara%20Gordon%3A%20Breakout%20Mariko%20Tamaki"
+  },
+  "aquaman": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/a/aquaman-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Aquaman%20Jeremy%20Adams"
+  },
+  "supergirl-2025": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/supergirl-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Supergirl%20Sophie%20Campbell"
+  },
+  "the-fury-of-firestorm": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/the-fury-of-firestorm-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=The%20Fury%20of%20Firestorm%20Jeff%20Lemire"
+  },
+  "green-lantern-corps": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/g/green-lantern-corps-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Green%20Lantern%20Corps%20Jeremy%20Adams"
+  },
+  "speed-racer": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/speed-racer-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Speed%20Racer%20David%20Pepose"
+  },
+  "black-cat": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/black-cat-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Black%20Cat%20G.%20Willow%20Wilson"
+  },
+  "captain-america-2025": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/c/captain-america-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Captain%20America%20Chip%20Zdarsky"
+  },
+  "wade-wilson-deadpool": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/w/wade-wilson-deadpool-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Wade%20Wilson%3A%20Deadpool%20Ben%20Percy"
+  },
+  "batgirl": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/batgirl-(2024)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Batgirl%20Tate%20Brombal"
+  },
+  "blood-thunder": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/blood--thunder-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Blood%20%26%20Thunder%20Benito%20Cereno"
+  },
+  "sonic-the-hedgehog": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/sonic-the-hedgehog-(2018)/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Sonic%20The%20Hedgehog%20Ian%20Flynn"
+  },
+  "marvel-zombies-war-zone": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/m/marvel-zombies-war-zone-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Marvel%20Zombies%3A%20War%20Zone%20Tom%20Waltz"
+  },
+  "the-last-starfighter": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/the-last-starfighter-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=The%20Last%20Starfighter%20Benjamin%20Raab"
+  },
+  "jonah-hex-and-the-shadow-of-death": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/j/jonah-hex-and-the-shadow-of-death-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Jonah%20Hex%20and%20the%20Shadow%20of%20Death%20Michael%20Walsh"
+  },
+  "poison-ivy": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/p/poison-ivy-(2022)/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Poison%20Ivy%20G.%20Willow%20Wilson"
+  },
+  "ben-10": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/ben-10-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Ben%2010%20Joe%20Casey"
+  },
+  "star-wars-the-fall-of-kylo-ren": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/star-wars-the-fall-of-kylo-ren-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Star%20Wars%3A%20The%20Fall%20Of%20Kylo%20Ren%20Charles%20Soule"
+  },
+  "star-trek-zero-point": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/s/star-trek-zero-point-(2026)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Star%20Trek%3A%20Zero%20Point%20Charlie%20Jane%20Anders"
+  },
+  "the-twilight-zone": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/the-twilight-zone-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=The%20Twilight%20Zone%20Dan%20Watters"
+  },
+  "terrorbytes": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/terrorbytes-(2025)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Terrorbytes%20Mark%20Russell"
+  },
+  "east-of-west": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/e/east-of-west/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=East%20of%20West%20Jonathan%20Hickman"
+  },
+  "descender": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/d/descender/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Descender%20Jeff%20Lemire"
+  },
+  "deadly-class": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/d/deadly-class/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Deadly%20Class%20Rick%20Remender"
+  },
+  "black-science": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/black-science/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Black%20Science%20Rick%20Remender"
+  },
+  "criminal": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/c/criminal-(2019)/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Criminal%20Ed%20Brubaker"
+  },
+  "geiger": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/g/geiger-(2024)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Geiger%20Geoff%20Johns"
+  },
+  "beneath-the-trees": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/beneath-the-trees-where-nobody-sees-(2023)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Beneath%20the%20Trees%20Where%20Nobody%20Sees%20Patrick%20Horvath"
+  },
+  "ice-cream-man": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/i/ice-cream-man/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Ice%20Cream%20Man%20W.%20Maxwell%20Prince"
+  },
+  "black-hammer": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/black-hammer/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Black%20Hammer%20Jeff%20Lemire"
+  },
+  "tmnt-24": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/teenage-mutant-ninja-turtles-(2024)/1.webp",
+    "shop": "https://books.apple.com/us/search?term=Teenage%20Mutant%20Ninja%20Turtles%20Jason%20Aaron"
+  },
+  "immortal-hulk": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/i/immortal-hulk/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Immortal%20Hulk%20Al%20Ewing"
+  },
+  "mister-miracle": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/m/mister-miracle/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Mister%20Miracle%20Tom%20King"
+  },
+  "batman-2016": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/b/batman-(2016)/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Batman%20Tom%20King"
+  },
+  "gideon-falls": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/g/gideon-falls/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Gideon%20Falls%20Jeff%20Lemire"
+  },
+  "wytches": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/w/wytches/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=Wytches%20Scott%20Snyder"
+  },
+  "manhattan-projects": {
+    "coverCredit": "https://images.comicbookroundup.com/img/covers/t/the-manhattan-projects/1.jpg",
+    "shop": "https://books.apple.com/us/search?term=The%20Manhattan%20Projects%20Jonathan%20Hickman"
+  },
+  "pepper-carrot": {
+    "coverCredit": "https://www.peppercarrot.com/cache/gfx_Pepper-and-Carrot_by-David-Revoy_E01_480x399px_89q_231682.jpg",
+    "publisher": "https://www.peppercarrot.com/en/webcomics/index.html",
+    "shop": "https://www.davidrevoy.com/static9/shop"
   }
 }

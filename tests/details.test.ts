@@ -11,7 +11,15 @@ test('edition identifiers, issue selections and releases resolve to known record
   for (const c of catalog) {
     const ref = references[c.id]
     assert.ok(ref.coverCredit.startsWith('https://'))
-    assert.ok(offerIndex[c.id] || ref.isbn, c.id)
+    assert.ok(
+      offerIndex[c.id] ||
+        ref.isbn ||
+        (ref.shop &&
+          /^https:\/\/(books\.apple\.com\/us\/search\?term=|www\.davidrevoy\.com\/static9\/shop)/.test(
+            ref.shop,
+          )),
+      c.id,
+    )
     if (ref.isbn)
       assert.equal([...ref.isbn].reduce((n, d, i) => n + Number(d) * (i % 2 ? 3 : 1), 0) % 10, 0, c.id)
     if (c.issues.length) {

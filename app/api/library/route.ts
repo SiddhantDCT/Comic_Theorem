@@ -21,7 +21,7 @@ export async function PATCH(req: NextRequest) {
       .match(/^application\/json$/)
   )
     return new Response(null, { status: 415 })
-  const body = await readText(req, 16384).catch(() => null)
+  const body = await readText(req, 32768).catch(() => null)
   if (body === null) return new Response(null, { status: 413, headers })
   let payload: unknown
   try {

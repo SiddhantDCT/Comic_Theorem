@@ -1019,5 +1019,1222 @@
     "format": "Comic",
     "unit": "issue",
     "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/wolverine-(2024)"
+  },
+  {
+    "id": "wonder-woman-2023",
+    "title": "Wonder Woman",
+    "creator": "Tom King & Daniel Sampere",
+    "publisher": "DC",
+    "year": 2023,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/wonder-woman-(2023)",
+    "genres": [
+      "Superhero",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": "universal-monsters-the-bride-of-frankenstein-lives",
+    "title": "Universal Monsters: The Bride of Frankenstein Lives",
+    "creator": "Kelly Thompson & Mattia de Iulis",
+    "publisher": "Image",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/universal-monsters-the-bride-of-frankenstein-lives-(2026)",
+    "genres": [
+      "Horror",
+      "Drama"
+    ]
+  },
+  {
+    "id": "daredevil-2026",
+    "title": "Daredevil",
+    "creator": "Stephanie Phillips & Lee Garbett",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/daredevil-(2026)",
+    "genres": [
+      "Superhero",
+      "Crime"
+    ]
+  },
+  {
+    "id": "superman-2023",
+    "title": "Superman",
+    "creator": "Joshua Williamson & Jamal Campbell",
+    "publisher": "DC",
+    "year": 2023,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/superman-(2023)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "zatanna",
+    "title": "Zatanna",
+    "creator": "Jamal Campbell",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/zatanna-(2026)",
+    "genres": [
+      "Fantasy",
+      "Superhero"
+    ]
+  },
+  {
+    "id": "uncanny-x-men",
+    "title": "Uncanny X-Men",
+    "creator": "Gail Simone & David Marquez",
+    "publisher": "Marvel",
+    "year": 2024,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/uncanny-x-men-(2024)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "flash-2023",
+    "title": "Flash",
+    "creator": "Simon Spurrier & Mike Deodato",
+    "publisher": "DC",
+    "year": 2023,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/flash-(2023)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "harley-quinn",
+    "title": "Harley Quinn",
+    "creator": "Stephanie Phillips & Riley Rossmo",
+    "publisher": "DC",
+    "year": 2021,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/harley-quinn-(2021)",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Superhero"
+    ]
+  },
+  {
+    "id": "justice-league-unlimited",
+    "title": "Justice League Unlimited",
+    "creator": "Mark Waid & Dan Mora",
+    "publisher": "DC",
+    "year": 2024,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/justice-league-unlimited-(2024)",
+    "genres": [
+      "Superhero",
+      "Action"
+    ]
+  },
+  {
+    "id": "hornsby-halo",
+    "title": "Hornsby & Halo",
+    "creator": "Peter J. Tomasi & Peter Snejbjerg",
+    "publisher": "Image",
+    "year": 2024,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/hornsby-halo-(2024)",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "miles-morales-spider-man",
+    "title": "Miles Morales: Spider-Man",
+    "creator": "Bryan Hill & Nico Leon",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/miles-morales-spider-man-(2026)",
+    "genres": [
+      "Superhero",
+      "Action"
+    ]
+  },
+  {
+    "id": "feral",
+    "title": "Feral",
+    "creator": "Tony Fleecs & Trish Forstner",
+    "publisher": "Image",
+    "year": 2024,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/feral-(2024)",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ]
+  },
+  {
+    "id": "hyde-street",
+    "title": "Hyde Street",
+    "creator": "Geoff Johns & Ivan Reis",
+    "publisher": "Image",
+    "year": 2024,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/hyde-street-(2024)",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ]
+  },
+  {
+    "id": "punisher",
+    "title": "Punisher",
+    "creator": "Ben Percy & Jose Luis Soares",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/punisher-(2026)",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ]
+  },
+  {
+    "id": "vampirella",
+    "title": "Vampirella",
+    "creator": "Christopher Priest & Davis Goetten",
+    "publisher": "Dynamite",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dynamite/vampirella-(2026)",
+    "genres": [
+      "Horror",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": "teenage-mutant-ninja-turtles-shredder",
+    "title": "Teenage Mutant Ninja Turtles: Shredder",
+    "creator": "Dan Watters & Michele Bandini",
+    "publisher": "IDW",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/idw-publishing/teenage-mutant-ninja-turtles-shredder-(2025)",
+    "genres": [
+      "Action",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "the-horror-of-godzilla",
+    "title": "The Horror of Godzilla",
+    "creator": "Ethan S. Parker & Griffin Sheridan",
+    "publisher": "IDW",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/idw-publishing/the-horror-of-godzilla-(2026)",
+    "genres": [
+      "Horror",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "capes",
+    "title": "Capes",
+    "creator": "Robert Kirkman & Mark Englert",
+    "publisher": "Image",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/capes-(2025)",
+    "genres": [
+      "Superhero",
+      "Comedy"
+    ]
+  },
+  {
+    "id": "the-scorched",
+    "title": "The Scorched",
+    "creator": "Sean Lewis & Stephen Segovia",
+    "publisher": "Image",
+    "year": 2022,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/the-scorched-(2022)",
+    "genres": [
+      "Superhero",
+      "Horror"
+    ]
+  },
+  {
+    "id": "the-amazing-venom",
+    "title": "The Amazing Venom",
+    "creator": "Jordan Morris & Luke Ross",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/the-amazing-venom-(2026)",
+    "genres": [
+      "Superhero",
+      "Action"
+    ]
+  },
+  {
+    "id": "sabrina-the-teenage-witch",
+    "title": "Sabrina the Teenage Witch",
+    "creator": "Corinna Bechko & Kano",
+    "publisher": "Oni Press",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/oni-press/sabrina-the-teenage-witch-(2026)",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "conan-the-barbarian",
+    "title": "Conan The Barbarian",
+    "creator": "Jim Zub & Roberto de la Torre",
+    "publisher": "Titan Comics",
+    "year": 2023,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/titan-books/conan-the-barbarian-(2023)",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": "avengers",
+    "title": "Avengers",
+    "creator": "Chip Zdarsky & Marco Checchetto",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/avengers-(2026)",
+    "genres": [
+      "Superhero",
+      "Action"
+    ]
+  },
+  {
+    "id": "midnight-spider-man",
+    "title": "Midnight Spider-Man",
+    "creator": "Phillip Kennedy Johnson & ScieTronc",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/midnight-spider-man-(2026)",
+    "genres": [
+      "Superhero",
+      "Action"
+    ]
+  },
+  {
+    "id": "batman-superman-worlds-finest",
+    "title": "Batman / Superman: World's Finest",
+    "creator": "Mark Waid & Dan Mora",
+    "publisher": "DC",
+    "year": 2022,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/batman-superman-worlds-finest-(2022)",
+    "genres": [
+      "Superhero",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "iron-man-2026",
+    "title": "Iron Man",
+    "creator": "Joshua Williamson & Carmen Carnero",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/iron-man-(2026)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "batwoman",
+    "title": "Batwoman",
+    "creator": "Greg Rucka & DaNi",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/batwoman-(2026)",
+    "genres": [
+      "Crime",
+      "Superhero"
+    ]
+  },
+  {
+    "id": "titans",
+    "title": "Titans",
+    "creator": "Tom Taylor & Nicola Scott",
+    "publisher": "DC",
+    "year": 2023,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/titans-(2023)",
+    "genres": [
+      "Superhero",
+      "Action"
+    ]
+  },
+  {
+    "id": "superman-unlimited",
+    "title": "Superman Unlimited",
+    "creator": "Dan Slott & Rafael Albuquerque",
+    "publisher": "DC",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/superman-unlimited-(2025)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "star-trek",
+    "title": "Star Trek",
+    "creator": "Christopher Cantwell & Dennis Menheere",
+    "publisher": "IDW",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/idw-publishing/star-trek-(2026)",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "power-rangers-unlimited",
+    "title": "Power Rangers Unlimited",
+    "creator": "Joey Esposito & Alessio Zonno",
+    "publisher": "BOOM! Studios",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/boom-studios/power-rangers-unlimited-(2026)",
+    "genres": [
+      "Superhero",
+      "Action"
+    ]
+  },
+  {
+    "id": "fantastic-four-2025",
+    "title": "Fantastic Four",
+    "creator": "Ryan North & Humberto Ramos",
+    "publisher": "Marvel",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/fantastic-four-(2025)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "end-of-life",
+    "title": "End of Life",
+    "creator": "Kyle Starks & Steve Pugh",
+    "publisher": "Vertigo",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/vertigo/end-of-life-(2026)",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ]
+  },
+  {
+    "id": "deathstroke-the-terminator",
+    "title": "Deathstroke: The Terminator",
+    "creator": "Tony Fleecs & Carmine Di Giandomenico",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/deathstroke-the-terminator-(2026)",
+    "genres": [
+      "Action",
+      "Crime"
+    ]
+  },
+  {
+    "id": "dorc",
+    "title": "D'Orc",
+    "creator": "Brett Bean",
+    "publisher": "Image",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/dorc-(2026)",
+    "genres": [
+      "Fantasy",
+      "Comedy"
+    ]
+  },
+  {
+    "id": "redcoat",
+    "title": "Redcoat",
+    "creator": "Geoff Johns & Bryan Hitch",
+    "publisher": "Image",
+    "year": 2024,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/redcoat-(2024)",
+    "genres": [
+      "Historical",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "catwoman",
+    "title": "Catwoman",
+    "creator": "Joelle Jones",
+    "publisher": "DC",
+    "year": 2018,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/catwoman-(2018)",
+    "genres": [
+      "Crime",
+      "Superhero"
+    ]
+  },
+  {
+    "id": "lobo",
+    "title": "Lobo",
+    "creator": "Skottie Young & Jorge Corona",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/lobo-(2026)",
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "death-vigil",
+    "title": "Death Vigil",
+    "creator": "Stjepan Sejic",
+    "publisher": "Image",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/death-vigil-(2026)",
+    "genres": [
+      "Fantasy",
+      "Horror"
+    ]
+  },
+  {
+    "id": "spectacular-spider-man-brand-new-day",
+    "title": "Spectacular Spider-Man: Brand New Day",
+    "creator": "Dan Slott & Marcus To",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/spectacular-spider-man-brand-new-day-(2026)",
+    "genres": [
+      "Superhero",
+      "Action"
+    ]
+  },
+  {
+    "id": "doom-patrol",
+    "title": "Doom Patrol",
+    "creator": "Darcy Van Poelgeest & Niko Henrichon",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/doom-patrol-(2026)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "legion-of-super-heroes",
+    "title": "Legion of Super-Heroes",
+    "creator": "Joshua Williamson & Hayden Sherman",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/legion-of-super-heroes-(2026)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "teen-titans",
+    "title": "Teen Titans",
+    "creator": "Kyle Higgins & Daniele Di Nicuolo",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/teen-titans-(2026)",
+    "genres": [
+      "Superhero",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "barbara-gordon-breakout",
+    "title": "Barbara Gordon: Breakout",
+    "creator": "Mariko Tamaki & Amancay Nahuelpan",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/barbara-gordon-breakout-(2026)",
+    "genres": [
+      "Action",
+      "Crime"
+    ]
+  },
+  {
+    "id": "aquaman",
+    "title": "Aquaman",
+    "creator": "Jeremy Adams & John Timms",
+    "publisher": "DC",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/aquaman-(2025)",
+    "genres": [
+      "Superhero",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": "supergirl-2025",
+    "title": "Supergirl",
+    "creator": "Sophie Campbell",
+    "publisher": "DC",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/supergirl-(2025)",
+    "genres": [
+      "Superhero",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "the-fury-of-firestorm",
+    "title": "The Fury of Firestorm",
+    "creator": "Jeff Lemire & Rafael de Latorre",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/the-fury-of-firestorm-(2026)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "green-lantern-corps",
+    "title": "Green Lantern Corps",
+    "creator": "Jeremy Adams & Fernando Pasarin",
+    "publisher": "DC",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/green-lantern-corps-(2025)",
+    "genres": [
+      "Superhero",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "speed-racer",
+    "title": "Speed Racer",
+    "creator": "David Pepose & Davide Tinto",
+    "publisher": "Mad Cave Studios",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/mad-cave-studios/speed-racer-(2025)",
+    "genres": [
+      "Sports",
+      "Action"
+    ]
+  },
+  {
+    "id": "black-cat",
+    "title": "Black Cat",
+    "creator": "G. Willow Wilson & Gleb Melnikov",
+    "publisher": "Marvel",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/black-cat-(2025)",
+    "genres": [
+      "Crime",
+      "Superhero"
+    ]
+  },
+  {
+    "id": "captain-america-2025",
+    "title": "Captain America",
+    "creator": "Chip Zdarsky & Valerio Schiti",
+    "publisher": "Marvel",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/captain-america-(2025)",
+    "genres": [
+      "Superhero",
+      "Action"
+    ]
+  },
+  {
+    "id": "wade-wilson-deadpool",
+    "title": "Wade Wilson: Deadpool",
+    "creator": "Ben Percy & Geoff Shaw",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/wade-wilson-deadpool-(2026)",
+    "genres": [
+      "Superhero",
+      "Comedy"
+    ]
+  },
+  {
+    "id": "batgirl",
+    "title": "Batgirl",
+    "creator": "Tate Brombal & Takeshi Miyazawa",
+    "publisher": "DC",
+    "year": 2024,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/batgirl-(2024)",
+    "genres": [
+      "Superhero",
+      "Crime"
+    ]
+  },
+  {
+    "id": "blood-thunder",
+    "title": "Blood & Thunder",
+    "creator": "Benito Cereno & E.J. Su",
+    "publisher": "Image",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/blood-thunder-(2025)",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ]
+  },
+  {
+    "id": "sonic-the-hedgehog",
+    "title": "Sonic The Hedgehog",
+    "creator": "Ian Flynn & Tracy Yardley",
+    "publisher": "IDW",
+    "year": 2018,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/idw-publishing/sonic-the-hedgehog-(2018)",
+    "genres": [
+      "Adventure",
+      "Action"
+    ]
+  },
+  {
+    "id": "marvel-zombies-war-zone",
+    "title": "Marvel Zombies: War Zone",
+    "creator": "Tom Waltz & Jaime Infante",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/marvel-zombies-war-zone-(2026)",
+    "genres": [
+      "Horror",
+      "Superhero"
+    ]
+  },
+  {
+    "id": "the-last-starfighter",
+    "title": "The Last Starfighter",
+    "creator": "Benjamin Raab & Willi Roberts",
+    "publisher": "Mad Cave Studios",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/mad-cave-studios/the-last-starfighter-(2026)",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "jonah-hex-and-the-shadow-of-death",
+    "title": "Jonah Hex and the Shadow of Death",
+    "creator": "Michael Walsh",
+    "publisher": "DC",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/jonah-hex-and-the-shadow-of-death-(2026)",
+    "genres": [
+      "Historical",
+      "Action"
+    ]
+  },
+  {
+    "id": "poison-ivy",
+    "title": "Poison Ivy",
+    "creator": "G. Willow Wilson & Marcio Takara",
+    "publisher": "DC",
+    "year": 2022,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/poison-ivy-(2022)",
+    "genres": [
+      "Superhero",
+      "Horror"
+    ]
+  },
+  {
+    "id": "ben-10",
+    "title": "Ben 10",
+    "creator": "Joe Casey & Robert Carey",
+    "publisher": "Dynamite",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dynamite/ben-10-(2026)",
+    "genres": [
+      "Adventure",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "star-wars-the-fall-of-kylo-ren",
+    "title": "Star Wars: The Fall Of Kylo Ren",
+    "creator": "Charles Soule & Will Sliney",
+    "publisher": "Marvel",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/star-wars-the-fall-of-kylo-ren-(2026)",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ]
+  },
+  {
+    "id": "star-trek-zero-point",
+    "title": "Star Trek: Zero Point",
+    "creator": "Charlie Jane Anders & Isaac Sánchez González",
+    "publisher": "IDW",
+    "year": 2026,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/idw-publishing/star-trek-zero-point-(2026)",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ]
+  },
+  {
+    "id": "the-twilight-zone",
+    "title": "The Twilight Zone",
+    "creator": "Dan Watters & Morgan Beem",
+    "publisher": "IDW",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/idw-publishing/the-twilight-zone-(2025)",
+    "genres": [
+      "Mystery",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "terrorbytes",
+    "title": "Terrorbytes",
+    "creator": "Mark Russell & Juan Doe",
+    "publisher": "Mad Cave Studios",
+    "year": 2025,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/mad-cave-studios/terrorbytes-(2025)",
+    "genres": [
+      "Horror",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": "east-of-west",
+    "title": "East of West",
+    "creator": "Jonathan Hickman & Nick Dragotta",
+    "publisher": "Image",
+    "year": 2013,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/east-of-west",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "descender",
+    "title": "Descender",
+    "creator": "Jeff Lemire & Dustin Nguyen",
+    "publisher": "Image",
+    "year": 2015,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/descender",
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ]
+  },
+  {
+    "id": "deadly-class",
+    "title": "Deadly Class",
+    "creator": "Rick Remender & Wes Craig",
+    "publisher": "Image",
+    "year": 2014,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/deadly-class",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ]
+  },
+  {
+    "id": "black-science",
+    "title": "Black Science",
+    "creator": "Rick Remender & Matteo Scalera",
+    "publisher": "Image",
+    "year": 2013,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/black-science",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "criminal",
+    "title": "Criminal",
+    "creator": "Ed Brubaker & Sean Phillips",
+    "publisher": "Image",
+    "year": 2019,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/criminal-(2019)",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ]
+  },
+  {
+    "id": "geiger",
+    "title": "Geiger",
+    "creator": "Geoff Johns & Gary Frank",
+    "publisher": "Image",
+    "year": 2024,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/geiger-(2024)",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ]
+  },
+  {
+    "id": "beneath-the-trees",
+    "title": "Beneath the Trees Where Nobody Sees",
+    "creator": "Patrick Horvath",
+    "publisher": "IDW",
+    "year": 2023,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/idw-publishing/beneath-the-trees-where-nobody-sees-(2023)",
+    "genres": [
+      "Horror",
+      "Crime"
+    ]
+  },
+  {
+    "id": "ice-cream-man",
+    "title": "Ice Cream Man",
+    "creator": "W. Maxwell Prince & Martin Morazzo",
+    "publisher": "Image",
+    "year": 2018,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/ice-cream-man",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ]
+  },
+  {
+    "id": "black-hammer",
+    "title": "Black Hammer",
+    "creator": "Jeff Lemire & Dean Ormston",
+    "publisher": "Dark Horse",
+    "year": 2016,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dark-horse-comics/black-hammer",
+    "genres": [
+      "Fantasy",
+      "Superhero"
+    ]
+  },
+  {
+    "id": "tmnt-24",
+    "title": "Teenage Mutant Ninja Turtles",
+    "creator": "Jason Aaron & Joelle Jones",
+    "publisher": "IDW",
+    "year": 2024,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/idw-publishing/teenage-mutant-ninja-turtles-(2024)",
+    "genres": [
+      "Action",
+      "Adventure"
+    ]
+  },
+  {
+    "id": "immortal-hulk",
+    "title": "Immortal Hulk",
+    "creator": "Al Ewing & Joe Bennett",
+    "publisher": "Marvel",
+    "year": 2018,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/marvel-comics/immortal-hulk",
+    "genres": [
+      "Horror",
+      "Superhero"
+    ]
+  },
+  {
+    "id": "mister-miracle",
+    "title": "Mister Miracle",
+    "creator": "Tom King & Mitch Gerads",
+    "publisher": "DC",
+    "year": 2017,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/mister-miracle-(2017)",
+    "genres": [
+      "Superhero",
+      "Drama"
+    ]
+  },
+  {
+    "id": "batman-2016",
+    "title": "Batman",
+    "creator": "Tom King & David Finch",
+    "publisher": "DC",
+    "year": 2016,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/dc-comics/batman-(2016)",
+    "genres": [
+      "Superhero",
+      "Crime"
+    ]
+  },
+  {
+    "id": "gideon-falls",
+    "title": "Gideon Falls",
+    "creator": "Jeff Lemire & Andrea Sorrentino",
+    "publisher": "Image",
+    "year": 2018,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/gideon-falls",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ]
+  },
+  {
+    "id": "wytches",
+    "title": "Wytches",
+    "creator": "Scott Snyder & Jock",
+    "publisher": "Image",
+    "year": 2014,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/wytches",
+    "genres": [
+      "Horror",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": "manhattan-projects",
+    "title": "The Manhattan Projects",
+    "creator": "Jonathan Hickman & Nick Pitarra",
+    "publisher": "Image",
+    "year": 2012,
+    "total": null,
+    "format": "Comic",
+    "unit": "issue",
+    "source": "https://comicbookroundup.com/comic-books/reviews/image-comics/the-manhattan-projects",
+    "genres": [
+      "Sci-Fi",
+      "Historical"
+    ]
+  },
+  {
+    "id": "pepper-carrot",
+    "title": "Pepper & Carrot",
+    "creator": "David Revoy",
+    "year": 2014,
+    "publisher": "David Revoy",
+    "total": 39,
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Comedy"
+    ],
+    "format": "Webcomic",
+    "unit": "episode",
+    "source": "https://www.peppercarrot.com/en/webcomics/index.html"
   }
 ]

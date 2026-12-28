@@ -1,8 +1,11 @@
 import { Stream } from '@/components/stream'
 import { Releases } from '@/components/releases'
 import { currentCatalog } from '@/lib/live'
-import { Hero, Lists, Shelf, ForYou, ContinueReading } from '@/components/shelf'
-import { byId, ranked, select, spotlight, tile } from '@/lib/catalog'
+import { Showcase, Features } from '@/components/showcase'
+import { ReadingStrip } from '@/components/reading-room'
+import { samples } from '@/lib/samples'
+import { Lists, Shelf, ForYou, ContinueReading } from '@/components/shelf'
+import { byId, ranked, tile } from '@/lib/catalog'
 import { weekly } from '@/lib/discovery'
 
 import { redirect } from 'next/navigation'
@@ -12,7 +15,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
   const data = await currentCatalog()
   return (
     <>
-      <Hero featured={select(spotlight, data.books).map(tile)} />
+      <Showcase />
       <ContinueReading />
       <Shelf
         title="Trending now"
@@ -20,6 +23,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
         kind="hot"
         href="/trending"
       />
+      <ReadingStrip samples={samples().slice(0, 12)} />
+      <Features />
       <ForYou />
       <Releases preview releases={data.releases} />
       <Lists preview />

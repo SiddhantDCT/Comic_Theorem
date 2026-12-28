@@ -44,6 +44,8 @@ export default function Library() {
       </div>
       <p className="sub">
         {name} · {groups[2].length} in progress · {groups[3].length} completed
+        {amount('episode') > 0 &&
+          ' · ' + amount('episode') + (amount('episode') === 1 ? ' episode read' : ' episodes read')}
       </p>
       {!!items.length && (
         <div className="reading-stats">

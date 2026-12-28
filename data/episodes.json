@@ -1,0 +1,761 @@
+[
+  {
+    "number": 1,
+    "title": "The Potion of Flight",
+    "slug": "ep01_Potion-of-Flight",
+    "date": "2014-05-10",
+    "pages": 5,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      50
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Rainbow Potions",
+    "slug": "ep02_Rainbow-potions",
+    "date": "2014-07-25",
+    "pages": 7,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      2.99252
+    ]
+  },
+  {
+    "number": 3,
+    "title": "The Secret Ingredients",
+    "slug": "ep03_The-secret-ingredients",
+    "date": "2014-10-03",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      1.25918
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Stroke of Genius",
+    "slug": "ep04_Stroke-of-genius",
+    "date": "2014-11-21",
+    "pages": 9,
+    "animated": [
+      5
+    ],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      4.28571,
+      1.77734,
+      1.65289,
+      0.72289,
+      1.03004
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Special holiday episode",
+    "slug": "ep05_Special-holiday-episode",
+    "date": "2014-12-19",
+    "pages": 6,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      1.03004
+    ]
+  },
+  {
+    "number": 6,
+    "title": "The Potion Contest",
+    "slug": "ep06_The-Potion-Contest",
+    "date": "2015-03-28",
+    "pages": 11,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      1.03004
+    ]
+  },
+  {
+    "number": 7,
+    "title": "The Wish",
+    "slug": "ep07_The-Wish",
+    "date": "2015-04-30",
+    "pages": 7,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      1.03004
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Pepper's Birthday Party",
+    "slug": "ep08_Pepper-s-Birthday-Party",
+    "date": "2015-06-28",
+    "pages": 8,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      1.03004
+    ]
+  },
+  {
+    "number": 9,
+    "title": "The Remedy",
+    "slug": "ep09_The-Remedy",
+    "date": "2015-07-31",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Summer Special",
+    "slug": "ep10_Summer-Special",
+    "date": "2015-08-29",
+    "pages": 7,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289
+    ]
+  },
+  {
+    "number": 11,
+    "title": "The Witches of Chaosah",
+    "slug": "ep11_The-Witches-of-Chaosah",
+    "date": "2015-09-30",
+    "pages": 8,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Autumn Clearout",
+    "slug": "ep12_Autumn-Clearout",
+    "date": "2015-10-31",
+    "pages": 9,
+    "animated": [
+      6
+    ],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.9245,
+      3.52713,
+      0.72289,
+      0.72289
+    ]
+  },
+  {
+    "number": 13,
+    "title": "The Pyjama Party",
+    "slug": "ep13_The-Pyjama-Party",
+    "date": "2015-12-08",
+    "pages": 8,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.5597
+    ]
+  },
+  {
+    "number": 14,
+    "title": "The Dragon's Tooth",
+    "slug": "ep14_The-Dragon-s-Tooth",
+    "date": "2016-01-29",
+    "pages": 8,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.5597
+    ]
+  },
+  {
+    "number": 15,
+    "title": "The Crystal Ball",
+    "slug": "ep15_The-Crystal-Ball",
+    "date": "2016-03-25",
+    "pages": 10,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.5597
+    ]
+  },
+  {
+    "number": 16,
+    "title": "The Sage of the Mountain",
+    "slug": "ep16_The-Sage-of-the-Mountain",
+    "date": "2016-04-30",
+    "pages": 8,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.5597
+    ]
+  },
+  {
+    "number": 17,
+    "title": "A Fresh Start",
+    "slug": "ep17_A-Fresh-Start",
+    "date": "2016-06-30",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.5597
+    ]
+  },
+  {
+    "number": 18,
+    "title": "The Encounter",
+    "slug": "ep18_The-Encounter",
+    "date": "2016-08-05",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.5597
+    ]
+  },
+  {
+    "number": 19,
+    "title": "Pollution",
+    "slug": "ep19_Pollution",
+    "date": "2016-10-26",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.5597
+    ]
+  },
+  {
+    "number": 20,
+    "title": "The Picnic",
+    "slug": "ep20_The-Picnic",
+    "date": "2016-12-17",
+    "pages": 8,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.5597
+    ]
+  },
+  {
+    "number": 21,
+    "title": "The Magic Contest",
+    "slug": "ep21_The-Magic-Contest",
+    "date": "2017-02-23",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.50314
+    ]
+  },
+  {
+    "number": 22,
+    "title": "The Voting System",
+    "slug": "ep22_The-Voting-System",
+    "date": "2017-05-30",
+    "pages": 12,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.50314
+    ]
+  },
+  {
+    "number": 23,
+    "title": "Take a Chance",
+    "slug": "ep23_Take-a-Chance",
+    "date": "2017-08-10",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.50314
+    ]
+  },
+  {
+    "number": 24,
+    "title": "The Unity Tree",
+    "slug": "ep24_The-Unity-Tree",
+    "date": "2017-12-15",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.50314
+    ]
+  },
+  {
+    "number": 25,
+    "title": "There Are No Shortcuts",
+    "slug": "ep25_There-are-no-Shortcuts",
+    "date": "2018-05-17",
+    "pages": 11,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.50314
+    ]
+  },
+  {
+    "number": 26,
+    "title": "Books Are Great",
+    "slug": "ep26_Books-Are-Great",
+    "date": "2018-07-28",
+    "pages": 8,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.46985
+    ]
+  },
+  {
+    "number": 27,
+    "title": "Coriander's Invention",
+    "slug": "ep27_Coriander-s-Invention",
+    "date": "2018-10-31",
+    "pages": 8,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 28,
+    "title": "The Festivities",
+    "slug": "ep28_The-Festivities",
+    "date": "2019-01-24",
+    "pages": 11,
+    "animated": [
+      2
+    ],
+    "ratios": [
+      4.18118,
+      0.72289,
+      2.17703,
+      1.06007,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 29,
+    "title": "Destroyer of Worlds",
+    "slug": "ep29_Destroyer-of-Worlds",
+    "date": "2019-04-25",
+    "pages": 10,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 30,
+    "title": "Need a Hug",
+    "slug": "ep30_Need-a-Hug",
+    "date": "2019-09-03",
+    "pages": 8,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 31,
+    "title": "The Fight",
+    "slug": "ep31_The-Fight",
+    "date": "2019-12-20",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 32,
+    "title": "The Battlefield",
+    "slug": "ep32_The-Battlefield",
+    "date": "2020-03-31",
+    "pages": 9,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 33,
+    "title": "Spell of War",
+    "slug": "ep33_Spell-of-War",
+    "date": "2020-06-29",
+    "pages": 10,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 34,
+    "title": "The Knighting of Shichimi",
+    "slug": "ep34_The-Knighting-of-Shichimi",
+    "date": "2021-03-31",
+    "pages": 12,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 35,
+    "title": "The Reflection",
+    "slug": "ep35_The-Reflection",
+    "date": "2021-06-18",
+    "pages": 14,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 36,
+    "title": "The Surprise Attack",
+    "slug": "ep36_The-Surprise-Attack",
+    "date": "2021-12-15",
+    "pages": 17,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 37,
+    "title": "The Tears of the Phoenix",
+    "slug": "ep37_The-Tears-of-the-Phoenix",
+    "date": "2022-08-03",
+    "pages": 10,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 38,
+    "title": "The Healer",
+    "slug": "ep38_The-Healer",
+    "date": "2023-04-26",
+    "pages": 10,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  },
+  {
+    "number": 39,
+    "title": "The Tavern",
+    "slug": "ep39_The-Tavern",
+    "date": "2025-11-12",
+    "pages": 13,
+    "animated": [],
+    "ratios": [
+      4.18118,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.72289,
+      0.40472
+    ]
+  }
+]

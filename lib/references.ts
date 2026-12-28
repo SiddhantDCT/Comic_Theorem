@@ -2,6 +2,7 @@ import { readText } from './protection'
 import refs from '../data/references.json'
 export type Reference = {
   coverCredit: string
+  shop?: string
   edition?: string
   pages?: number
   issued?: string

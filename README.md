@@ -1,11 +1,13 @@
 # Comic Theorem
 
-[Explore the catalog](https://comic-theorem.vercel.app) · [Read a preview](https://comic-theorem.vercel.app/series/absolute-batman#issues) · [Browse new releases](https://comic-theorem.vercel.app/releases) · [Walk down Panel Street](https://comic-theorem.vercel.app/street) · [Weekly RSS](https://comic-theorem.vercel.app/feed.xml)
+[Explore the catalog](https://comic-theorem.vercel.app) · [Reading room](https://comic-theorem.vercel.app/read) · [Publishers](https://comic-theorem.vercel.app/publishers) · [Read a preview](https://comic-theorem.vercel.app/series/absolute-batman#issues) · [Browse new releases](https://comic-theorem.vercel.app/releases) · [Walk down Panel Street](https://comic-theorem.vercel.app/street) · [Weekly RSS](https://comic-theorem.vercel.app/feed.xml)
 
-Comic Theorem is a comic and manga discovery site and personal reading tracker. The catalog starts with 64 series and more than 1,500 indexed issues.
+Comic Theorem is a comic and manga discovery site and personal reading tracker. The bundled catalog includes 145 series, 3,422 indexed issues and ten curated lists. The reading room brings together 39 full episodes of Pepper&Carrot and 85 public issue previews.
 
 ## Things to try
 
+- Read [Pepper&Carrot](https://comic-theorem.vercel.app/read/pepper-carrot/1) in a vertical strip or turn pages with the arrow keys or a swipe. Log episodes in your library, bookmark a preview for later or return to the last page you opened.
+- Explore the publisher directory to find a new imprint, or search the reading room by series, publisher and genre.
 - Search with **Ctrl / Cmd + K**. Filter by creator, publisher, genre or format. Save favorite books to get recommendations.
 - Open a series to compare editions, explore issues, read critic excerpts, preview available pages, and record a personal review. The reader supports swiping, zoom, arrow keys and Escape.
 - Track the last chapter, volume or issue read. Books in progress appear in **Continue reading** on the homepage. Keep separate plans, wishlists and bucket lists in [My Library](https://comic-theorem.vercel.app/library).
@@ -20,17 +22,18 @@ Next.js App Router serves the pages and JSON endpoints. The catalog refreshes th
 
 | Source | Use |
 | --- | --- |
+| [Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/index.html) | English episodes by David Revoy and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Chapter thumbnails are cropped. The first three episodes are served locally as compressed WebP files. Other pages and animations load from the artist’s site. |
 | MangaDex | Series metadata, creators, publication status, tags, followers and Bayesian scores |
 | Comic Book Roundup | Series, issue lists, ratings, pull lists, weekly release dates, public preview URLs and attributed critic excerpts |
 | Open Library, VIZ, DC, Image Comics and Penguin Random House | Work records, edition details, ISBNs, publisher pages and illustrations |
 | Google Books | In-site previews for embeddable editions, subject to regional availability |
 | Apple Books | US digital editions matched by product ID, title, author, currency and store URL |
 
-The print comparison links search by ISBN. Digital listings show the edition and last price check. A price observation does not guarantee availability or the lowest price. Previews stay within the site and use public samples or the provider’s embedded reader. Each series shows sources. Artwork and reviews belong to their respective publishers, creators and reviewers. See [cover and spotlight credits](COVERS.md).
+Print comparison links use an ISBN when available or the series title, year and publisher. Digital listings show the edition and last price check. A price observation does not guarantee availability or the lowest price. Previews stay within the site and use public samples or the provider’s embedded reader. Each series shows sources. Artwork and reviews belong to their respective publishers, creators and reviewers. See [cover and spotlight credits](COVERS.md).
 
 ## Accounts and storage
 
-Firebase Authentication supports email and password, Google sign-in and password reset. The library endpoint verifies the Firebase ID token for account requests. Guests and signed-in users keep separate browser-local libraries in compressed HttpOnly cookies. These renew for a year on each write. Zod checks incoming changes and restored data. Use **Profile → Export** and **Import** to move a library between browsers. Reviews, passport stamps and arcade scores use local storage and are outside the backup. Clearing site data removes local progress.
+Firebase Authentication supports email and password, Google sign-in and password reset. The library endpoint verifies the Firebase ID token for account requests. Guests and signed-in users keep separate browser-local libraries in compressed HttpOnly cookies. These renew for a year on each write. Zod checks incoming changes and restored data. Use **Profile → Export** and **Import** to move a library between browsers. Reviews, reading queues, page positions, history, passport stamps and arcade scores use local storage and are outside the backup. Clearing site data removes local progress.
 
 ## Local development
 

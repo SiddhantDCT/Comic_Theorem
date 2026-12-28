@@ -57,6 +57,30 @@ export const collections = [
     description: 'Short, self-contained stories with plenty to say.',
     ids: 'supergirl hellboy maus batman-year-one dark-knight-returns',
   },
+  {
+    slug: 'gotham-after-hours',
+    title: 'Gotham after hours',
+    description: 'A tour of Gotham through the eyes of its thieves, vigilantes and troublemakers.',
+    ids: 'catwoman batgirl batwoman harley-quinn batman-2016 poison-ivy nightwing barbara-gordon-breakout',
+  },
+  {
+    slug: 'out-of-orbit',
+    title: 'Out of orbit',
+    description: 'Lost robots, collapsing dimensions and a few familiar starships.',
+    ids: 'descender star-trek star-trek-zero-point star-wars-the-fall-of-kylo-ren black-science legion-of-super-heroes the-last-starfighter',
+  },
+  {
+    slug: 'small-town-secrets',
+    title: 'Something in the woods',
+    description: 'The woods are whispering. Even the ice cream truck sounds a little off.',
+    ids: 'gideon-falls ice-cream-man beneath-the-trees wytches feral hyde-street the-twilight-zone',
+  },
+  {
+    slug: 'witching-hour',
+    title: 'A little magic',
+    description: 'Potions, spells and the consequences of getting them wrong.',
+    ids: 'pepper-carrot sabrina-the-teenage-witch zatanna doctor-strange frieren monstress',
+  },
 ]
 
 export function tile({ title, id, creator, year, format, unit, total }: Comic) {

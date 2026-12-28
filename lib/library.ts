@@ -53,7 +53,7 @@ export function encode(reader: Reader) {
 export function decode(cookie?: string): Reader {
   if (!cookie || cookie.length > 3800) return guest
   try {
-    const body = inflateRawSync(Buffer.from(cookie, 'base64url'), { maxOutputLength: 16384 })
+    const body = inflateRawSync(Buffer.from(cookie, 'base64url'), { maxOutputLength: 32768 })
     return schema.parse(JSON.parse(body.toString()))
   } catch {
     return guest
