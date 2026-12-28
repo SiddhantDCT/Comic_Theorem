@@ -156,6 +156,35 @@
 .ninja-icon {
   width: 40px;
 }
+.footer-runner {
+  --pixel: 2px;
+  width: clamp(186px, 17vw, 268px);
+  height: 80px;
+  content-visibility: auto;
+  border-radius: 10px;
+}
+.footer-runner .ninja-stage {
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 90%, #8267ff33, transparent 70%);
+}
+.footer-runner .ninja-city {
+  height: 44px;
+  background-size: 160px 44px;
+}
+.footer-runner .ninja-moon {
+  width: 24px;
+  height: 24px;
+  top: 0;
+  left: 72%;
+  opacity: 1;
+}
+.footer-runner .ninja-moon::after {
+  left: -14px;
+  box-shadow: -100px 10px #ffc66f, -84px -2px #a49eff, 44px 12px #bcb1ff;
+}
+.footer-runner .ninja-sprite::after {
+  content: none;
+}
 .route-wait {
   position: fixed;
   inset: 0;
@@ -295,37 +324,49 @@
   .ninja-wait {
     animation: ninja-appear 0.15s 0.12s backwards;
   }
-  .ninja-sprite::before {
+  .ninja-wait .ninja-sprite::before {
     animation:
       ninja-cycle 0.64s steps(8) 5 forwards,
       ninja-stop 3.2s step-end forwards;
   }
-  .ninja-sprite::after {
+  .ninja-wait .ninja-sprite::after {
     animation:
       ninja-sit 3.2s step-end forwards,
       ninja-cycle 2.4s steps(8) 3.2s infinite;
   }
-  .ninja-moon {
+  .ninja-wait .ninja-moon {
     animation: ninja-sky 0.55s ease-out 3.06s forwards;
   }
-  .ninja-city {
+  .ninja-wait .ninja-city {
     animation: ninja-blocks 3.2s linear forwards;
   }
-  .ninja-road {
+  .ninja-wait .ninja-road {
     animation: ninja-line 0.16s linear 20 forwards;
   }
   .ninja-label > span {
     animation: ninja-dot 1.3s steps(4) infinite;
+  }
+  [data-motion='on'] .footer-runner .ninja-sprite::before {
+    animation: ninja-cycle 0.64s steps(8) infinite;
+  }
+  [data-motion='on'] .footer-runner .ninja-city {
+    animation: ninja-blocks 8s linear infinite;
+  }
+  [data-motion='on'] .footer-runner .ninja-road {
+    animation: ninja-line 0.2s linear infinite;
+  }
+  [data-motion='on'] .footer-runner:is(:hover, :focus-visible) .ninja-sprite {
+    animation: inky-hop 0.55s ease-out;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .route-wait {
     animation: none;
   }
-  .ninja-sprite::before {
+  .ninja-wait .ninja-sprite::before {
     display: none;
   }
-  .ninja-sprite::after {
+  .ninja-wait .ninja-sprite::after {
     visibility: visible;
   }
   .ninja-moon {

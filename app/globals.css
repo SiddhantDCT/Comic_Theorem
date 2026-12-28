@@ -101,7 +101,8 @@ nav,
 .lib-title,
 .find,
 .backup,
-footer .wrap,
+footer .footer-brand,
+footer .footer-links,
 footer a {
   display: flex;
   align-items: center;
@@ -376,21 +377,55 @@ footer {
   border-top: 1px solid var(--line);
 }
 footer .wrap {
-  gap: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: calc(100% - 168px);
+  gap: 20px;
   min-height: 120px;
+  padding-block: 16px;
+}
+.footer-brand,
+.footer-links {
+  gap: 8px clamp(14px, 1.5vw, 24px);
+  flex-wrap: wrap;
+}
+.footer-links {
+  justify-content: flex-end;
 }
 footer .brand {
   zoom: 0.77;
 }
-footer .wrap > span {
+.footer-brand > span {
   font-size: 12px;
-  color: var(--grey);
-  margin-right: auto;
+  color: var(--quiet);
 }
 footer a {
   font-size: 14px;
   font-weight: 700;
   gap: 7px;
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  footer .wrap {
+    grid-template-columns: 1fr;
+    max-width: none;
+    justify-items: center;
+    padding-block: 28px 76px;
+  }
+  .footer-brand,
+  .footer-links {
+    justify-content: center;
+    text-align: center;
+    text-wrap: balance;
+    gap: 12px 20px;
+  }
+  .footer-brand {
+    flex-direction: column;
+  }
+  footer .brand {
+    zoom: 0.95;
+  }
 }
 
 .block {
@@ -1072,12 +1107,6 @@ dialog::backdrop {
     font-size: 14px;
     padding: 8px 10px;
   }
-  footer .wrap {
-    gap: 16px;
-  }
-  footer .wrap > span {
-    max-width: 230px;
-  }
 }
 @media (max-width: 760px) {
   .filters > * {
@@ -1106,18 +1135,6 @@ dialog::backdrop {
   }
   .list b {
     font-size: 25px;
-  }
-  footer .wrap {
-    flex-wrap: wrap;
-    padding-block: 28px;
-  }
-  footer .wrap > span {
-    width: 100%;
-    max-width: none;
-    order: 4;
-  }
-  footer .brand {
-    margin-right: auto;
   }
 }
 @media (max-width: 660px) {
@@ -1301,13 +1318,6 @@ dialog::backdrop {
   }
   .lib-title .heading {
     font-size: 35px;
-  }
-  footer .wrap {
-    gap: 18px;
-  }
-  footer .brand {
-    width: 100%;
-    zoom: 0.95;
   }
 }
 @media (max-width: 500px) {

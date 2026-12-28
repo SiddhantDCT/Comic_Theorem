@@ -1,6 +1,6 @@
 'use client'
 import { ChannelNav } from './channels-nav'
-import { Ninja } from '@/components/ninja'
+import { Ninja, NinjaStage } from '@/components/ninja'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -266,15 +266,28 @@ export function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <Logo />
-        <span>Cover art belongs to its respective creators and publishers.</span>
-        <Link href="/publishers">Publishers</Link>
-        <Link href="/releases">New releases</Link>
-        <Link href="/community">Community</Link>
-        <Link href="/screen">Movies &amp; TV</Link>
-        <a href="/feed.xml">
-          <Rss size={16} /> RSS
-        </a>
+        <div className="footer-brand">
+          <Logo />
+          <span>Cover art belongs to its respective creators and publishers.</span>
+        </div>
+        <Link
+          className="footer-runner"
+          href="/street?game=dash"
+          prefetch={false}
+          aria-label="Play Ink Dash with Inky"
+          title="Play Ink Dash"
+        >
+          <NinjaStage scene />
+        </Link>
+        <div className="footer-links">
+          <Link href="/publishers">Publishers</Link>
+          <Link href="/releases">New releases</Link>
+          <Link href="/community">Community</Link>
+          <Link href="/screen">Movies &amp; TV</Link>
+          <a href="/feed.xml">
+            <Rss size={16} /> RSS
+          </a>
+        </div>
       </div>
     </footer>
   )
