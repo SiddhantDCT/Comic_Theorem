@@ -1,3 +1,4 @@
+import { Navigation } from '@/components/navigation'
 import { Arcade } from '@/components/arcade'
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer />
           <DialogLayer />
           <Arcade />
+          <Navigation />
         </ReaderProvider>
       </body>
     </html>

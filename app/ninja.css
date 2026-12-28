@@ -157,7 +157,14 @@
   width: 40px;
 }
 .route-wait {
-  min-height: 62svh;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  padding-inline: 16px;
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  backdrop-filter: blur(5px);
+  animation: ninja-appear 0.16s ease-out;
   display: grid;
   place-items: center;
 }
@@ -212,7 +219,7 @@
 }
 @media (max-width: 660px) {
   .ninja-art {
-    inset: 0 0 54%;
+    inset: 0 0 61%;
   }
   .ninja-scene {
     --pixel: 2px;
@@ -239,6 +246,9 @@
   }
 }
 @keyframes ninja-cycle {
+  from {
+    background-position-x: 0%;
+  }
   to {
     background-position-x: 114.285714%;
   }
@@ -287,7 +297,7 @@
   }
   .ninja-sprite::before {
     animation:
-      ninja-cycle 0.64s steps(8) 5,
+      ninja-cycle 0.64s steps(8) 5 forwards,
       ninja-stop 3.2s step-end forwards;
   }
   .ninja-sprite::after {
@@ -309,6 +319,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .route-wait {
+    animation: none;
+  }
   .ninja-sprite::before {
     display: none;
   }
