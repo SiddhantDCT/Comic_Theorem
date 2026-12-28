@@ -93,7 +93,7 @@ export function Episodes() {
 export function Credits() {
   return (
     <p className="comic-credit">
-      <a target="_blank" rel="noreferrer" href="https://www.peppercarrot.com/en/webcomics/index.html">
+      <a target="_blank" rel="noreferrer" href="https://www.peppercarrot.com/en/webcomics/peppercarrot.html">
         Pepper&amp;Carrot
       </a>{' '}
       © David Revoy and contributors ·{' '}

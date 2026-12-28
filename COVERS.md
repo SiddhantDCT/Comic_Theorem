@@ -178,4 +178,4 @@ Publisher marks identify the works in the directory. All marks belong to their o
 
 ## Open comics
 
-[Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/index.html) © David Revoy and contributors, English edition. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Chapter thumbnails and the cover were resized or cropped. Bundled pages were converted to WebP. Episode links, dates, original page order and animation references are in `data/episodes.json` and `lib/episodes.ts`.
+[Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/peppercarrot.html) © David Revoy and contributors, English edition. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Chapter thumbnails and the cover were resized or cropped. Bundled pages were converted to WebP. Episode links, dates, original page order and animation references are in `data/episodes.json` and `lib/episodes.ts`.

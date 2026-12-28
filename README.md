@@ -22,7 +22,7 @@ Next.js App Router serves the pages and JSON endpoints. The catalog refreshes th
 
 | Source | Use |
 | --- | --- |
-| [Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/index.html) | English episodes by David Revoy and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Chapter thumbnails are cropped. The first three episodes are served locally as compressed WebP files. Other pages and animations load from the artist’s site. |
+| [Pepper&Carrot](https://www.peppercarrot.com/en/webcomics/peppercarrot.html) | English episodes by David Revoy and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Chapter thumbnails are cropped. The first three episodes are served locally as compressed WebP files. Other pages and animations load from the artist’s site. |
 | MangaDex | Series metadata, creators, publication status, tags, followers and Bayesian scores |
 | Comic Book Roundup | Series, issue lists, ratings, pull lists, weekly release dates, public preview URLs and attributed critic excerpts |
 | Open Library, VIZ, DC, Image Comics and Penguin Random House | Work records, edition details, ISBNs, publisher pages and illustrations |

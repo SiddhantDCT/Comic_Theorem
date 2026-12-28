@@ -10,6 +10,7 @@ import { newEntry } from '../lib/reader'
 
 test('every full episode has contiguous pages, a source, artwork and a cover', () => {
   assert.equal(episodes.length, byId.get(webcomic)?.total)
+  assert.equal(byId.get(webcomic)?.source, 'https://www.peppercarrot.com/en/webcomics/peppercarrot.html')
   assert.ok(episodes.length >= 39)
   episodes.forEach((ep, i) => {
     const list = panels(ep)
