@@ -21,13 +21,21 @@ export function parseIssue(url: string, html: string): Issue {
   const page = documentOf(html),
     root = inside(page, 'issue-details')
   const title = textOf(elements(root, 'h1')[0])
-  const cover = attr(elements(root, 'img', 'current')[0], 'src')
+  const image = elements(root, 'img', 'current')[0]
+  const source = attr(image, 'src')
+  const noArt = source === '/images/cover-default.png' && attr(image, 'alt') === title
+  const cover = noArt ? '' : source
   const published = elements(inside(root, 'issue-subhead'), 'span')
   const date = textOf(published.at(-1)),
     publisher = textOf(published[0])
   const number = url.split('/').pop()
   if (number && /^\d+$/.test(number) && !title.endsWith('#' + number)) throw Error('Mismatched issue number')
-  if (!title || !cover.startsWith('https://images.comicbookroundup.com/img/covers/') || !date)
+  if (
+    !title ||
+    (!noArt && !cover.startsWith('https://images.comicbookroundup.com/img/covers/')) ||
+    !date ||
+    !publisher
+  )
     throw Error('Issue not found')
   const credits = elements(inside(root, 'issue-info'), 'tr')
     .map((row) => elements(row, 'td').map((cell) => textOf(cell)))

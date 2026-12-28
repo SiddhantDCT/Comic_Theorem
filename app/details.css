@@ -659,3 +659,7 @@
   gap: 4px;
   text-decoration: underline;
 }
+
+.issue-info > :only-child {
+  grid-column: 1 / -1;
+}

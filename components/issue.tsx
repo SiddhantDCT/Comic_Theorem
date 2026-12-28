@@ -191,9 +191,15 @@ function IssueContent({ issue: i, series, google }: { issue: Issue; series?: Com
   return (
     <>
       <div className="issue-info">
-        <div className="issue-art">
-          <Art src={i.cover} alt={i.title} fallback={series ? '/covers/' + series.id + '.webp' : undefined} />
-        </div>
+        {i.cover && (
+          <div className="issue-art">
+            <Art
+              src={i.cover}
+              alt={i.title}
+              fallback={series ? '/covers/' + series.id + '.webp' : undefined}
+            />
+          </div>
+        )}
         <div>
           <span className="eyebrow">
             {i.publisher} · {i.date}
@@ -206,9 +212,11 @@ function IssueContent({ issue: i, series, google }: { issue: Issue; series?: Com
               </span>
             ))}
           </div>
-          {i.description !== series?.description && <p>{i.description}</p>}
+          {i.description && i.description !== series?.description && <p>{i.description}</p>}
           <div className="issue-actions">
-            <Preview title={i.title} cover={i.cover} pages={i.previews} google={google} />
+            {(i.cover || i.previews.length > 0 || google) && (
+              <Preview title={i.title} cover={i.cover} pages={i.previews} google={google} />
+            )}
             {series && <LogIssue series={series} number={Number(i.url.split('/').at(-1))} />}
             {i.critic && (
               <span>

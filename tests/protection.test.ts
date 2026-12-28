@@ -41,3 +41,15 @@ test('source parsing checks identities and extracts preview and critic metadata'
   assert.deepEqual(seriesPage(series, html).issues, ['1'])
   assert.throws(() => seriesPage(editions[2], html))
 })
+
+test('review-only issues require a matching title and the known empty-cover marker', () => {
+  const url = 'https://comicbookroundup.com/comic-books/reviews/mad-cave-studios/egg-hunt-(2026)/2'
+  const html = `<main class="issue-details"><div class="issue-subhead"><span>Mad Cave Studios</span><span>December 23, 2026</span></div><h1>Egg Hunt #2</h1><img class="current" src="/images/cover-default.png" alt="Egg Hunt #2"><div id="scrollToCriticTab"><div class="review">8.4</div></div></main>`
+  const result = parseIssue(url, html)
+  assert.equal(result.critic, '8.4')
+  assert.equal(result.cover, '')
+  assert.throws(() => parseIssue(url, html.replace('alt="Egg Hunt #2"', 'alt="Another title"')))
+  assert.throws(() =>
+    parseIssue(url, html.replace('/images/cover-default.png', 'https://example.net/cover.png')),
+  )
+})

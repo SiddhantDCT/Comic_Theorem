@@ -26,7 +26,7 @@ function shuffle<T>(items: T[], next: () => number) {
 export function archive(books: Comic[], seed: number) {
   const next = random(seed)
   const deck = books
-    .filter((c) => c.issues.length && indexed[c.source + '/1'])
+    .filter((c) => c.issues.length && indexed[c.source + '/1']?.cover)
     .flatMap((series) => {
       const numbers = shuffle([...series.issues], next)
       return numbers.map((number, i) => ({ series, number, position: (i + next()) / numbers.length }))
@@ -48,7 +48,7 @@ export function archive(books: Comic[], seed: number) {
     const known = indexed[c.source + '/' + number]
     const first = indexed[c.source + '/1'].cover
     const cover = known?.cover || first.replace(/\/1\.(webp|jpg)$/, '/' + number + '.$1')
-    const alternative = known
+    const alternative = known?.cover
       ? undefined
       : cover.replace(/\.(webp|jpg)$/, cover.endsWith('.jpg') ? '.webp' : '.jpg')
     return {
