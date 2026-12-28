@@ -34,7 +34,7 @@ const IssueCard = memo(function IssueCard({ item }: { item: Card }) {
         href={'/series/' + item.series + '?issue=' + item.number + '#issues'}
       >
         <span className="cover">
-          {!loaded && (
+          {!loaded && !item.cover.startsWith('/') && (
             <span
               aria-hidden="true"
               className="archive-underlay"

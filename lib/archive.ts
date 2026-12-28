@@ -1,5 +1,6 @@
 import type { Comic } from './sources'
 import covers from '../data/issue-covers.json'
+import { references } from './references'
 import { indexed } from './issue-index'
 export type Card = {
   series: string
@@ -11,6 +12,11 @@ export type Card = {
   publisher: string
 }
 export const batch = 18
+const local = new Map(Object.entries(covers))
+function localArt(id: string, url?: string) {
+  if (!url) return
+  return local.get(url) || (references[id]?.coverCredit === url ? '/covers/' + id + '.webp' : undefined)
+}
 function random(seed: number) {
   let state = seed | 0
   return () => {
@@ -27,13 +33,33 @@ function shuffle<T>(items: T[], next: () => number) {
 }
 export function archive(books: Comic[], seed: number) {
   const next = random(seed)
-  const deck = books
+  let deck = books
     .filter((c) => c.issues.length && indexed[c.source + '/1']?.cover)
     .flatMap((series) => {
       const numbers = shuffle([...series.issues], next)
       return numbers.map((number, i) => ({ series, number, position: (i + next()) / numbers.length }))
     })
     .sort((a, b) => a.position - b.position)
+  const shelf = deck.filter(({ series, number }) =>
+    localArt(series.id, indexed[series.source + '/' + number]?.cover),
+  )
+  const premieres = shuffle(
+    shelf.filter((entry) => entry.number === '1'),
+    next,
+  )
+  const later = shuffle(
+    shelf.filter((entry) => entry.number !== '1'),
+    next,
+  )
+  const opening = new Set<(typeof deck)[number]>()
+  const seen = new Set<string>()
+  for (const entry of premieres.flatMap((item, i) => [item, later[i]])) {
+    if (!entry || seen.has(entry.series.id)) continue
+    seen.add(entry.series.id)
+    opening.add(entry)
+    if (opening.size === 12) break
+  }
+  deck = [...opening, ...deck.filter((entry) => !opening.has(entry))]
   for (let i = 1; i < deck.length; i++) {
     const id = deck[i].series.id
     if (id !== deck[i - 1].series.id) continue
@@ -58,7 +84,7 @@ export function archive(books: Comic[], seed: number) {
       number,
       title: c.title + ' #' + number,
       publisher: c.publisher,
-      cover: (covers as Record<string, string>)[cover] || cover,
+      cover: localArt(c.id, cover) || cover,
       preview: !!known?.previews.length && !!known.cover,
       alternative,
     }

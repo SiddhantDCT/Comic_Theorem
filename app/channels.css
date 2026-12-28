@@ -301,6 +301,16 @@ header .wrap.topbar {
   }
 }
 @media (max-width: 360px) {
+  header .wrap.topbar {
+    width: 95%;
+    gap: 3px;
+  }
+  .topbar .brand {
+    gap: 3px;
+  }
+  .topbar .sign-in {
+    padding-inline: 8px;
+  }
   .topbar .mobile-menu {
     margin-right: 0;
   }

@@ -760,8 +760,8 @@
     display: block;
     width: 100%;
     right: 0;
-    top: 26%;
-    transform: translateY(-50%) rotate(-6deg) scale(1.08);
+    top: 31%;
+    transform: translateY(-50%) rotate(-4deg) scale(1.04);
   }
   .studio-panels > div:last-child {
     max-width: 420px;

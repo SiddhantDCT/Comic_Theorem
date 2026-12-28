@@ -1,4 +1,5 @@
 import { test } from 'node:test'
+import { existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { catalog } from '../lib/catalog'
 import { search } from '../lib/discovery'
@@ -23,6 +24,8 @@ test('Image Comics has one publisher label across books, characters, releases an
 })
 test('archive filters match the complete issue number, publisher, and on-site preview', () => {
   const cards = archive(catalog, 103)
+  assert.ok(cards.slice(0, 12).every((c) => c.cover.startsWith('/') && existsSync('public' + c.cover)))
+  assert.equal(new Set(cards.slice(0, 12).map((c) => c.series)).size, 12)
   const one = filterArchive(cards, 'all', 'Image Comics', 'saga #1')
   assert.equal(one.length, 1)
   assert.equal(one[0].title, 'Saga #1')
