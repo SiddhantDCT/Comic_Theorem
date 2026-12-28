@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { chapters, webcomic, episodeUrl, episodes, panels } from '@/lib/episodes'
+import { chapters, webcomic, episodeUrl, episodes, readingPages } from '@/lib/episodes'
 import { samples } from '@/lib/samples'
 import { byId } from '@/lib/catalog'
 import { indexed } from '@/lib/issue-index'
@@ -17,7 +17,7 @@ function lookup(series: string, number: string) {
       entry,
       source: episodeUrl(episode),
       next,
-      pages: panels(episode).map((p, i) => ({ ...p, ratio: episode.ratios[i] })),
+      pages: readingPages(episode),
     }
   }
   const issue = indexed[byId.get(series)?.source + '/' + number]
@@ -26,7 +26,7 @@ function lookup(series: string, number: string) {
     entry,
     source: issue.url,
     next,
-    pages: issue.previews.map((src) => ({ src, original: src, ratio: 0.66 })),
+    pages: issue.previews.map((src) => [{ src, original: src, ratio: 0.66 }]),
   }
 }
 export async function generateMetadata({ params }: Props) {

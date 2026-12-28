@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight } from 'lucide-react'
 import { byId } from '@/lib/catalog'
 import { Ninja } from './ninja'
@@ -84,10 +84,29 @@ const slides = ['Discover', 'Publishers', 'Vagabond', 'Chainsaw Man', 'One Piece
 const choices = ['vagabond', 'chainsaw-man', 'one-piece', 'bleach']
 export function Showcase() {
   const [slide, setSlide] = useState(0)
-  const [ready, setReady] = useState('')
+  const [waiting, wait] = useState('')
+  const artwork = useRef<HTMLImageElement>(null)
   const touch = useRef({ x: 0, y: 0 })
   const book = byId.get(choices[slide - 2])
   const key = book?.id || slides[slide]
+  useEffect(() => {
+    const image = artwork.current
+    if (!image || image.complete) return
+    const timer = window.setTimeout(() => {
+      if (!image.complete) wait(key)
+    }, 220)
+    function done() {
+      clearTimeout(timer)
+      wait('')
+    }
+    image.addEventListener('load', done)
+    image.addEventListener('error', done)
+    return () => {
+      image.removeEventListener('load', done)
+      image.removeEventListener('error', done)
+      done()
+    }
+  }, [key])
   const next = (d: number) => setSlide((s) => (s + d + slides.length) % slides.length)
   return (
     <section
@@ -127,8 +146,7 @@ export function Showcase() {
                     width="400"
                     height="600"
                     fetchPriority={j === 1 ? 'high' : j === 3 ? 'low' : 'auto'}
-                    onLoad={slug === 'absolute-batman' ? () => setReady(key) : undefined}
-                    onError={() => setReady(key)}
+                    ref={slug === 'absolute-batman' ? artwork : undefined}
                   />
                 ))}
               </div>
@@ -139,17 +157,11 @@ export function Showcase() {
         ) : (
           <picture>
             <source media="(max-width:900px)" srcSet={'/spotlights/' + key + '-small.webp'} />
-            <img
-              alt=""
-              fetchPriority="high"
-              src={'/spotlights/' + key + '.webp'}
-              onLoad={() => setReady(key)}
-              onError={() => setReady(key)}
-            />
+            <img alt="" fetchPriority="high" src={'/spotlights/' + key + '.webp'} ref={artwork} />
           </picture>
         )}
       </div>
-      {ready !== key && slide !== 1 && (
+      {waiting === key && (
         <div className="exhibit-pending">
           <Ninja label="Loading artwork" />
         </div>
@@ -162,9 +174,7 @@ export function Showcase() {
               <br />
               more page<span>.</span>
             </h1>
-            <p>
-              Read full webcomics, try the first pages of new issues, and keep your place in every series.
-            </p>
+            <p>Read full episodes, preview new issues and pick up right where you left off.</p>
             <div className="exhibit-actions">
               <ReadLink className="btn primary" />
               <Link href="/browse">

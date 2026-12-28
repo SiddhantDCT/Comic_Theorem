@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { byId } from '../lib/catalog'
-import { episodes, webcomic, chapters, panels, episodeUrl } from '../lib/episodes'
+import { episodes, webcomic, chapters, panels, readingPages, episodeUrl } from '../lib/episodes'
 import { samples } from '../lib/samples'
 import { indexed } from '../lib/issue-index'
 import { mutation } from '../lib/library'
@@ -13,6 +13,12 @@ test('every full episode has contiguous pages, a source, artwork and a cover', (
   assert.ok(episodes.length >= 39)
   episodes.forEach((ep, i) => {
     const list = panels(ep)
+    const pages = readingPages(ep)
+    assert.equal(chapters[i].count, pages.length)
+    assert.deepEqual(
+      pages.flat().map((p) => p.src),
+      list.map((p) => p.src),
+    )
     assert.equal(ep.number, i + 1)
     assert.equal(chapters[i].id, webcomic + '/' + ep.number)
     assert.ok(existsSync('public' + chapters[i].image))

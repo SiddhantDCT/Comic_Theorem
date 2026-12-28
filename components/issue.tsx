@@ -1,4 +1,6 @@
 'use client'
+import Link from 'next/link'
+import { BookOpen } from 'lucide-react'
 import { Ninja } from '@/components/ninja'
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react'
@@ -28,12 +30,14 @@ export function IssuePane({
   number,
   slug,
   listing,
+  readable,
   google,
 }: {
   initial?: Issue
   series?: Comic
   number?: string
   slug?: string
+  readable?: string[]
   listing?: { title: string; url: string; score: number | null; reviews: number }
   google?: string
 }) {
@@ -146,7 +150,15 @@ export function IssuePane({
           <Ninja key={query} label="Opening issue" />
         )
       ) : (
-        <IssueContent key={issue.url} issue={issue} series={series} google={n === '1' ? google : undefined} />
+        <IssueContent
+          readerPath={
+            series && readable?.includes(n) ? '/read/' + series.id + '/' + n + '?from=issue' : undefined
+          }
+          key={issue.url}
+          issue={issue}
+          series={series}
+          google={n === '1' ? google : undefined}
+        />
       )}
     </section>
   )
@@ -186,7 +198,17 @@ function LogIssue({ series, number }: { series: Comic; number: number }) {
     </button>
   )
 }
-function IssueContent({ issue: i, series, google }: { issue: Issue; series?: Comic; google?: string }) {
+function IssueContent({
+  issue: i,
+  series,
+  google,
+  readerPath,
+}: {
+  readerPath?: string
+  issue: Issue
+  series?: Comic
+  google?: string
+}) {
   return (
     <>
       <div className="issue-info">
@@ -213,8 +235,15 @@ function IssueContent({ issue: i, series, google }: { issue: Issue; series?: Com
           </div>
           {i.description && i.description !== series?.description && <p>{i.description}</p>}
           <div className="issue-actions">
-            {(i.cover || i.previews.length > 0 || google) && (
-              <Preview title={i.title} cover={i.cover} pages={i.previews} google={google} />
+            {readerPath ? (
+              <Link className="btn sample" prefetch={false} href={readerPath}>
+                <BookOpen size={18} />
+                Read preview
+              </Link>
+            ) : (
+              (i.cover || i.previews.length > 0 || google) && (
+                <Preview title={i.title} cover={i.cover} pages={i.previews} google={google} />
+              )
             )}
             {series && <LogIssue series={series} number={Number(i.url.split('/').at(-1))} />}
             {i.critic && (
@@ -228,7 +257,9 @@ function IssueContent({ issue: i, series, google }: { issue: Issue; series?: Com
               </span>
             )}
           </div>
-          {!i.previews.length && !google && <small>No public sample found for this issue.</small>}
+          {!readerPath && !i.previews.length && !google && (
+            <small>No public sample found for this issue.</small>
+          )}
         </div>
       </div>
       {!!i.reviews.length && (

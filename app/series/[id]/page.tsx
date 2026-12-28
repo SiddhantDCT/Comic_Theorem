@@ -10,6 +10,7 @@ import { currentCatalog } from '@/lib/live'
 import { recommendations } from '@/lib/discovery'
 import { references, bookPreview, type Reference } from '@/lib/references'
 import { offerIndex } from '@/lib/offers'
+import { samples } from '@/lib/samples'
 import { initialIssue, indexed } from '@/lib/issue-index'
 import { Journal, SeriesActions } from '@/components/series-actions'
 import { IssuePane } from '@/components/issue'
@@ -152,7 +153,16 @@ export default async function Page({ params, searchParams }: Props) {
         </div>
       </div>
       {number && (
-        <IssuePane key={id + number} series={c} number={number} initial={sample} google={ref.google} />
+        <IssuePane
+          readable={samples()
+            .filter((issue) => issue.series === id)
+            .map((issue) => issue.number)}
+          key={id + number}
+          series={c}
+          number={number}
+          initial={sample}
+          google={ref.google}
+        />
       )}
       {c.id === 'pepper-carrot' && <Episodes />}
       <div className="info-columns">

@@ -71,11 +71,18 @@ export function ReadLink({ className, series = false }: { className: string; ser
     (id) => (!series || id.startsWith(webcomic + '/')) && !state.finished.includes(id),
   )
   const next = chapters.find((c) => !state.finished.includes(c.id))
-  const link = last || next?.id || chapters[0].id
+  const queued = !series && state.queue[0]
+  const link = last || queued || next?.id || chapters[0].id
   return (
     <Link className={className} href={'/read/' + link} prefetch={false}>
       <BookOpen size={19} />
-      {last || (state.finished.length && next) ? 'Continue reading' : 'Start reading'}
+      {last
+        ? 'Continue reading'
+        : queued
+          ? 'Read my queue'
+          : state.finished.some((id) => id.startsWith(webcomic + '/')) && next
+            ? 'Continue reading'
+            : 'Start reading'}
     </Link>
   )
 }

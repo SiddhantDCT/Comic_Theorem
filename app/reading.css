@@ -265,11 +265,17 @@ body:has(.focus-reader) .page-transition {
 .story-pages:focus-visible {
   outline-offset: -3px;
 }
+.story-leaf {
+  margin: auto;
+  width: min(100%, 940px);
+}
 .story-frame {
   position: relative;
-  margin: auto;
   background: #19191c;
-  width: min(100%, 940px);
+  width: 100%;
+}
+.story-frame:has(.frame-error) {
+  min-height: 165px;
 }
 .story-frame img {
   width: 100%;
@@ -293,13 +299,21 @@ body:has(.focus-reader) .page-transition {
 .frame-error a {
   text-decoration: underline;
 }
-.wide .story-frame {
+.wide .story-leaf {
   width: max(1200px, 100%);
 }
-.single:not(.wide) .story-frame {
-  height: 100%;
-  width: 100%;
-  background: #090a0c;
+.single:not(.wide) .story-pages {
+  container-type: size;
+}
+.single:not(.wide) .story-leaf {
+  min-height: 100%;
+  width: min(100%, var(--fit));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.single .story-frame {
+  flex-shrink: 0;
 }
 .story-end {
   text-align: center;

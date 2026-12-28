@@ -1,6 +1,7 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useSearchParams, useRouter } from 'next/navigation'
 import {
   ArrowLeft,
   ArrowRight,
@@ -39,7 +40,7 @@ function Frame({
     [loaded, show] = useState(false),
     [failed, error] = useState(false)
   return (
-    <div className="story-frame" style={{ aspectRatio: panel.ratio }} data-page={number}>
+    <div className="story-frame" style={{ aspectRatio: panel.ratio }}>
       {failed ? (
         <div className="frame-error">
           <p>Page {number + 1} didn’t load.</p>
@@ -85,7 +86,7 @@ export function FocusReader({
   source,
 }: {
   entry: Choice
-  pages: Panel[]
+  pages: Panel[][]
   next?: Choice
   source: string
 }) {
@@ -99,6 +100,11 @@ export function FocusReader({
   const end = useRef<HTMLDivElement>(null)
   const episode = entry.series === webcomic
   const saved = state.queue.includes(entry.id)
+  const queued = state.queue.find((id) => id !== entry.id && id !== next?.id)
+  const fromIssue = useSearchParams().get('from') === 'issue' && !episode
+  const router = useRouter()
+  const details = '/series/' + entry.series + (episode ? '' : '?issue=' + entry.number + '#issues')
+  const back = fromIssue ? details : episode ? '/read' : '/read?view=previews'
   const finished = state.finished.includes(entry.id)
   const last = pages.length - 1
   const start = useRef(false)
@@ -138,7 +144,7 @@ export function FocusReader({
       if (raf) return
       raf = requestAnimationFrame(() => {
         raf = 0
-        const y = el.scrollTop + Math.min(el.clientHeight * 0.45, 300)
+        const y = el.scrollTop + Math.min(el.clientHeight * 0.22, 150)
         let current = 0
         for (const item of el.querySelectorAll<HTMLElement>('[data-page]'))
           if (item.offsetTop <= y) current = Number(item.dataset.page)
@@ -155,6 +161,10 @@ export function FocusReader({
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.altKey || e.ctrlKey || (e.target as HTMLElement).closest('input,select')) return
+      if (e.key === 'Escape') {
+        router.push(back)
+        return
+      }
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault()
         jump(index + (e.key === 'ArrowRight' ? 1 : -1))
@@ -180,7 +190,7 @@ export function FocusReader({
   return (
     <section className={'focus-reader' + (scroll ? ' vertical' : ' single') + (wide ? ' wide' : '')}>
       <div className="book-top">
-        <Link href={episode ? '/read' : '/read?view=previews'} aria-label="Back to reading room">
+        <Link href={back} aria-label={fromIssue ? 'Back to issue' : 'Back to reading room'}>
           <ArrowLeft />
         </Link>
         <div>
@@ -238,14 +248,27 @@ export function FocusReader({
           pages.map(
             (panel, n) =>
               (scroll || n === index) && (
-                <Frame
+                <div
+                  className="story-leaf"
+                  data-page={n}
                   key={n}
-                  number={n}
-                  panel={panel}
-                  source={source}
-                  title={entry.title}
-                  first={n === index || n === index + 1}
-                />
+                  style={
+                    {
+                      '--fit': 100 / panel.reduce((height, part) => height + 1 / part.ratio, 0) + 'cqh',
+                    } as CSSProperties
+                  }
+                >
+                  {panel.map((piece) => (
+                    <Frame
+                      key={piece.src}
+                      number={n}
+                      panel={piece}
+                      source={source}
+                      title={entry.title}
+                      first={n === index || n === index + 1}
+                    />
+                  ))}
+                </div>
               ),
           )
         )}
@@ -263,8 +286,13 @@ export function FocusReader({
                   <ArrowRight size={17} />
                 </Link>
               )}
+              {queued && (
+                <Link className="btn" prefetch={false} href={'/read/' + queued}>
+                  Next in queue <ArrowRight size={17} />
+                </Link>
+              )}
             </div>
-            <Link href={'/series/' + entry.series}>View series</Link>
+            <Link href={details}>{episode ? 'View series' : 'View issue and reviews'}</Link>
             {episode ? (
               <Credits />
             ) : (
