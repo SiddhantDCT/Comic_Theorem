@@ -593,13 +593,15 @@
   padding-top: 6px;
   margin-top: -6px;
 }
-.archive-grid .comic strong,
+.archive-grid .comic strong span,
 .archive-grid .credit {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .archive-grid .comic strong {
+  display: flex;
+  gap: 0.25em;
   line-height: 25px;
   margin-top: 13px;
 }
@@ -635,4 +637,25 @@
       opacity: 0.4;
     }
   }
+}
+
+.issue-retry {
+  padding: 24px 0;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.issue-retry h1,
+.issue-retry h3 {
+  font: clamp(26px, 3.4vw, 54px)/1.12 var(--display);
+  text-transform: uppercase;
+}
+.issue-retry p {
+  color: var(--quiet);
+}
+.issue-retry .source-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
 }

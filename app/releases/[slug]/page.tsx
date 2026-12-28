@@ -21,7 +21,16 @@ export default async function Page({ params }: Props) {
       <Link href="/releases" className="back">
         <ArrowLeft size={18} /> New releases
       </Link>
-      <IssuePane key={slug} slug={slug} initial={indexed[item.url]} />
+      <IssuePane
+        key={slug}
+        slug={slug}
+        initial={indexed[item.url]}
+        listing={
+          typeof item.reviews === 'number' && 'score' in item
+            ? { title: item.title, url: item.url, reviews: item.reviews, score: item.score }
+            : undefined
+        }
+      />
       <Link href="/browse" className="btn">
         Browse all series
       </Link>

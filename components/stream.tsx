@@ -43,7 +43,9 @@ const IssueCard = memo(function IssueCard({ item }: { item: Card }) {
             referrerPolicy="no-referrer"
           />
         </span>
-        <strong title={item.title}>{item.title}</strong>
+        <strong title={item.title}>
+          <span>{item.title.slice(0, -(item.number.length + 2))}</span> #{item.number}
+        </strong>
         <span className="credit">
           {item.publisher}
           {attempt >= images.length ? ' · Series cover' : ''}

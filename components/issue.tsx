@@ -26,12 +26,14 @@ export function IssuePane({
   series,
   number,
   slug,
+  listing,
   google,
 }: {
   initial?: Issue
   series?: Comic
   number?: string
   slug?: string
+  listing?: { title: string; url: string; score: number | null; reviews: number }
   google?: string
 }) {
   const [n, setNumber] = useState(number || '')
@@ -99,7 +101,36 @@ export function IssuePane({
       {!issue ? (
         error ? (
           <div className="issue-retry">
-            Issue information is unavailable.{' '}
+            {series && (
+              <>
+                <h3>
+                  {series.title} #{n}
+                </h3>
+                <LogIssue series={series} number={Number(n)} />
+              </>
+            )}
+            {listing && (
+              <>
+                <h1>{listing.title}</h1>
+                {!!listing.reviews && (
+                  <span>
+                    {listing.score ? listing.score.toFixed(1) + ' / 10 · ' : ''}
+                    {listing.reviews} critic {listing.reviews === 1 ? 'review' : 'reviews'}
+                  </span>
+                )}
+              </>
+            )}
+            <p>We couldn’t load the preview and full issue details.</p>
+            {(listing || series) && (
+              <a
+                href={listing?.url || series!.source + '/' + n}
+                className="source-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on Comic Book Roundup <ArrowUpRight size={15} />
+              </a>
+            )}
             <button
               className="btn"
               onClick={() => {
