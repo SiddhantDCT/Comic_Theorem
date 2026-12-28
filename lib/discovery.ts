@@ -1,3 +1,4 @@
+import { publisherName } from './publishers'
 import { catalog, type Comic } from './catalog'
 
 export type Filters = { q?: string; genre?: string; format?: string; publisher?: string; sort?: string }
@@ -32,7 +33,7 @@ export function search({ q = '', genre, publisher, format, sort }: Filters, book
   const results = books.filter(
     (c, i) =>
       (!genre || c.genres.includes(genre)) &&
-      (!publisher || c.publisher === publisher) &&
+      (!publisher || c.publisher === publisherName(publisher)) &&
       (!format || c.format === format) &&
       words.every((word) => searchable[i].some((s) => s.includes(word))),
   )

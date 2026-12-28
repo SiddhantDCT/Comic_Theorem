@@ -1,3 +1,4 @@
+import { publisherName } from './publishers'
 import calendar from '../data/calendar.json'
 import { readText } from './protection'
 import { offerIndex } from './offers'
@@ -17,7 +18,14 @@ export async function latest(): Promise<Snapshot> {
       snapshot.releases?.length &&
       snapshot.attempted >= fallback.attempted
     )
-      return snapshot
+      return {
+        ...snapshot,
+        books: snapshot.books.map((b) => ({ ...b, publisher: publisherName(b.publisher) })),
+        weeks: snapshot.weeks?.map((w) => ({
+          ...w,
+          items: w.items.map((i) => ({ ...i, publisher: publisherName(i.publisher) })),
+        })),
+      }
   } catch {
     console.warn('Using bundled catalog')
   }

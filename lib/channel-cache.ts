@@ -1,3 +1,4 @@
+import { publisherName } from './publishers'
 import { getCache } from '@vercel/functions'
 import { cache } from 'react'
 import { refreshDispatch, type Dispatch } from './dispatch'
@@ -13,7 +14,16 @@ const defaults: Archive = { press: initial, screen: shows, attempted: '' }
 async function readArchive(): Promise<Archive> {
   try {
     const data = (await store.get(key)) as Archive | null
-    if (data?.press?.dc?.length && data?.screen?.length === shows.length) return data
+    if (
+      data?.press?.dc?.length &&
+      data.press.image?.length &&
+      data.press.idw?.length &&
+      data.press.videos?.length &&
+      data.screen?.length === shows.length
+    ) {
+      const image = data.press.image.map((story) => ({ ...story, source: publisherName(story.source) }))
+      return { ...data, press: { ...data.press, image } }
+    }
   } catch {}
   return defaults
 }

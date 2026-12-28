@@ -2,8 +2,10 @@
 import { Ninja } from '@/components/ninja'
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowUp, Layers, Pause, Play } from 'lucide-react'
+import { ArrowUp, Pause, Play, Shuffle, Search, BookOpen, ChevronUp } from 'lucide-react'
 import { Save } from './shelf'
+import { catalog } from '@/lib/catalog'
+import { useMotion } from './motion'
 import type { Card } from '@/lib/archive'
 
 type Position = {
@@ -14,6 +16,9 @@ type Position = {
   offset: number
   top: number
   token: string
+  filters: Filters
+  total: number
+  end: boolean
 }
 let bookmark: Position | undefined
 
@@ -22,13 +27,20 @@ const IssueCard = memo(function IssueCard({ item }: { item: Card }) {
   const [loaded, show] = useState(false)
   const images = [...new Set([item.cover, item.alternative].filter(Boolean))]
   return (
-    <article className="comic">
+    <article className="comic" data-series={item.series}>
       <Link
         className="cover-link"
         prefetch={false}
         href={'/series/' + item.series + '?issue=' + item.number + '#issues'}
       >
         <span className="cover">
+          {!loaded && (
+            <span
+              aria-hidden="true"
+              className="archive-underlay"
+              style={{ backgroundImage: 'url(/covers/' + item.series + '.webp)' }}
+            />
+          )}
           <img
             className={loaded ? 'ready' : ''}
             decoding="async"
@@ -52,11 +64,48 @@ const IssueCard = memo(function IssueCard({ item }: { item: Card }) {
           {attempt >= images.length ? ' · Series cover' : ''}
         </span>
       </Link>
+      {item.preview && (
+        <Link
+          className="archive-preview"
+          prefetch={false}
+          href={'/read/' + item.series + '/' + item.number}
+          aria-label={'Read preview of ' + item.title}
+        >
+          <BookOpen size={13} /> Preview
+        </Link>
+      )}
       <Save id={item.series} small />
     </article>
   )
 })
-export function Stream({ seed }: { seed: number }) {
+const publishers = [...new Set(catalog.filter((b) => b.issues.length).map((b) => b.publisher))].sort()
+type Filters = { mode: string; publisher: string; q: string; shuffle: number }
+const base: Filters = { mode: 'all', publisher: '', q: '', shuffle: 0 }
+export function Stream({ seed, standalone = false }: { seed: number; standalone?: boolean }) {
+  const { playing } = useMotion()
+  const [filters, setFilters] = useState(base)
+  const [term, setTerm] = useState('')
+  const [end, finish] = useState(false)
+  const [total, count] = useState<number>()
+  const section = useRef<HTMLElement>(null)
+  const Heading = standalone ? 'h1' : 'h2'
+  function change(update: Partial<Filters>) {
+    lock.current?.abort()
+    lock.current = null
+    next.current = 0
+    setLoading(false)
+    setError(false)
+    setCards([])
+    count(undefined)
+    finish(false)
+    setFilters((old) => ({ ...old, ...update }))
+  }
+  useEffect(() => {
+    if (term.trim() === filters.q) return
+    const timer = window.setTimeout(() => change({ q: term.trim() }), 280)
+    return () => clearTimeout(timer)
+  }, [term, filters.q])
+
   const [cards, setCards] = useState<Card[]>([])
   const [paused, setPaused] = useState(false)
   const [error, setError] = useState(false)
@@ -76,6 +125,10 @@ export function Stream({ seed }: { seed: number }) {
     )
       return
     next.current = saved.cards.length
+    setTerm(saved.filters.q)
+    setFilters(saved.filters)
+    count(saved.total)
+    finish(saved.end)
     setCards(saved.cards)
     setPaused(saved.paused)
     returning.current = saved
@@ -98,6 +151,9 @@ export function Stream({ seed }: { seed: number }) {
     const token = Date.now().toString()
     bookmark = {
       path: location.pathname,
+      total: total ?? cards.length,
+      end,
+      filters,
       seed,
       cards,
       paused,
@@ -114,13 +170,22 @@ export function Stream({ seed }: { seed: number }) {
     setError(false)
     setLoading(true)
     try {
-      const res = await fetch('/api/discover?seed=' + seed + '&offset=' + next.current, {
+      const params = new URLSearchParams({
+        seed: String(seed + filters.shuffle),
+        offset: String(next.current),
+      })
+      if (filters.mode !== 'all') params.set('mode', filters.mode)
+      if (filters.q) params.set('q', filters.q)
+      if (filters.publisher) params.set('publisher', filters.publisher)
+      const res = await fetch('/api/discover?' + params, {
         signal: handle.signal,
       })
       if (!res.ok) throw Error()
       const data = await res.json()
       if (handle.signal.aborted) return
-      if (!data.entries?.length || data.next <= next.current) throw Error()
+      if (!data.end && (!data.entries?.length || data.next <= next.current)) throw Error()
+      count(data.total)
+      finish(!!data.end)
       next.current = data.next
       setCards((old) => [...old, ...data.entries])
     } catch {
@@ -131,7 +196,7 @@ export function Stream({ seed }: { seed: number }) {
         setLoading(false)
       }
     }
-  }, [seed])
+  }, [seed, filters])
   useEffect(
     () => () => {
       lock.current?.abort()
@@ -140,49 +205,107 @@ export function Stream({ seed }: { seed: number }) {
     [],
   )
   useEffect(() => {
-    if (paused || error || loading || !('IntersectionObserver' in window)) return
+    if ((paused && cards.length) || error || loading || end) return
+    if (!('IntersectionObserver' in window)) {
+      if (!cards.length) void more()
+      return
+    }
+    let stale = false
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) void more()
+        if (entry.isIntersecting && !stale) void more()
       },
       { rootMargin: '0px 0px 960px' },
     )
     observer.observe(target.current!)
-    return () => observer.disconnect()
-  }, [more, paused, error, loading, cards.length])
+    return () => {
+      stale = true
+      observer.disconnect()
+    }
+  }, [more, paused, error, loading, cards.length, end])
   return (
-    <section className="block stream">
-      <div className="section-bar">
-        <h2>
-          <Layers />
-          Issue archive
-        </h2>
-        <button
-          className="round archive-up"
-          aria-label="Return to top"
-          onClick={() =>
-            window.scrollTo({
-              top: 0,
-              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-            })
-          }
-        >
-          <ArrowUp size={17} />
-        </button>
-        <button className="see-all" onClick={() => setPaused(!paused)}>
-          {paused ? (
-            <>
-              <Play size={16} />
-              Resume scroll
-            </>
-          ) : (
-            <>
-              <Pause size={16} />
-              Pause scroll
-            </>
-          )}
-        </button>
+    <section className={standalone ? 'stream' : 'block stream'} id="archive" ref={section}>
+      <div className="archive-title">
+        <div>
+          <Heading>Issue archive</Heading>
+          <span role="status">
+            {total === undefined ? '' : total.toLocaleString('en-US') + (total === 1 ? ' issue' : ' issues')}
+          </span>
+        </div>
+        <div>
+          <button
+            className="archive-action"
+            onClick={() => change({ shuffle: filters.shuffle + 1 })}
+            aria-label="Shuffle issues"
+          >
+            <Shuffle size={16} />
+            <span>Shuffle</span>
+          </button>
+          <button
+            className="archive-action"
+            onClick={() => setPaused(!paused)}
+            title={paused ? 'Resume infinite scroll' : 'Pause infinite scroll'}
+            aria-label={paused ? 'Resume scroll' : 'Pause scroll'}
+          >
+            {paused ? <Play size={15} /> : <Pause size={15} />}
+            <span>{paused ? 'Resume scroll' : 'Pause scroll'}</span>
+          </button>
+        </div>
       </div>
+      <div className="archive-tools">
+        <div className="filter-tabs">
+          {[
+            ['all', 'All issues'],
+            ['first', 'First issues'],
+            ['preview', 'Previews'],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              aria-pressed={filters.mode === id}
+              onClick={() => {
+                if (filters.mode !== id) change({ mode: id })
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <label>
+          <Search size={17} />
+          <input
+            aria-label="Search issue archive"
+            type="search"
+            value={term}
+            maxLength={80}
+            onChange={(e) => setTerm(e.target.value)}
+            placeholder="Title or #number"
+          />
+        </label>
+        <select
+          aria-label="Archive publisher"
+          value={filters.publisher}
+          onChange={(e) => change({ publisher: e.target.value })}
+        >
+          <option value="">All publishers</option>
+          {publishers.map((p) => (
+            <option key={p}>{p}</option>
+          ))}
+        </select>
+      </div>
+      {total === 0 && (
+        <div className="empty">
+          <h2>No issues found</h2>
+          <button
+            className="btn"
+            onClick={() => {
+              setTerm('')
+              change(base)
+            }}
+          >
+            Clear filters
+          </button>
+        </div>
+      )}
       <div ref={grid} className="grid archive-grid" onClickCapture={remember} aria-busy={loading}>
         {cards.map((item, i) => (
           <IssueCard key={i} item={item} />
@@ -194,21 +317,28 @@ export function Stream({ seed }: { seed: number }) {
         )}
       </div>
       <div className="load-more" ref={target}>
-        <button className="btn" disabled={loading} onClick={more}>
-          {loading ? 'Loading issues…' : error ? 'Retry loading issues' : 'Load more issues'}
-        </button>
-        <button
-          className="btn"
-          aria-label="Back to top"
-          onClick={() =>
-            window.scrollTo({
-              top: 0,
-              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-            })
-          }
-        >
-          <ArrowUp size={18} />
-        </button>
+        {!end && (
+          <button className="btn" disabled={loading} onClick={more}>
+            {loading ? 'Loading issues…' : error ? 'Retry loading issues' : 'Load more issues'}
+          </button>
+        )}
+        {cards.length > 0 && (
+          <button
+            className="btn"
+            onClick={() => section.current?.scrollIntoView({ behavior: playing ? 'smooth' : 'instant' })}
+          >
+            <ChevronUp size={16} /> Filters
+          </button>
+        )}
+        {!standalone && (
+          <button
+            className="btn"
+            aria-label="Back to top"
+            onClick={() => window.scrollTo({ top: 0, behavior: playing ? 'smooth' : 'instant' })}
+          >
+            <ArrowUp size={17} />
+          </button>
+        )}
       </div>
     </section>
   )

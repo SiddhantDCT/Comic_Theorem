@@ -54,6 +54,12 @@ export function useReading() {
       queue: s.queue.includes(id) ? s.queue.filter((i) => i !== id) : [id, ...s.queue],
     }))
   }
+  function queueAll(ids: string[]) {
+    change((s) => ({
+      ...s,
+      queue: [...new Set([...s.queue, ...ids.filter((id) => valid(id) && !s.finished.includes(id))])],
+    }))
+  }
   function mark(id: string, page: number, done = false) {
     change((s) => ({
       ...s,
@@ -63,7 +69,7 @@ export function useReading() {
       queue: done ? s.queue.filter((i) => i !== id) : s.queue,
     }))
   }
-  return { state, active, queue, mark }
+  return { state, active, queue, mark, queueAll }
 }
 export function ReadLink({ className, series = false }: { className: string; series?: boolean }) {
   const { state } = useReading()

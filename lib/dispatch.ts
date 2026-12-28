@@ -18,7 +18,7 @@ export type Dispatch = {
 const approved: Record<string, string> = {
   DC: 'static.dc.com',
   IDW: 'cdn.shopify.com',
-  Image: 'cdn.imagecomics.com',
+  'Image Comics': 'cdn.imagecomics.com',
 }
 function valid(s: string, host: string, prefix = '/') {
   try {
@@ -67,7 +67,13 @@ export function reports(source: Exclude<Feed, 'videos'>, body: string) {
         link = elements(title, 'a')[0]
       const url = valid(attr(link, 'href'), 'imagecomics.com')
       if (!/^https:\/\/imagecomics\.com\/(features|press-releases|news|solicitations)\//.test(url)) continue
-      add('Image', textOf(title), textOf(inside(item, 'date')), url, attr(elements(item, 'img')[0], 'src'))
+      add(
+        'Image Comics',
+        textOf(title),
+        textOf(inside(item, 'date')),
+        url,
+        attr(elements(item, 'img')[0], 'src'),
+      )
     }
   } else {
     for (const entry of body.split('<entry>').slice(1, 16)) {

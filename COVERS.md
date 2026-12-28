@@ -187,3 +187,7 @@ Publisher marks identify the works in the directory. All marks belong to their o
 ## Headlines and motion
 
 [News and video listings](data/dispatch.json) reference publisher thumbnails hosted by DC, Image Comics and IDW. The links lead to the publishers’ own sites. The silent gameplay videos in [public/motion](public/motion) were recorded from the [Panel Street renderer](components/street/paint.ts). The five additional loops are original abstract motion graphics for the homepage.
+
+## Inky and Panel Studio
+
+The [mascot mark](public/inky.svg) and [runner sprite sheet](public/courier.png) are original Comic Theorem artwork. Panel Studio uses the same sprite sheet as the loading scene. The [Canvas renderer](components/studio/paint.ts) draws the environments, balloons and lettering. [gifenc](https://github.com/mattdesl/gifenc) provides browser-side GIF encoding under the MIT license.

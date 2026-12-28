@@ -1,3 +1,4 @@
+import { publisherName } from '@/lib/publishers'
 import { tile } from '@/lib/catalog'
 import { Stream } from '@/components/stream'
 import { currentCatalog } from '@/lib/live'
@@ -17,6 +18,7 @@ export default async function Browse({
     const val = params[key]
     if (typeof val === 'string' && val) filters[key] = val.slice(0, 100)
   }
+  if (filters.publisher) filters.publisher = publisherName(filters.publisher)
   const results = search(filters, (await currentCatalog()).books)
   return (
     <>

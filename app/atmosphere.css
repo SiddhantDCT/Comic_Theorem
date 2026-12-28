@@ -39,10 +39,6 @@ body:has(.street)::after {
   width: 100%;
   height: 100%;
 }
-.stream > .section-bar {
-  background: color-mix(in srgb, var(--paper) 96%, transparent);
-  backdrop-filter: blur(9px);
-}
 @media (max-width: 660px) {
   body::after {
     opacity: 0.54;

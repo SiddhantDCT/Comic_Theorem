@@ -1,9 +1,11 @@
 import type { Comic } from './sources'
+import covers from '../data/issue-covers.json'
 import { indexed } from './issue-index'
 export type Card = {
   series: string
   number: string
   title: string
+  preview: boolean
   cover: string
   alternative?: string
   publisher: string
@@ -56,8 +58,22 @@ export function archive(books: Comic[], seed: number) {
       number,
       title: c.title + ' #' + number,
       publisher: c.publisher,
-      cover,
+      cover: (covers as Record<string, string>)[cover] || cover,
+      preview: !!known?.previews.length && !!known.cover,
       alternative,
     }
   })
+}
+
+export function filterArchive(cards: Card[], mode: string, publisher: string, q: string) {
+  const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean)
+  return cards.filter(
+    (c) =>
+      (!publisher || c.publisher === publisher) &&
+      (mode !== 'first' || c.number === '1') &&
+      (mode !== 'preview' || c.preview) &&
+      words.every((word) =>
+        word.startsWith('#') ? c.number === word.slice(1) : c.title.toLowerCase().includes(word),
+      ),
+  )
 }

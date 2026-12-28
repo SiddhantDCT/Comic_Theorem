@@ -6,7 +6,11 @@ Comic Theorem is a comic and manga discovery site and personal reading tracker. 
 
 ## Things to try
 
-- Hover over a cover or focus it with the keyboard to see a genre badge. The homepage rotates through seven spotlights. Use the arrow controls, swipe, or pause motion from the banner or the More menu. The page respects reduced motion on first visit.
+- [Panel Studio](https://comic-theorem.vercel.app/studio) lets you make a comic with Inky, the pixel ninja from the loading screen. Drag the character or use the arrow keys. Pick a backdrop, pose and sound effect for each of up to four panels. Rearrange panels, undo changes and preview the strip, then download a print layout as PNG or an animated GIF. The browser draws and encodes the frames locally.
+- [Open a daily pack](https://comic-theorem.vercel.app/pack) for two issue previews and a full episode. Choose a genre, add unread picks to the reading queue and see which days you opened a pack this week. Daily selections change at midnight UTC.
+- [Search the issue archive](https://comic-theorem.vercel.app/archive) by title, issue number or publisher. Try **Saga #1**, select first issues or open a preview in the reader. Unfiltered browsing reshuffles after a full pass. Filtered results stop at the last match.
+
+- Hover over a cover or focus it with the keyboard to see a genre badge. The homepage rotates through eight spotlights. Use the arrow controls, swipe, or pause motion from the banner or the More menu. The page respects reduced motion on first visit.
 - [Compare two characters](https://comic-theorem.vercel.app/characters?compare=batman,spider-man), then jump into a related series. The character guide has 44 profiles. Its six power ratings are fan estimates.
 - Find a comic behind a [movie or TV series](https://comic-theorem.vercel.app/screen), browse [publisher news](https://comic-theorem.vercel.app/news) or watch the day and night runs of [Panel Street](https://comic-theorem.vercel.app/videos). Trailer listings link to DC’s official video page.
 - Compare reader and critic ratings for first issues in [Community](https://comic-theorem.vercel.app/community). Use **Biggest split** to find the most divisive titles. [Shop](https://comic-theorem.vercel.app/shop) filters US digital editions by price and wishlist.
@@ -43,7 +47,7 @@ Print comparison links use an ISBN when available or the series title, year and 
 
 ## Accounts and storage
 
-Firebase Authentication supports email and password, Google sign-in and password reset. The library endpoint verifies the Firebase ID token for account requests. Guests and signed-in users keep separate browser-local libraries in compressed HttpOnly cookies. These renew for a year on each write. Zod checks incoming changes and restored data. Use **Profile → Export** and **Import** to move a library between browsers. Reviews, reading queues, page positions, history, passport stamps and arcade scores use local storage and are outside the backup. Clearing site data removes local progress.
+Firebase Authentication supports email and password, Google sign-in and password reset. The library endpoint verifies the Firebase ID token for account requests. Guests and signed-in users keep separate browser-local libraries in compressed HttpOnly cookies. These renew for a year on each write. Zod checks incoming changes and restored data. Use **Profile → Export** and **Import** to move a library between browsers. The most recent studio draft, daily pack history, reviews, reading queues, page positions, reading history, passport stamps and arcade scores use local storage and are outside the backup. Clearing site data removes local progress.
 
 ## Local development
 
@@ -80,7 +84,7 @@ Run `npm run check:secrets` after staging changes to check the Git index for com
 | `GET /api/channels` | Character profiles, screen adaptations, news, video listings and feed check times |
 | `GET /api/search` | Query by q, genre, format, publisher, sort, offset and limit |
 | `GET /api/issue` | Known series and issue number, or a current release slug |
-| `GET /api/discover` | Deterministic issue batches by seed and offset |
+| `GET /api/discover` | Issue batches by seed and offset, with optional q, publisher and mode (all, first or preview) |
 | `GET, PATCH /api/library` | Read a library, save or remove a title, update a profile or restore a backup |
 | `GET /api/cron/catalog` | Daily refresh with same-day deduplication |
 | `GET /feed.xml` | Six new picks each Monday |

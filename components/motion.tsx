@@ -155,35 +155,11 @@ const accents: Record<string, string> = {
 }
 function Courier() {
   return (
-    <svg viewBox="0 0 204 130" className="courier-pop" fill="none" aria-hidden="true">
-      <path
-        d="m10 107 22-14L6 55l42 8L35 22l35 24L92 3l18 37L148 8l-7 41 44-20-19 37 32 5-28 19 14 24-44-6-96 5Z"
-        fill="var(--pulse)"
-        stroke="#100f18"
-        strokeWidth="3"
-      />
-      <g stroke="#100f18" strokeLinejoin="round" strokeWidth="4">
-        <path className="scarf-tail" d="M78 79Q48 52 26 45L1 47l24 9L9 61q25 2 55 33" fill="#ff5347" />
-        <path d="M55 107Q52 75 78 70h50q27 13 23 37" fill="#383554" />
-        <path d="M66 75q35 15 71-8l-1 13-29 18-37-8Z" fill="#ff5247" />
-        <path d="M102 17c27-1 45 14 44 40q-1 20-15 25-32 11-63-1C41 62 60 18 102 17Z" fill="#413f64" />
-        <path d="M61 39Q80 6 120 18 83 20 61 52Z" fill="#8c8fba" stroke="none" />
-        <path d="m55 51 5-14q44-14 84 3l4 12c-27-8-67-8-93-1Z" fill="var(--pulse)" />
-        <path d="M72 56q34-10 71-1c1 16-10 23-38 23-25 1-38-9-33-22Z" fill="#131328" />
-        <path
-          className="courier-eyes"
-          d="m86 56 18 6-1 7Q86 70 86 56Zm47 0-17 7 2 6q14-1 15-13Z"
-          stroke="none"
-          fill="#fff"
-        />
-        <path d="m100 29 15-2-7 10 7-1-16 16 3-12-8 1Z" fill="#fff" strokeWidth="2" />
-        <path
-          d="M33 108q-3-16 13-17h12q19 3 16 19l-4 8-10-1-5 6-10-1-3-4-8-2Zm106 1q0-19 15-19h13q14 4 12 18l-3 9-8 1-5 5h-9l-5-6h-8Z"
-          fill="#f7f0df"
-        />
-        <path d="m43 107-1 11m15-11-1 11m107-12 3 13m-16-13-1 11" strokeWidth="3" />
-      </g>
-    </svg>
+    <div className="courier-pop">
+      <img src="/inky.svg" alt="" />
+      <i />
+      <i />
+    </div>
   )
 }
 export function Atmosphere() {

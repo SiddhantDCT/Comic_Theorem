@@ -15,6 +15,7 @@ import './store.css'
 import './reading.css'
 import './pulse.css'
 import './channels.css'
+import './ink.css'
 import { MotionProvider, Atmosphere } from '@/components/motion'
 import { cookieName, decode } from '@/lib/library'
 import { ReaderProvider } from '@/components/reader'
@@ -22,6 +23,7 @@ import { Footer, Header } from '@/components/header'
 import { DialogLayer } from '@/components/dialogs'
 
 export const metadata: Metadata = {
+  icons: { icon: '/inky.svg' },
   title: { default: 'Comic Theorem — Discover comics & manga', template: '%s · Comic Theorem' },
   description:
     'Find your next comic or manga, explore handpicked collections and keep track of every volume in your library.',

@@ -570,23 +570,6 @@
   gap: 12px;
   margin: 25px auto;
 }
-.stream .section-bar {
-  gap: 12px;
-}
-@media (max-width: 660px) {
-  .stream .see-all {
-    font-size: 12px;
-  }
-}
-.stream > .section-bar {
-  position: sticky;
-  top: 0;
-  background: var(--paper);
-  padding: 14px 0;
-  z-index: 4;
-  border-bottom: 1px solid var(--line);
-}
-
 .archive-grid .comic {
   content-visibility: auto;
   contain-intrinsic-block-size: auto calc(((100cqw + var(--gap)) / var(--cols) - var(--gap)) * 1.51 + 61px);
@@ -613,15 +596,6 @@
 }
 .archive-grid img.ready {
   opacity: 1;
-}
-.stream .archive-up {
-  width: 32px;
-  height: 32px;
-}
-@media (max-width: 540px) {
-  .stream .archive-up {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .archive-grid .cover img {

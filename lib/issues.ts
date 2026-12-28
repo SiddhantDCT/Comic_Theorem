@@ -1,3 +1,4 @@
+import { publisherName } from './publishers'
 import { readText } from './protection'
 import { attr, byId, documentOf, elements, inside, textOf } from './html'
 import type { Release } from './sources'
@@ -27,7 +28,7 @@ export function parseIssue(url: string, html: string): Issue {
   const cover = noArt ? '' : source
   const published = elements(inside(root, 'issue-subhead'), 'span')
   const date = textOf(published.at(-1)),
-    publisher = textOf(published[0])
+    publisher = publisherName(textOf(published[0]))
   const number = url.split('/').pop()
   if (number && /^\d+$/.test(number) && !title.endsWith('#' + number)) throw Error('Mismatched issue number')
   if (

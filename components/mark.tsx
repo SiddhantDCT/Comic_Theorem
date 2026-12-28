@@ -2,7 +2,7 @@ const marks: Record<string, string> = {
   DC: 'dc',
   Marvel: 'marvel',
   'BOOM! Studios': 'boom',
-  Image: 'image',
+  'Image Comics': 'image',
   'Dark Horse': 'dark-horse',
   IDW: 'idw',
 }

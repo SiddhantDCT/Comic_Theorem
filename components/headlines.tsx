@@ -36,7 +36,7 @@ export function Headlines({ stories, preview = false }: { stories: Story[]; prev
           <h1 className="heading">News</h1>
           <div className="channel-tools">
             <div className="filter-tabs">
-              {['All', 'DC', 'Image', 'IDW'].map((n) => (
+              {['All', 'DC', 'Image Comics', 'IDW'].map((n) => (
                 <button key={n} aria-pressed={pub === n} onClick={() => filter(n)}>
                   {n}
                 </button>
@@ -61,7 +61,7 @@ export function Headlines({ stories, preview = false }: { stories: Story[]; prev
             <Art src={s.image} source={s.source} />
             <div>
               <span>
-                {s.source === 'Image' ? 'Image Comics' : s.source} ·{' '}
+                {s.source} ·{' '}
                 {new Date(s.date).toLocaleDateString('en-US', {
                   month: 'short',
                   year: 'numeric',

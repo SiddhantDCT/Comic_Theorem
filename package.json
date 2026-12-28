@@ -19,6 +19,7 @@
     "@fontsource/bangers": "6.0.1",
     "@vercel/functions": "4.0.8",
     "firebase": "13.5.1",
+    "gifenc": "1.0.3",
     "lucide-react": "1.96.0",
     "next": "16.5.3",
     "parse5": "8.1.1",

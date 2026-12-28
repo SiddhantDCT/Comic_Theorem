@@ -38,7 +38,7 @@ export function parseWeek(date: string, html: string): Week {
         {
           'dc-comics': 'DC',
           'marvel-comics': 'Marvel',
-          'image-comics': 'Image',
+          'image-comics': 'Image Comics',
           'idw-publishing': 'IDW',
           'boom-studios': 'BOOM! Studios',
         } as Record<string, string>

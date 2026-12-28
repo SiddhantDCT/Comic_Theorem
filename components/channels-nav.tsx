@@ -13,6 +13,8 @@ const channels: Channel[] = [
     name: 'Comics',
     links: [
       ['Browse catalog', '/browse'],
+      ['Issue archive', '/archive'],
+      ['Daily pack', '/pack'],
       ['New releases', '/releases'],
       ['Manga', '/browse?format=Manga'],
       ['Publishers', '/publishers'],
@@ -38,6 +40,7 @@ const channels: Channel[] = [
       ['Ink Dash', '/street?game=dash'],
     ],
   },
+  { name: 'Studio', href: '/studio' },
   { name: 'News', href: '/news' },
   { name: 'Video', href: '/videos' },
   { name: 'Shop', href: '/shop' },

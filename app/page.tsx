@@ -1,3 +1,4 @@
+import { PackBanner } from '@/components/foil'
 import { CastStrip } from '@/components/cast'
 import { Headlines } from '@/components/headlines'
 import { channels } from '@/lib/channel-cache'
@@ -30,6 +31,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       <Features />
       <ForYou />
       <CastStrip />
+      <PackBanner />
       <Releases preview releases={data.releases} />
       <Headlines
         stories={[press.dc[0], press.image[0], press.idw[0]].sort((a, b) => b.date.localeCompare(a.date))}

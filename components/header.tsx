@@ -25,23 +25,7 @@ import { useReader } from './reader'
 export function Logo() {
   return (
     <Link className="brand" href="/" aria-label="Comic Theorem home">
-      <svg aria-hidden="true" viewBox="0 0 54 46" width="51" height="44">
-        <path d="M3 8l19 4 4 5 6-5 20-4-5 29-17 3-6 4-6-4-15-3z" fill="currentColor" />
-        <path
-          d="M7 5l15 6 1 24-14-5zM48 6l-15 5-5 24 16-5z"
-          fill="#fffcf3"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M26 2h17L30 17h9L18 41l4-18h-8z"
-          fill="#c9fa33"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <img className="inky-logo" src="/inky.svg" width="48" height="43" alt="" />
       <span>Comic Theorem</span>
     </Link>
   )

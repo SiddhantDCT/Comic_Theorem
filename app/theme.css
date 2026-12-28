@@ -134,9 +134,6 @@ nav a {
 [data-theme='dark'] nav a[aria-current] {
   color: var(--accent);
 }
-[data-theme='dark'] nav a:not([aria-current]):not(:hover) {
-  color: #c0c0c4;
-}
 [data-theme='dark'] .see-all:hover {
   color: var(--accent);
 }
