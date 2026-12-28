@@ -1,6 +1,7 @@
 'use client'
+import { Ninja } from '@/components/ninja'
 import { useState, type FormEvent } from 'react'
-import { Eye, EyeOff, ArrowRight, LoaderCircle } from 'lucide-react'
+import { Eye, EyeOff, ArrowRight } from 'lucide-react'
 import { emailLogin, googleLogin, resetPassword } from '@/lib/firebase-client'
 import { useReader } from './reader'
 
@@ -138,7 +139,7 @@ export function Account() {
       {error && <p role="alert">{error}</p>}
       <button className="btn primary" disabled={pending}>
         {reset ? 'Send reset link' : login ? 'Sign in' : 'Create account'}
-        {pending ? <LoaderCircle className="spin" size={17} /> : <ArrowRight size={17} />}
+        {pending ? <Ninja size="icon" /> : <ArrowRight size={17} />}
       </button>
       <div className="switch-account">
         {login ? 'New here? ' : reset ? '' : 'Already a member? '}

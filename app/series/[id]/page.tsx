@@ -1,3 +1,4 @@
+import { Ninja } from '@/components/ninja'
 import { tile } from '@/lib/catalog'
 import { Suspense } from 'react'
 import Link from 'next/link'
@@ -138,7 +139,7 @@ export default async function Page({ params, searchParams }: Props) {
                 {sample?.previews.length || ref.google ? 'Preview & reviews' : 'Issues & reviews'}
               </a>
             ) : (
-              <Suspense fallback={<span className="searching">Checking previews…</span>}>
+              <Suspense fallback={<Ninja size="inline" label="Checking previews" />}>
                 <Sample book={c} refData={ref} />
               </Suspense>
             )}

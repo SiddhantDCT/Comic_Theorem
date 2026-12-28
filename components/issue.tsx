@@ -1,4 +1,5 @@
 'use client'
+import { Ninja } from '@/components/ninja'
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react'
 import { useReader } from './reader'
@@ -142,9 +143,7 @@ export function IssuePane({
             </button>
           </div>
         ) : (
-          <p role="status" className="searching">
-            Checking issue details and preview availability…
-          </p>
+          <Ninja key={query} label="Opening issue" />
         )
       ) : (
         <IssueContent key={issue.url} issue={issue} series={series} google={n === '1' ? google : undefined} />

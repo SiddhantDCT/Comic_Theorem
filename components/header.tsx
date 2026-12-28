@@ -1,4 +1,5 @@
 'use client'
+import { Ninja } from '@/components/ninja'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -182,7 +183,11 @@ function QuickSearch() {
       {open && (
         <div className="suggestions">
           <span className="eyebrow">{query.trim() ? 'Search results' : 'Popular searches'}</span>
-          {status && <p role="status">{status}</p>}
+          {status === 'Searching…' ? (
+            <Ninja label="Searching" size="inline" />
+          ) : (
+            status && <p role="status">{status}</p>
+          )}
           {hits.map((c, i) => (
             <button key={c.id} className={index === i ? 'selected' : ''} onClick={() => go(c)}>
               <img src={'/covers/' + c.id + '.webp'} alt="" width="34" height="50" />

@@ -1,4 +1,5 @@
 'use client'
+import { Ninja } from '@/components/ninja'
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUp, Layers, Pause, Play } from 'lucide-react'
@@ -186,12 +187,11 @@ export function Stream({ seed }: { seed: number }) {
         {cards.map((item, i) => (
           <IssueCard key={i} item={item} />
         ))}
-        {loading &&
-          Array.from({ length: 6 }, (_, i) => (
-            <div key={'loading' + i} aria-hidden className="waiting">
-              <span className="cover" />
-            </div>
-          ))}
+        {loading && (
+          <div className="archive-pending">
+            <Ninja label="Loading issues" />
+          </div>
+        )}
       </div>
       <div className="load-more" ref={target}>
         <button className="btn" disabled={loading} onClick={more}>

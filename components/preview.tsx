@@ -1,4 +1,5 @@
 'use client'
+import { Ninja } from '@/components/ninja'
 import { useRef, useState, useEffect } from 'react'
 import { BookOpen, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, X, Expand, RotateCw } from 'lucide-react'
 
@@ -53,7 +54,9 @@ function Reader({
   const [zoom, setZoom] = useState(false)
   const [retry, setRetry] = useState(0)
   const [failed, setFailed] = useState(false)
+  const [pending, setPending] = useState(true)
   function turn(offset: number) {
+    setPending(true)
     setPage((p) => Math.max(0, Math.min(pages.length - 1, p + offset)))
     setFailed(false)
   }
@@ -96,8 +99,15 @@ function Reader({
           <X />
         </button>
       </div>
+      {pending && !failed && (
+        <div className="reader-wait">
+          <Ninja key={page} label={coverOnly ? 'Loading cover' : 'Loading preview'} />
+        </div>
+      )}
       {google ? (
         <iframe
+          onLoad={() => setPending(false)}
+          onError={() => setPending(false)}
           title={title + ' preview on Google Books'}
           src={'https://books.google.com/books?id=' + google + '&printsec=frontcover&output=embed'}
         />
@@ -118,6 +128,7 @@ function Reader({
               <button
                 className="btn"
                 onClick={() => {
+                  setPending(true)
                   setRetry(retry + 1)
                   setFailed(false)
                 }}
@@ -131,6 +142,7 @@ function Reader({
               src={pages[page] + (retry ? '?retry=' + retry : '')}
               referrerPolicy="no-referrer"
               alt={title + (coverOnly ? ' cover' : ' preview page ' + (page + 1))}
+              onLoad={() => setPending(false)}
               onError={() => setFailed(true)}
               onClick={() => setZoom(!zoom)}
             />

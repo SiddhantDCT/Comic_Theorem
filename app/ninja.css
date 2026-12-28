@@ -1,0 +1,321 @@
+.ninja-wait {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font:
+    650 14px/1.35 'DM Sans Variable',
+    Arial,
+    sans-serif;
+  color: var(--quiet);
+  vertical-align: middle;
+  --pixel: 1px;
+}
+.ninja-stage {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  height: calc(32 * var(--pixel));
+  width: calc(40 * var(--pixel));
+}
+.ninja-sprite {
+  position: absolute;
+  z-index: 1;
+  width: calc(40 * var(--pixel));
+  height: calc(32 * var(--pixel));
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+.ninja-sprite::before,
+.ninja-sprite::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  image-rendering: pixelated;
+  background: url('/courier.png') 0 0 / 800% 200% no-repeat;
+}
+.ninja-sprite::after {
+  visibility: hidden;
+  background-position-y: 100%;
+}
+.ninja-scene {
+  --pixel: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+  text-align: center;
+}
+.ninja-scene .ninja-stage {
+  width: min(360px, 100%);
+  height: calc(var(--pixel) * 44);
+  isolation: isolate;
+  background: radial-gradient(ellipse 48% 60% at 50% 87%, #8170e31c, transparent);
+}
+.ninja-city,
+.ninja-road {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+}
+.ninja-city {
+  height: 88px;
+  background: url('/rooftops.svg') 0 bottom / 320px 88px repeat-x;
+  opacity: 0.52;
+  image-rendering: pixelated;
+}
+.ninja-road {
+  height: 5px;
+  bottom: -4px;
+  background: repeating-linear-gradient(90deg, #827ec1 0 20px, #585486 20px 25px, #55527a 25px 36px);
+  border-top: 2px solid #bbb3df;
+}
+.ninja-moon {
+  position: absolute;
+  top: 6%;
+  left: 68%;
+  width: 36px;
+  height: 36px;
+  opacity: 0;
+  filter: drop-shadow(0 0 12px #ffbd4e42);
+}
+.ninja-moon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #ffe6ad;
+  clip-path: polygon(
+    33% 0,
+    67% 0,
+    67% 8%,
+    83% 8%,
+    83% 17%,
+    92% 17%,
+    92% 33%,
+    100% 33%,
+    100% 67%,
+    92% 67%,
+    92% 83%,
+    83% 83%,
+    83% 92%,
+    67% 92%,
+    67% 100%,
+    33% 100%,
+    33% 92%,
+    17% 92%,
+    17% 83%,
+    8% 83%,
+    8% 67%,
+    0 67%,
+    0 33%,
+    8% 33%,
+    8% 17%,
+    17% 17%,
+    17% 8%,
+    33% 8%
+  );
+}
+.ninja-moon::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  left: -20px;
+  top: 9px;
+  background: #ffdc96;
+  box-shadow:
+    58px 17px #fff1ab,
+    68px 4px #b9bafa,
+    -151px 20px #ffca7c,
+    -137px 5px #8c91d9,
+    -110px 29px #ffe199,
+    -110px 26px #ffe199,
+    -110px 32px #ffe199,
+    -107px 29px #ffe199,
+    -113px 29px #ffe199;
+}
+[data-theme='light'] .ninja-moon::before {
+  background: #ffc83c;
+}
+.ninja-label > span {
+  display: inline-block;
+  text-align: left;
+  width: 14px;
+  overflow: hidden;
+  vertical-align: bottom;
+  letter-spacing: 1px;
+}
+.ninja-inline {
+  min-height: 36px;
+  gap: 7px;
+  font-size: 13px;
+}
+.ninja-icon {
+  width: 40px;
+}
+.route-wait {
+  min-height: 62svh;
+  display: grid;
+  place-items: center;
+}
+.issue-pane > .ninja-scene {
+  min-height: 245px;
+}
+.release-page .issue-pane > .ninja-scene {
+  min-height: 50svh;
+}
+.suggestions .ninja-inline {
+  margin: 2px 0 12px 5px;
+}
+.ninja-art,
+.reader-wait,
+.street-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.ninja-art .ninja-wait,
+.reader-wait .ninja-wait,
+.street-wait .ninja-wait {
+  color: #f3ecdf;
+}
+.ninja-art {
+  left: 43%;
+  z-index: -1;
+  overflow: hidden;
+}
+.ninja-art .ninja-wait {
+  --pixel: 2px;
+}
+.hero picture {
+  position: relative;
+}
+.reader-wait {
+  z-index: 1;
+  inset: 52px 0 60px;
+  background: #0c0c0f;
+}
+.street-wait {
+  background: #10112b;
+  z-index: 0;
+}
+.archive-pending {
+  grid-column: 1/-1;
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+}
+@media (max-width: 660px) {
+  .ninja-art {
+    inset: 0 0 54%;
+  }
+  .ninja-scene {
+    --pixel: 2px;
+  }
+  .ninja-city {
+    height: 66px;
+    background-size: 240px 66px;
+  }
+  .ninja-moon {
+    width: 24px;
+    height: 24px;
+  }
+  .ninja-stage {
+    overflow: clip;
+    overflow-clip-margin: 5px;
+  }
+}
+@keyframes ninja-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ninja-cycle {
+  to {
+    background-position-x: 114.285714%;
+  }
+}
+@keyframes ninja-stop {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes ninja-sit {
+  to {
+    visibility: visible;
+  }
+}
+@keyframes ninja-sky {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes ninja-blocks {
+  to {
+    background-position-x: -320px;
+  }
+}
+@keyframes ninja-line {
+  to {
+    background-position-x: -36px;
+  }
+}
+@keyframes ninja-dot {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -30% 0 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ninja-wait {
+    animation: ninja-appear 0.15s 0.12s backwards;
+  }
+  .ninja-sprite::before {
+    animation:
+      ninja-cycle 0.64s steps(8) 5,
+      ninja-stop 3.2s step-end forwards;
+  }
+  .ninja-sprite::after {
+    animation:
+      ninja-sit 3.2s step-end forwards,
+      ninja-cycle 2.4s steps(8) 3.2s infinite;
+  }
+  .ninja-moon {
+    animation: ninja-sky 0.55s ease-out 3.06s forwards;
+  }
+  .ninja-city {
+    animation: ninja-blocks 3.2s linear forwards;
+  }
+  .ninja-road {
+    animation: ninja-line 0.16s linear 20 forwards;
+  }
+  .ninja-label > span {
+    animation: ninja-dot 1.3s steps(4) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ninja-sprite::before {
+    display: none;
+  }
+  .ninja-sprite::after {
+    visibility: visible;
+  }
+  .ninja-moon {
+    opacity: 1;
+  }
+}

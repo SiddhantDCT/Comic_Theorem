@@ -1434,14 +1434,6 @@ dialog::backdrop {
   margin-top: 12px;
   border-radius: 7px;
 }
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.spin {
-  animation: spin 1s linear infinite;
-}
 @media (max-width: 1060px) {
   .sign-in {
     padding: 0 12px;

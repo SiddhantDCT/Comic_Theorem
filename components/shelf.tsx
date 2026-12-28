@@ -1,4 +1,5 @@
 'use client'
+import { Ninja } from '@/components/ninja'
 import teasers from '@/data/spotlight.json'
 
 import {
@@ -47,6 +48,7 @@ function artwork(id: string, small = false) {
 }
 export function Hero({ featured }: { featured: Tile[] }) {
   const [index, setIndex] = useState(0)
+  const [awaitingArt, waitForArt] = useState(true)
   const touch = useRef(0)
   const { openSeries } = useReader()
   const c = featured[index]
@@ -83,9 +85,20 @@ export function Hero({ featured }: { featured: Tile[] }) {
       }}
     >
       <div className="backdrop" key={c.id} aria-hidden="true">
+        {awaitingArt && (
+          <span className="ninja-art">
+            <Ninja label="Loading artwork" />
+          </span>
+        )}
         <picture>
           <source media="(max-width:900px)" srcSet={artwork(c.id, true)} />
-          <img src={artwork(c.id)} alt="" fetchPriority="high" />
+          <img
+            onLoad={() => waitForArt(false)}
+            onError={() => waitForArt(false)}
+            src={artwork(c.id)}
+            alt=""
+            fetchPriority="high"
+          />
         </picture>
       </div>
       <div className="feature-copy" key={'copy' + c.id} aria-live="polite">

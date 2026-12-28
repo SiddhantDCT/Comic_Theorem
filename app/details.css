@@ -629,14 +629,6 @@
       opacity 0.24s ease,
       transform 0.4s ease-out;
   }
-  .archive-grid .waiting .cover {
-    animation: wait-cover 1s ease-in-out infinite alternate;
-  }
-  @keyframes wait-cover {
-    to {
-      opacity: 0.4;
-    }
-  }
 }
 
 .issue-retry {

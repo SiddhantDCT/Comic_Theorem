@@ -1,4 +1,5 @@
 'use client'
+import { Ninja } from '@/components/ninja'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -21,11 +22,19 @@ import { height, names, nearest, step, stops, wrap } from './stations'
 import { painter } from './paint'
 import './street.css'
 
-const Dash = dynamic(() => import('../dash'), { ssr: false })
+const Dash = dynamic(() => import('../dash'), {
+  ssr: false,
+  loading: () => (
+    <div className="street-wait">
+      <Ninja label="Loading Ink Dash" />
+    </div>
+  ),
+})
 type Mode = 'walk' | 'shop' | 'map' | 'dash'
 const byGenre = names.map((genre) => catalog.filter((c) => c.genres.includes(genre)))
 export function Street() {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const [painted, setPainted] = useState(false)
   const [mode, setMode] = useState<Mode>('walk')
   const overlay = useRef(false)
   useEffect(() => {
@@ -98,6 +107,7 @@ export function Street() {
   useEffect(() => {
     const el = canvas.current!,
       scene = painter(el)
+    let first = true
     const still = window.matchMedia('(prefers-reduced-motion: reduce)')
     let raf = 0,
       previous = 0,
@@ -135,6 +145,10 @@ export function Street() {
           dir,
           theme.current,
         )
+        if (first) {
+          setPainted(true)
+          first = false
+        }
         repaint.current = false
         background = now
       }
@@ -218,6 +232,11 @@ export function Street() {
         ref={canvas}
         aria-label="A street of comic shops. Move with A and D or the arrow keys. Press E to visit a shop or M to open the map."
       />
+      {!painted && (
+        <div className="street-wait">
+          <Ninja label="Loading Panel Street" />
+        </div>
+      )}
       <div className="street-top">
         <Link className="street-icon" href="/" aria-label="Return to Discover">
           <ArrowLeft />
