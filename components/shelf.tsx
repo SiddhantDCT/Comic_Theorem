@@ -19,7 +19,7 @@ import { useRef, useState } from 'react'
 import { collections, select, type Comic } from '@/lib/catalog'
 import { recommendations } from '@/lib/discovery'
 import { useReader } from './reader'
-import { tracked } from '@/lib/reader'
+import { tracked, started } from '@/lib/reader'
 import { byId } from '@/lib/catalog'
 
 export function Save({ id, small = false }: { id: string; small?: boolean }) {
@@ -41,12 +41,32 @@ export function Save({ id, small = false }: { id: string; small?: boolean }) {
   )
 }
 
-export function Hero({ featured }: { featured: Comic[] }) {
+type Tile = Pick<Comic, 'title' | 'id' | 'creator' | 'year' | 'format' | 'unit' | 'total'>
+function artwork(id: string, small = false) {
+  return '/spotlights/' + id + (small ? '-small' : '') + '.webp'
+}
+export function Hero({ featured }: { featured: Tile[] }) {
   const [index, setIndex] = useState(0)
   const touch = useRef(0)
   const { openSeries } = useReader()
   const c = featured[index]
-  const step = (by: number) => setIndex((prev) => (prev + by + featured.length) % featured.length)
+  const selected = useRef(0)
+  const wrap = (value: number) => (value + featured.length) % featured.length
+  const warm = (i: number) => {
+    const img = new Image()
+    img.src = artwork(featured[i].id, matchMedia('(max-width: 900px)').matches)
+    return img
+  }
+  const show = async (i: number) => {
+    selected.current = i
+    const img = warm(i)
+    try {
+      await img.decode()
+    } catch {}
+    if (i === selected.current) setIndex(i)
+  }
+  const step = (by: number) => void show(wrap(selected.current + by))
+  const startY = useRef(0)
   return (
     <section
       className={'hero slide-' + index}
@@ -54,14 +74,19 @@ export function Hero({ featured }: { featured: Comic[] }) {
       aria-roledescription="carousel"
       onTouchStart={(e) => {
         touch.current = e.touches[0].clientX
+        startY.current = e.touches[0].clientY
       }}
       onTouchEnd={(e) => {
         const dx = e.changedTouches[0].clientX - touch.current
-        if (Math.abs(dx) > 60) step(dx > 0 ? -1 : 1)
+        if (Math.abs(dx) > Math.max(60, Math.abs(e.changedTouches[0].clientY - startY.current)))
+          step(dx > 0 ? -1 : 1)
       }}
     >
       <div className="backdrop" key={c.id} aria-hidden="true">
-        <img src={'/spotlights/' + c.id + '.webp'} alt="" fetchPriority="high" />
+        <picture>
+          <source media="(max-width:900px)" srcSet={artwork(c.id, true)} />
+          <img src={artwork(c.id)} alt="" fetchPriority="high" />
+        </picture>
       </div>
       <div className="feature-copy" key={'copy' + c.id} aria-live="polite">
         <div className="sticker">
@@ -89,7 +114,8 @@ export function Hero({ featured }: { featured: Comic[] }) {
             aria-label={'Show ' + f.title}
             aria-pressed={i === index}
             key={f.id}
-            onClick={() => setIndex(i)}
+            onPointerEnter={() => warm(i)}
+            onClick={() => show(i)}
           />
         ))}
       </div>
@@ -97,10 +123,22 @@ export function Hero({ featured }: { featured: Comic[] }) {
         <span className="counter">
           0{index + 1} <span>/ 04</span>
         </span>
-        <button className="round" aria-label="Previous spotlight" onClick={() => step(-1)}>
+        <button
+          className="round"
+          aria-label="Previous spotlight"
+          onPointerEnter={() => warm(wrap(index + -1))}
+          onFocus={() => warm(wrap(index + -1))}
+          onClick={() => step(-1)}
+        >
           <ChevronLeft />
         </button>
-        <button className="round" aria-label="Next spotlight" onClick={() => step(1)}>
+        <button
+          className="round"
+          aria-label="Next spotlight"
+          onPointerEnter={() => warm(wrap(index + 1))}
+          onFocus={() => warm(wrap(index + 1))}
+          onClick={() => step(1)}
+        >
           <ChevronRight />
         </button>
       </div>
@@ -108,14 +146,21 @@ export function Hero({ featured }: { featured: Comic[] }) {
   )
 }
 
-export function Cover({ comic: c, progress = false }: { comic: Comic; progress?: boolean }) {
+export function Cover({ comic: c, progress = false }: { comic: Tile; progress?: boolean }) {
   const { reader } = useReader()
   const item = progress && reader.items.find((i) => i.id === c.id)
   return (
     <article className="comic">
       <Link prefetch={false} href={'/series/' + c.id} className="cover-link">
         <span className="cover">
-          <img src={'/covers/' + c.id + '.webp'} alt="" width="400" height="600" loading="lazy" />
+          <img
+            src={'/covers/' + c.id + '.webp'}
+            alt=""
+            width="400"
+            height="600"
+            decoding="async"
+            loading="lazy"
+          />
         </span>
         <strong>{c.title}</strong>
         <span className="credit">{c.creator}</span>
@@ -147,7 +192,7 @@ export function Cover({ comic: c, progress = false }: { comic: Comic; progress?:
     </article>
   )
 }
-export function Grid({ comics, progress = false }: { comics: Comic[]; progress?: boolean }) {
+export function Grid({ comics, progress = false }: { comics: Tile[]; progress?: boolean }) {
   return (
     <div className="grid">
       {comics.map((c) => (
@@ -181,9 +226,11 @@ export function Shelf({
   comics,
   href,
   kind,
+  progress = false,
 }: {
+  progress?: boolean
   title: string
-  comics: Comic[]
+  comics: Tile[]
   href?: string
   kind: 'hot' | 'calendar' | 'heart' | 'book'
 }) {
@@ -236,11 +283,20 @@ export function Shelf({
       </div>
       <div className="rail" ref={track}>
         {comics.map((c) => (
-          <Cover key={c.id} comic={c} />
+          <Cover key={c.id} comic={c} progress={progress} />
         ))}
       </div>
     </section>
   )
+}
+export function ContinueReading() {
+  const { reader } = useReader()
+  const active = reader.items
+    .filter((i) => tracked(i) && started(i) && !i.done)
+    .map((i) => byId.get(i.id)!)
+    .filter(Boolean)
+  if (!active.length) return null
+  return <Shelf title="Continue reading" kind="book" href="/library" comics={active} progress />
 }
 export function ForYou() {
   const { reader } = useReader()

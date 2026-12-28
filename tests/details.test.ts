@@ -65,3 +65,11 @@ test('archive visits every listed issue once before rotating to a new order', ()
   assert.deepEqual(cards, archive(catalog, 88))
   assert.notDeepEqual(cards.slice(0, 6), archive(catalog, 89).slice(0, 6))
 })
+
+test('long series remain interleaved even at the end of the archive', () => {
+  for (let seed = 21; seed < 33; seed++) {
+    const cards = archive(catalog, seed)
+    assert.ok(cards.every((item, i) => i === 0 || item.series !== cards[i - 1].series))
+    assert.ok(new Set(cards.slice(-50).map((c) => c.series)).size >= 9)
+  }
+})

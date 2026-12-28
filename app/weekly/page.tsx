@@ -1,3 +1,4 @@
+import { tile } from '@/lib/catalog'
 import { currentCatalog } from '@/lib/live'
 import { Grid } from '@/components/shelf'
 import { weekly } from '@/lib/discovery'
@@ -18,7 +19,7 @@ export default async function Weekly() {
         })}
         . A new set arrives every Monday.
       </p>
-      <Grid comics={picks} />
+      <Grid comics={picks.map(tile)} />
       <a className="btn feed" href="/feed.xml">
         <Rss size={18} /> Weekly RSS feed
       </a>

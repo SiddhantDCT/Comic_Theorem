@@ -1,3 +1,4 @@
+import { tile } from '@/lib/catalog'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -219,7 +220,7 @@ export default async function Page({ params, searchParams }: Props) {
         <div className="section-bar">
           <h2>More like this</h2>
         </div>
-        <Grid comics={recommendations([c]).slice(0, 6)} />
+        <Grid comics={recommendations([c]).slice(0, 6).map(tile)} />
       </section>
     </article>
   )

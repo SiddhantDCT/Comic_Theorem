@@ -562,8 +562,7 @@
 }
 .archive-grid {
   margin-bottom: 32px;
-  content-visibility: auto;
-  contain-intrinsic-height: auto 950px;
+  container-type: inline-size;
 }
 .load-more {
   display: flex;
@@ -578,9 +577,6 @@
   .stream .see-all {
     font-size: 12px;
   }
-  .archive-grid {
-    contain-intrinsic-height: auto 2500px;
-  }
 }
 .stream > .section-bar {
   position: sticky;
@@ -589,4 +585,54 @@
   padding: 14px 0;
   z-index: 4;
   border-bottom: 1px solid var(--line);
+}
+
+.archive-grid .comic {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(((100cqw + var(--gap)) / var(--cols) - var(--gap)) * 1.51 + 61px);
+  padding-top: 6px;
+  margin-top: -6px;
+}
+.archive-grid .comic strong,
+.archive-grid .credit {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.archive-grid .comic strong {
+  line-height: 25px;
+  margin-top: 13px;
+}
+.archive-grid .credit {
+  line-height: 19px;
+}
+.archive-grid img {
+  opacity: 0;
+}
+.archive-grid img.ready {
+  opacity: 1;
+}
+.stream .archive-up {
+  width: 32px;
+  height: 32px;
+}
+@media (max-width: 540px) {
+  .stream .archive-up {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .archive-grid .cover img {
+    transition:
+      opacity 0.24s ease,
+      transform 0.4s ease-out;
+  }
+  .archive-grid .waiting .cover {
+    animation: wait-cover 1s ease-in-out infinite alternate;
+  }
+  @keyframes wait-cover {
+    to {
+      opacity: 0.4;
+    }
+  }
 }

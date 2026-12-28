@@ -25,3 +25,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local credentials
+*.pem
+*.p12
+*.key
+*service-account*.json
+*serviceAccount*.json
+firebase-adminsdk*.json

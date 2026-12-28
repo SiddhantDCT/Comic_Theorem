@@ -1,4 +1,4 @@
-import {readText,sameSiteMutation} from '@/lib/protection'
+import { readText, sameSiteMutation } from '@/lib/protection'
 import { NextRequest, NextResponse } from 'next/server'
 import { applyChange, decode, encode, mutation } from '@/lib/library'
 import { identify } from '@/lib/account'
@@ -12,10 +12,17 @@ export async function GET(req: NextRequest) {
 }
 export async function PATCH(req: NextRequest) {
   if (!sameSiteMutation(req)) return new Response(null, { status: 403 })
-  if (!req.headers.get('content-type')?.split(';')[0].trim().toLowerCase().match(/^application\/json$/))
+  if (
+    !req.headers
+      .get('content-type')
+      ?.split(';')[0]
+      .trim()
+      .toLowerCase()
+      .match(/^application\/json$/)
+  )
     return new Response(null, { status: 415 })
-  const body=await readText(req,16384).catch(()=>null)
-  if(body===null)return new Response(null,{status:413,headers})
+  const body = await readText(req, 16384).catch(() => null)
+  if (body === null) return new Response(null, { status: 413, headers })
   let payload: unknown
   try {
     payload = JSON.parse(body)

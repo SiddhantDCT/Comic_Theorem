@@ -1,3 +1,4 @@
+import { tile } from '@/lib/catalog'
 import { currentCatalog } from '@/lib/live'
 import { Grid, Lists } from '@/components/shelf'
 import { collections, select } from '@/lib/catalog'
@@ -15,7 +16,7 @@ export default async function Collections({ searchParams }: { searchParams: Prom
         </Link>
         <h1 className="heading">{selected.title}</h1>
         <p className="sub">{selected.description}</p>
-        <Grid comics={select(selected.ids, (await currentCatalog()).books)} />
+        <Grid comics={select(selected.ids, (await currentCatalog()).books).map(tile)} />
       </>
     )
   return (

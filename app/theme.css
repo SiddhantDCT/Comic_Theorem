@@ -554,11 +554,8 @@ nav a {
   }
   @keyframes reveal {
     from {
-      opacity: 0.35;
-      clip-path: inset(0 0 0 70%);
-    }
-    to {
-      clip-path: inset(0);
+      opacity: 0.7;
+      translate: 6px 0;
     }
   }
   @keyframes pop {
@@ -582,7 +579,7 @@ nav a {
     animation: arrival 0.32s ease-out;
   }
   .backdrop {
-    animation: reveal 0.6s cubic-bezier(0.17, 0.87, 0.25, 1);
+    animation: reveal 0.42s cubic-bezier(0.17, 0.87, 0.25, 1);
   }
   .feature-copy > * {
     animation: lettering 0.36s ease-out backwards;
@@ -599,7 +596,7 @@ nav a {
   .action-row {
     animation-delay: 0.16s;
   }
-  .comic {
+  .rail .comic {
     animation: arrival 0.4s ease-out backwards;
   }
   .comic:nth-child(6n + 2) {

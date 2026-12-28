@@ -25,35 +25,39 @@ function shuffle<T>(items: T[], next: () => number) {
 }
 export function archive(books: Comic[], seed: number) {
   const next = random(seed)
-  const mix = books
+  const deck = books
     .filter((c) => c.issues.length && indexed[c.source + '/1'])
-    .map((series) => ({ series, issues: shuffle(series.issues.slice(), next) }))
-  const order: Card[] = []
-  while (mix.some((m) => m.issues.length)) {
-    const round = shuffle(
-      mix.filter((m) => m.issues.length),
-      next,
-    )
-    if (round.length > 1 && round[0].series.id === order.at(-1)?.series) round.reverse()
-    for (const { series: c, issues } of round) {
-      const number = issues.pop()!
-      const known = indexed[c.source + '/' + number]
-      const first = indexed[c.source + '/1'].cover
-      const last = indexed[c.source + '/' + c.issues[0]]?.cover
-      const cover = known?.cover || first.replace(/\/1\.(webp|jpg)$/, '/' + number + '.$1')
-      const alternative =
-        last && first.split('.').pop() !== last.split('.').pop()
-          ? last.replace(/\/\d+\.(webp|jpg)$/, '/' + number + '.$1')
-          : undefined
-      order.push({
-        series: c.id,
-        number,
-        title: c.title + ' #' + number,
-        publisher: c.publisher,
-        cover,
-        alternative,
-      })
+    .flatMap((series) => {
+      const numbers = shuffle([...series.issues], next)
+      return numbers.map((number, i) => ({ series, number, position: (i + next()) / numbers.length }))
+    })
+    .sort((a, b) => a.position - b.position)
+  for (let i = 1; i < deck.length; i++) {
+    const id = deck[i].series.id
+    if (id !== deck[i - 1].series.id) continue
+    let j = i + 1
+    while (j < deck.length && deck[j].series.id === id) j++
+    if (j === deck.length) {
+      j = 1
+      while (j < i - 1 && [deck[j - 1], deck[j], deck[j + 1]].some((x) => x.series.id === id)) j++
+      if (j >= i - 1) continue
     }
+    ;[deck[i], deck[j]] = [deck[j], deck[i]]
   }
-  return order
+  return deck.map(({ series: c, number }): Card => {
+    const known = indexed[c.source + '/' + number]
+    const first = indexed[c.source + '/1'].cover
+    const cover = known?.cover || first.replace(/\/1\.(webp|jpg)$/, '/' + number + '.$1')
+    const alternative = known
+      ? undefined
+      : cover.replace(/\.(webp|jpg)$/, cover.endsWith('.jpg') ? '.webp' : '.jpg')
+    return {
+      series: c.id,
+      number,
+      title: c.title + ' #' + number,
+      publisher: c.publisher,
+      cover,
+      alternative,
+    }
+  })
 }

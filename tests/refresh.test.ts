@@ -23,13 +23,13 @@ test('published catalog records have a usable source and a dated synopsis', () =
 test('a provider outage retains all previous data and never overwrites source timestamps', async (t) => {
   t.mock.method(console, 'warn', () => {})
   const stale = await refresh(
-    {...initial,weeks},
+    { ...initial, weeks },
     async () => {
       throw Error('offline')
     },
     0,
   )
-  assert.deepEqual(stale.weeks,weeks)
+  assert.deepEqual(stale.weeks, weeks)
   assert.deepEqual(stale.books, initial.books)
   assert.deepEqual(stale.releases, initial.releases)
   assert.equal(stale.releaseDate, initial.releaseDate)

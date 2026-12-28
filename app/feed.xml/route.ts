@@ -1,4 +1,4 @@
-import {xmlText} from '@/lib/protection'
+import { xmlText } from '@/lib/protection'
 import { currentCatalog } from '@/lib/live'
 import { weekly } from '@/lib/discovery'
 export async function GET() {

@@ -1,3 +1,4 @@
+import { tile } from '@/lib/catalog'
 import { Stream } from '@/components/stream'
 import { currentCatalog } from '@/lib/live'
 import { search, type Filters } from '@/lib/discovery'
@@ -26,7 +27,7 @@ export default async function Browse({
         {filters.q ? ' for “' + filters.q + '”' : ''}
       </p>
       {results.length ? (
-        <Grid comics={results} />
+        <Grid comics={results.map(tile)} />
       ) : (
         <div className="empty">
           <h2>No matches</h2>

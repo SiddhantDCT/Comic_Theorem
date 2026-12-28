@@ -58,3 +58,7 @@ export const collections = [
     ids: 'supergirl hellboy maus batman-year-one dark-knight-returns',
   },
 ]
+
+export function tile({ title, id, creator, year, format, unit, total }: Comic) {
+  return { title, id, creator, year, format, unit, total }
+}

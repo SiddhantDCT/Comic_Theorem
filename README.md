@@ -1,6 +1,6 @@
 # Comic Theorem
 
-[Explore the catalog](https://comic-theorem.vercel.app) · [Read a preview](https://comic-theorem.vercel.app/series/absolute-batman#issues) · [Browse new releases](https://comic-theorem.vercel.app/releases) · [Weekly RSS](https://comic-theorem.vercel.app/feed.xml)
+[Explore the catalog](https://comic-theorem.vercel.app) · [Read a preview](https://comic-theorem.vercel.app/series/absolute-batman#issues) · [Browse new releases](https://comic-theorem.vercel.app/releases) · [Walk down Panel Street](https://comic-theorem.vercel.app/street) · [Weekly RSS](https://comic-theorem.vercel.app/feed.xml)
 
 Comic Theorem is a comic and manga discovery site and personal reading tracker. The catalog starts with 64 series and more than 1,500 indexed issues.
 
@@ -8,9 +8,11 @@ Comic Theorem is a comic and manga discovery site and personal reading tracker. 
 
 - Search with **Ctrl / Cmd + K**. Filter by creator, publisher, genre or format. Save favorite books to get recommendations.
 - Open a series to compare editions, explore issues, read critic excerpts, preview available pages, and record a personal review. The reader supports swiping, zoom, arrow keys and Escape.
-- Track the last chapter, volume or issue read. Keep separate plans, wishlists and bucket lists in [My Library](https://comic-theorem.vercel.app/library).
+- Track the last chapter, volume or issue read. Books in progress appear in **Continue reading** on the homepage. Keep separate plans, wishlists and bucket lists in [My Library](https://comic-theorem.vercel.app/library).
+- Explore four weeks of reviewed releases in the [release calendar](https://comic-theorem.vercel.app/releases). Find issues by title or publisher, and sort by score or review count.
 - Scroll through the issue archive. Each daily shuffle visits every indexed issue once before rearranging the selection. Pause automatic loading to use the footer.
-- Use the gamepad to play **Ink Dash**. Tap or press Space to jump, collect loose pages and avoid ink spills. Press P to pause.
+- Open **Panel Street** from the gamepad. Walk with the arrow keys, A and D, the scroll wheel or a swipe. Press E to visit a shop and M for the map. Each of the 14 genres has a shelf and a passport stamp.
+- Use the gamepad on Panel Street to play **Ink Dash**. Tap or press Space to jump, collect loose pages and avoid ink spills. Press P to pause.
 
 ## Data and provenance
 
@@ -19,7 +21,7 @@ Next.js App Router serves the pages and JSON endpoints. The catalog refreshes th
 | Source | Use |
 | --- | --- |
 | MangaDex | Series metadata, creators, publication status, tags, followers and Bayesian scores |
-| Comic Book Roundup | Series, issue lists, ratings, pull lists, releases, public preview URLs and attributed critic excerpts |
+| Comic Book Roundup | Series, issue lists, ratings, pull lists, weekly release dates, public preview URLs and attributed critic excerpts |
 | Open Library, VIZ, DC, Image Comics and Penguin Random House | Work records, edition details, ISBNs, publisher pages and illustrations |
 | Google Books | In-site previews for embeddable editions, subject to regional availability |
 | Apple Books | US digital editions matched by product ID, title, author, currency and store URL |
@@ -28,7 +30,7 @@ The print comparison links search by ISBN. Digital listings show the edition and
 
 ## Accounts and storage
 
-Firebase Authentication supports email and password, Google sign-in and password reset. The library endpoint verifies the Firebase ID token for account requests. Guests and signed-in users keep separate browser-local libraries in compressed HttpOnly cookies. These renew for a year on each write. Zod checks incoming changes and restored data. Use **Profile → Export** and **Import** to move a library between browsers. Reviews and arcade scores use local storage and are outside the backup. Clearing site data removes local progress.
+Firebase Authentication supports email and password, Google sign-in and password reset. The library endpoint verifies the Firebase ID token for account requests. Guests and signed-in users keep separate browser-local libraries in compressed HttpOnly cookies. These renew for a year on each write. Zod checks incoming changes and restored data. Use **Profile → Export** and **Import** to move a library between browsers. Reviews, passport stamps and arcade scores use local storage and are outside the backup. Clearing site data removes local progress.
 
 ## Local development
 
@@ -44,17 +46,24 @@ For tests and a production build, run the following commands.
 ```sh
 npm test
 npm run typecheck
+npm run check:secrets
 npm run build
 npm start
 ```
 
 To deploy a fork, configure your own Firebase web app in `lib/firebase-config.ts`, enable the desired sign-in providers and authorize your domain. The web configuration identifies the public client. Keep administrative credentials out of the repository. Connect the repository root to Vercel with the Next.js preset. Set a private `CRON_SECRET` on Vercel to require bearer authentication for refreshes.
 
+## Security
+
+The document policy uses a new nonce per request and restricts embedded readers and remote image sources. Library writes validate the origin, content type, request size and data schema. The server only resolves issue links from its catalog. Each external response has a timeout and the catalog scraper caps the size it parses.
+
+Run `npm run check:secrets` after staging changes to check the Git index for common credential formats. It does not search Git history. Revoke exposed credentials at the provider even after deleting them from a file.
+
 ## API
 
 | Route | Behavior |
 | --- | --- |
-| `GET /api/catalog` | Catalog, latest releases and last check times |
+| `GET /api/catalog` | Catalog, latest releases, calendar coverage and check times |
 | `GET /api/search` | Query by q, genre, format, publisher, sort, offset and limit |
 | `GET /api/issue` | Known series and issue number, or a current release slug |
 | `GET /api/discover` | Deterministic issue batches by seed and offset |
