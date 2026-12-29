@@ -106,6 +106,15 @@ export function tradeDetails(source: string, v: Volume, html: string): Volume {
     issues: issues.length ? [...new Set(issues)] : undefined,
   }
 }
+export function mangaThumbnail(book: Comic, volume?: Volume) {
+  const prefix = 'https://uploads.mangadex.org/covers/' + book.source.split('/').pop() + '/'
+  if (
+    book.format === 'Manga' &&
+    volume?.image?.startsWith(prefix) &&
+    /^[\da-f-]{36}\.(png|jpe?g|webp)\.256\.jpg$/i.test(volume.image.slice(prefix.length))
+  )
+    return volume.image
+}
 export type Read = (url: string) => Promise<string>
 export async function mangaVolumes(book: Comic, read: Read) {
   const id = book.source.split('/').pop()!

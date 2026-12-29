@@ -90,6 +90,7 @@ Run `npm run check:secrets` after staging changes to check the Git index for com
 | `GET /api/channels` | Character profiles, screen adaptations, news, video listings and feed check times |
 | `GET /api/search` | Query by q, genre, format, publisher, sort, offset and limit |
 | `GET /api/volumes?series=saga` | Volume metadata, source references and collected issue numbers for one catalog title |
+| `GET /api/volumes/cover?series=one-piece&number=1` | Cached Japanese thumbnail for a catalog volume |
 | `GET /api/issue` | Known series and issue number, or a current release slug |
 | `GET /api/discover` | Issue batches by seed and offset, with optional q, publisher and mode (all, first or preview) |
 | `GET, PATCH /api/library` | Read a library, save or remove a title, update a profile or restore a backup |

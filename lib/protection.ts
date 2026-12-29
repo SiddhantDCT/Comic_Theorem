@@ -8,7 +8,7 @@ export function pagePolicy(nonce: string, authHost: string, dev: boolean) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://apis.google.com${dev ? " 'unsafe-eval'" : ''}`,
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
-    "img-src 'self' data: blob: https://static.dc.com https://cdn.shopify.com https://cdn.imagecomics.com https://www.peppercarrot.com https://images.comicbookroundup.com https://uploads.mangadex.org https://images.penguinrandomhouse.com",
+    "img-src 'self' data: blob: https://static.dc.com https://cdn.shopify.com https://cdn.imagecomics.com https://www.peppercarrot.com https://images.comicbookroundup.com https://images.penguinrandomhouse.com",
     'frame-src https://books.google.com https://' + authHost + ' https://accounts.google.com',
     "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com https://" +
       authHost +
@@ -18,12 +18,14 @@ export function pagePolicy(nonce: string, authHost: string, dev: boolean) {
 }
 export class SizeLimit extends Error {}
 export async function readText(input: Request | Response, limit: number) {
+  return new TextDecoder().decode(await readBytes(input, limit))
+}
+export async function readBytes(input: Request | Response, limit: number) {
   if (Number(input.headers.get('content-length')) > limit) throw new SizeLimit()
-  if (!input.body) return ''
-  const stream = input.body.getReader(),
-    decoder = new TextDecoder()
-  let size = 0,
-    text = ''
+  if (!input.body) return new Uint8Array(0)
+  const stream = input.body.getReader()
+  const chunks: Uint8Array[] = []
+  let size = 0
   try {
     for (;;) {
       const { done, value } = await stream.read()
@@ -33,9 +35,15 @@ export async function readText(input: Request | Response, limit: number) {
         await stream.cancel()
         throw new SizeLimit()
       }
-      text += decoder.decode(value, { stream: true })
+      chunks.push(value)
     }
-    return text + decoder.decode()
+    const result = new Uint8Array(size)
+    let offset = 0
+    for (const chunk of chunks) {
+      result.set(chunk, offset)
+      offset += chunk.length
+    }
+    return result
   } finally {
     stream.releaseLock()
   }

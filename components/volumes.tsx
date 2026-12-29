@@ -17,20 +17,17 @@ const date = (value: string) =>
 function editionName(v: Volume) {
   return v.number ? 'Volume ' + v.number : v.title
 }
-function Cover({ volume: v }: { volume: Volume }) {
+function Cover({ volume: v, id }: { volume: Volume; id: string }) {
+  const src = v.number ? '/api/volumes/cover?series=' + id + '&number=' + v.number : v.image
   const [missing, setMissing] = useState(false)
   return (
     <span className="edition-cover">
       {v.image && !missing ? (
-        <img
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          src={v.image}
-          alt=""
-          onError={() => setMissing(true)}
-        />
+        <img loading="lazy" referrerPolicy="no-referrer" src={src} alt="" onError={() => setMissing(true)} />
       ) : (
-        <b>{editionName(v)}</b>
+        <b style={{ backgroundImage: 'linear-gradient(#15112580, #100c21f0), url(/covers/' + id + '.webp)' }}>
+          {editionName(v)}
+        </b>
       )}
     </span>
   )
@@ -161,7 +158,7 @@ export function Volumes({
             }}
             aria-label={'View ' + editionName(v)}
           >
-            <Cover key={v.image} volume={v} />
+            <Cover id={id} key={v.image} volume={v} />
             <div>
               <strong>{v.title}</strong>
               <small>
@@ -239,7 +236,7 @@ export function Volumes({
               </button>
             </div>
             <div className="edition-info">
-              <Cover volume={v} key={v.image} />
+              <Cover id={id} volume={v} key={v.image} />
               <div>
                 <span className="eyebrow">{book.title}</span>
                 <h2>{v.title}</h2>

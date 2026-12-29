@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { byId, catalog } from '../lib/catalog'
 import {
   mangaVolumes,
+  mangaThumbnail,
   tradeDetails,
   tradeList,
   tradeSource,
@@ -12,6 +13,7 @@ import {
 import { readFragment, shareFragment, templates } from '../lib/studio'
 import records from '../data/volumes.json'
 import credits from '../data/issue-guide.json'
+import { readBytes, SizeLimit } from '../lib/protection'
 
 const titles: Record<string, Volume[]> = records
 const guides: Record<string, Record<string, IssueBrief>> = credits
@@ -98,4 +100,24 @@ test('shared comics preserve Unicode and reject invalid or oversized drafts', ()
     '#strip=' + 'a'.repeat(7500),
   ])
     assert.equal(readFragment(hash), undefined)
+})
+
+test('thumbnail requests use catalog images from the expected Japanese series', () => {
+  for (const book of catalog.filter((b) => b.format === 'Manga')) {
+    for (const volume of titles[book.id]) {
+      assert(volume.image)
+      assert.equal(mangaThumbnail(book, volume), volume.image)
+    }
+  }
+  const book = byId.get('akira')!
+  const sample = titles.akira[0]
+  assert.equal(mangaThumbnail(book, titles['one-piece'][0]), undefined)
+  for (const image of ['https://example.org/accept.jpg', sample.image + '?id=1', sample.image + '/more'])
+    assert.equal(mangaThumbnail(book, { ...sample, image }), undefined)
+})
+test('binary responses respect the byte limit with and without a content length', async () => {
+  const data = Uint8Array.of(255, 216, 255, 0, 1)
+  assert.deepEqual(await readBytes(new Response(data), 5), data)
+  await assert.rejects(readBytes(new Response(data), 4), SizeLimit)
+  await assert.rejects(readBytes(new Response(data, { headers: { 'Content-Length': '20' } }), 10), SizeLimit)
 })
