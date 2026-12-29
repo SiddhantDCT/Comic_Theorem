@@ -6,13 +6,13 @@ Comic Theorem is a comic and manga discovery site and personal reading tracker. 
 
 ## Things to try
 
-- [Panel Studio](https://comic-theorem.vercel.app/studio) lets you make a comic with Inky, the pixel ninja from the loading screen. Drag the character or use the arrow keys. Pick a backdrop, pose and sound effect for each of up to four panels. Rearrange panels, undo changes and preview the strip, then download a print layout as PNG or an animated GIF. The browser draws and encodes the frames locally.
-- [Open a daily pack](https://comic-theorem.vercel.app/pack) for two issue previews and a full episode. Choose a genre, add unread picks to the reading queue and see which days you opened a pack this week. Daily selections change at midnight UTC.
+- [Panel Studio](https://comic-theorem.vercel.app/studio) lets you make a comic with Inky, the pixel ninja from the loading screen. Drag the character or use the arrow keys. Pick a backdrop, pose and sound effect for each of up to four panels. Rearrange panels, undo changes and preview the strip, then download a print layout as PNG or an animated GIF. Start from a template or save up to 24 projects locally. Copy link puts an editable strip in the URL fragment. Anyone with the link can open a copy.
+- [Open a daily pack](https://comic-theorem.vercel.app/pack) for two issue previews and a full episode. Choose a genre, add unread picks to the reading queue and see which days you opened a pack this week. My cards keeps each distinct pull in a browser-local collection. Filter by reading status, favourite a card or queue unread picks. Daily selections change at midnight UTC.
 - [Search the issue archive](https://comic-theorem.vercel.app/archive) by title, issue number or publisher. Try **Saga #1**, select first issues or open a preview in the reader. Unfiltered browsing reshuffles after a full pass. Filtered results stop at the last match.
 
-- Hover over a cover or focus it with the keyboard to see a genre badge. The homepage rotates through eight spotlights. Use the arrow controls, swipe, or pause motion from the banner or the More menu. The page respects reduced motion on first visit.
+- Hover over a cover or focus it with the keyboard to see a genre badge. The main carousel rotates through five spotlights. Studio and Daily Pack stay visible beside it. Use the arrow controls, swipe, or pause motion from the banner or the Read menu. The page respects reduced motion on first visit.
 - [Compare two characters](https://comic-theorem.vercel.app/characters?compare=batman,spider-man), then jump into a related series. The character guide has 44 profiles. Its six power ratings are fan estimates.
-- Find a comic behind a [movie or TV series](https://comic-theorem.vercel.app/screen), browse [publisher news](https://comic-theorem.vercel.app/news) or watch the day and night runs of [Panel Street](https://comic-theorem.vercel.app/videos). Trailer listings link to DC’s official video page.
+- Find a comic behind a [movie or TV series](https://comic-theorem.vercel.app/screen), browse [publisher news](https://comic-theorem.vercel.app/news) or filter [trailers, first looks and interviews](https://comic-theorem.vercel.app/news?view=trailers). Listings link to DC’s official video pages.
 - Compare reader and critic ratings for first issues in [Community](https://comic-theorem.vercel.app/community). Use **Biggest split** to find the most divisive titles. [Shop](https://comic-theorem.vercel.app/shop) filters US digital editions by price and wishlist.
 
 - Read [Pepper&Carrot](https://comic-theorem.vercel.app/read/pepper-carrot/1) in a vertical strip or turn pages with the arrow keys or a swipe. Log episodes in your library, bookmark a preview for later or return to the last page you opened.
@@ -22,8 +22,10 @@ Comic Theorem is a comic and manga discovery site and personal reading tracker. 
 - Track the last chapter, volume or issue read. Books in progress appear in **Continue reading** on the homepage. Keep separate plans, wishlists and bucket lists in [My Library](https://comic-theorem.vercel.app/library).
 - Explore four weeks of reviewed releases in the [release calendar](https://comic-theorem.vercel.app/releases). Find issues by title or publisher, and sort by score or review count.
 - Scroll through the issue archive. Each daily shuffle visits every indexed issue once before rearranging the selection. Pause automatic loading to use the footer.
-- Open **Panel Street** from the gamepad. Walk with the arrow keys, A and D, the scroll wheel or a swipe. Press E to visit a shop and M for the map. Each of the 14 genres has a shelf and a passport stamp.
-- Use the gamepad on Panel Street to play **Ink Dash**. Tap or press Space to jump, collect loose pages and avoid ink spills. Press P to pause.
+- Open **Panel Street** from the Play menu. Walk with the arrow keys, A and D, the scroll wheel or a swipe. Press E to visit a shop and M for the map. Each of the 14 genres has a shelf and a passport stamp.
+- The corner gamepad and footer runner open [Ink Dash](https://comic-theorem.vercel.app/dash). Practice mode slows down the run and gives you unlimited attempts. Tap or press Space to jump, collect loose pages and avoid ink spills. Press P to pause.
+
+- [Browse volumes](https://comic-theorem.vercel.app/series/absolute-batman#volumes) by title or volume number. Enter an issue number such as `#5` to find collections that include it. Open a volume to see the source, release details, cover, issue links and progress controls where available. The issue directory lets you filter by creator, available previews or issue number and order by critic or reader rating.
 
 ## Data and provenance
 
@@ -40,6 +42,10 @@ Next.js App Router serves the pages and JSON endpoints. The catalog refreshes th
 | Open Library, VIZ, DC, Image Comics and Penguin Random House | Work records, edition details, ISBNs, publisher pages and illustrations |
 | Google Books | In-site previews for embeddable editions, subject to regional availability |
 | Apple Books | US digital editions matched by product ID, title, author, currency and store URL |
+
+The volume index includes numbered Japanese editions from MangaDex and collected editions from Comic Book Roundup and Penguin Random House. US digital links use the Apple Books title, volume number and creator. Japanese and English releases can differ. A listing may represent an omnibus, deluxe edition or upcoming release. Series with no verified collections retain their individual issue entries.
+
+The first series visit each UTC day checks the volume list and issue credits. The page opens with saved records while those checks run. `npm run refresh:volumes -- saga one-piece` rebuilds selected bundled entries. Omit the IDs to check the full catalog.
 
 The daily refresh also checks publisher headlines, DC video listings and TVmaze network and status fields. The site keeps the last successful results per feed. Profiles, movie records and the first-issue scores in Community come from the bundled indexes.
 
@@ -83,6 +89,7 @@ Run `npm run check:secrets` after staging changes to check the Git index for com
 | `GET /api/catalog` | Catalog, latest releases, calendar coverage and check times |
 | `GET /api/channels` | Character profiles, screen adaptations, news, video listings and feed check times |
 | `GET /api/search` | Query by q, genre, format, publisher, sort, offset and limit |
+| `GET /api/volumes?series=saga` | Volume metadata, source references and collected issue numbers for one catalog title |
 | `GET /api/issue` | Known series and issue number, or a current release slug |
 | `GET /api/discover` | Issue batches by seed and offset, with optional q, publisher and mode (all, first or preview) |
 | `GET, PATCH /api/library` | Read a library, save or remove a title, update a profile or restore a backup |

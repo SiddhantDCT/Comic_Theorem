@@ -191,3 +191,7 @@ Publisher marks identify the works in the directory. All marks belong to their o
 ## Inky and Panel Studio
 
 The [mascot mark](public/inky.svg) and [runner sprite sheet](public/courier.png) are original Comic Theorem artwork. Panel Studio uses the same sprite sheet as the loading scene. The [Canvas renderer](components/studio/paint.ts) draws the environments, balloons and lettering. [gifenc](https://github.com/mattdesl/gifenc) provides browser-side GIF encoding under the MIT license.
+
+## Volume listings
+
+[Volume records](data/volumes.json) pair cover thumbnails with the corresponding Comic Book Roundup, MangaDex or Penguin Random House listing. The Japanese cover gallery and US digital edition can have different artwork. Digital edition links and brief descriptions come from Apple Books where matched. [Issue credits and ratings](data/issue-guide.json) use the series tables on Comic Book Roundup.

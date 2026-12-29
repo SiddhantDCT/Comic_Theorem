@@ -2,19 +2,7 @@
 import { Ninja } from '@/components/ninja'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
-import {
-  ArrowLeft,
-  ArrowRight,
-  Map,
-  Gamepad2,
-  X,
-  Moon,
-  Sun,
-  Check,
-  ArrowUpRight,
-  BookOpen,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight, Map, X, Moon, Sun, Check, ArrowUpRight, BookOpen } from 'lucide-react'
 import { catalog } from '@/lib/catalog'
 import { useReader } from '../reader'
 import { Save } from '../shelf'
@@ -22,15 +10,7 @@ import { height, names, nearest, step, stops, wrap } from './stations'
 import { painter } from './paint'
 import './street.css'
 
-const Dash = dynamic(() => import('../dash'), {
-  ssr: false,
-  loading: () => (
-    <div className="street-wait">
-      <Ninja label="Loading Ink Dash" />
-    </div>
-  ),
-})
-type Mode = 'walk' | 'shop' | 'map' | 'dash'
+type Mode = 'walk' | 'shop' | 'map'
 const byGenre = names.map((genre) => catalog.filter((c) => c.genres.includes(genre)))
 export function Street() {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -54,7 +34,6 @@ export function Street() {
   const active = byGenre[index]
   useEffect(() => {
     const params = new URLSearchParams(location.search)
-    if (params.get('game') === 'dash') setMode('dash')
     const slug = params.get('genre')
     const n = names.indexOf(slug || '')
     if (n >= 0) {
@@ -253,14 +232,6 @@ export function Street() {
         </div>
         <button
           className="street-icon"
-          title="Play Ink Dash"
-          aria-label="Play Ink Dash"
-          onClick={() => setMode('dash')}
-        >
-          <Gamepad2 />
-        </button>
-        <button
-          className="street-icon"
           title="Change the sky"
           aria-label="Change the sky"
           onClick={() => {
@@ -373,7 +344,6 @@ export function Street() {
           ) : null}
         </div>
       </dialog>
-      {mode === 'dash' && <Dash close={back} />}
     </section>
   )
 }

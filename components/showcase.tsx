@@ -8,10 +8,8 @@ import { LoopFilm, PauseMotion, useMotion, useVisible } from './motion'
 import { Save } from './shelf'
 import { Mark } from './mark'
 import { ReadLink } from './reading-history'
-import dynamic from 'next/dynamic'
 import teasers from '@/data/spotlight.json'
 
-const StudioPanels = dynamic(() => import('./studio/promo'))
 const row = [
   ['daredevil', '20th-century-boys', 'batman', 'one-piece'],
   ['monstress', 'absolute-batman', 'dandadan', 'x-men'],
@@ -84,17 +82,8 @@ export function Features() {
     </section>
   )
 }
-const slides = [
-  'Discover',
-  'Panel Studio',
-  'Publishers',
-  'Vagabond',
-  'Chainsaw Man',
-  'One Piece',
-  'Bleach',
-  'Panel Street',
-]
-const films = ['prism', 'prism', 'prism', 'petals', 'ink', 'confetti', 'shards'] as const
+const slides = ['Discover', 'Vagabond', 'Chainsaw Man', 'One Piece', 'Bleach']
+const films = ['prism', 'petals', 'ink', 'confetti', 'shards'] as const
 const duration = 9500
 const choices = ['vagabond', 'chainsaw-man', 'one-piece', 'bleach']
 export function Showcase() {
@@ -122,7 +111,7 @@ export function Showcase() {
   const [waiting, wait] = useState('')
   const artwork = useRef<HTMLImageElement>(null)
   const touch = useRef({ x: 0, y: 0 })
-  const book = byId.get(choices[slide - 3])
+  const book = byId.get(choices[slide - 1])
   const key = book?.id || slides[slide]
   useEffect(() => {
     const image = artwork.current
@@ -149,7 +138,7 @@ export function Showcase() {
       data-active={autoplay}
       aria-label="Discover Comic Theorem"
       aria-roledescription="carousel"
-      className={'showcase exhibit-' + slide}
+      className={'showcase exhibit-' + (book?.id ?? 'catalog')}
       onTouchStart={(e) => {
         touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
       }}
@@ -189,12 +178,6 @@ export function Showcase() {
               </div>
             ))}
           </div>
-        ) : slide === 1 ? (
-          <StudioPanels />
-        ) : slide === 2 ? (
-          <PublisherWall />
-        ) : slide === 7 ? (
-          <LoopFilm film="night" />
         ) : (
           <picture>
             <source media="(max-width:900px)" srcSet={'/spotlights/' + key + '-small.webp'} />
@@ -231,47 +214,6 @@ export function Showcase() {
               <ReadLink className="btn primary" />
               <Link href="/browse">
                 Browse catalog <ArrowRight />
-              </Link>
-            </div>
-          </>
-        ) : slide === 1 ? (
-          <>
-            <h1>
-              Make a<br />
-              comic<span>.</span>
-            </h1>
-            <p>Give Inky a story. Choose a scene, write the dialogue and print your own strip.</p>
-            <div className="exhibit-actions">
-              <Link className="btn primary" href="/studio">
-                Open Panel Studio <ArrowRight />
-              </Link>
-            </div>
-          </>
-        ) : slide === 2 ? (
-          <>
-            <h1>
-              Meet the
-              <br />
-              publishers<span>.</span>
-            </h1>
-            <p>From the biggest names in comics to independent storytellers. Find a new shelf to explore.</p>
-            <div className="exhibit-actions">
-              <Link className="btn primary" href="/publishers">
-                All publishers <ArrowRight />
-              </Link>
-            </div>
-          </>
-        ) : slide === 7 ? (
-          <>
-            <h1>
-              Panel
-              <br />
-              Street<span>.</span>
-            </h1>
-            <p>One street. Fourteen genres. Walk into a shop and find your next comic.</p>
-            <div className="exhibit-actions">
-              <Link className="btn primary" href="/street" prefetch={false}>
-                Play now <ArrowRight />
               </Link>
             </div>
           </>

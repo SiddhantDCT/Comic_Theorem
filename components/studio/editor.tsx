@@ -35,6 +35,7 @@ import {
 } from '@/lib/studio'
 import { exportStrip } from './paint'
 import { FrameArt } from './art'
+import { Projects } from './projects'
 
 type Draft = { strip: Strip; index: number }
 const initial: Draft = { strip: starter, index: 0 }
@@ -373,6 +374,7 @@ function Editor({ storage }: { storage: string }) {
               Flip
             </button>
           </div>
+          <Projects strip={strip} storage={storage} load={(strip) => change({ strip, index: 0 })} />
           <button
             className="btn studio-clear"
             onClick={() => change({ strip: { title: '', frames: [blankFrame] }, index: 0 })}

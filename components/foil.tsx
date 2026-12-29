@@ -17,13 +17,15 @@ export function Foil({ name = 'Mystery' }: { name?: string }) {
 }
 export function PackBanner() {
   return (
-    <Link href="/pack" className="block pack-banner" prefetch={false}>
+    <Link href="/pack" className="feature-tile pack-banner" prefetch={false}>
       <div>
-        <span className="eyebrow">Inky’s daily pack</span>
-        <h2>What’s in the pack?</h2>
-        <p>Two comic previews and a full episode, fresh every day.</p>
+        <h2>
+          Surprise
+          <br />
+          comic cards
+        </h2>
         <span className="pack-go">
-          Open your pack <ArrowRight size={20} />
+          Open daily pack <ArrowRight size={18} />
         </span>
       </div>
       <div className="pack-stack" aria-hidden="true">

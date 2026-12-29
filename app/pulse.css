@@ -174,15 +174,8 @@ header {
   position: absolute;
   inset: 0;
 }
-.exhibit .street-loop {
-  width: 80%;
-  margin-left: 20%;
-}
 .promo:after {
   pointer-events: none;
-}
-.exhibit-7 .exhibit:after {
-  background: linear-gradient(90deg, #141517 22%, #141517bb 37%, transparent 68%);
 }
 .turns .motion-switch svg {
   width: 15px;
@@ -293,14 +286,6 @@ header {
   }
 }
 @media (max-width: 700px) {
-  .exhibit .street-loop {
-    margin: 0;
-    width: 100%;
-    height: 63%;
-  }
-  .exhibit-7 .exhibit:after {
-    background: linear-gradient(0deg, #141517 38%, transparent 79%);
-  }
   .slide-pips button {
     padding-inline: 3px;
   }

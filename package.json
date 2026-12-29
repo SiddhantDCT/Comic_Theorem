@@ -9,6 +9,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "refresh": "tsx scripts/refresh.ts",
+    "refresh:volumes": "tsx scripts/volumes.ts",
     "refresh:issues": "tsx scripts/issues.ts",
     "check:secrets": "node scripts/check-secrets.mjs"
   },

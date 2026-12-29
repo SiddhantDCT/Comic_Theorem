@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { X, Pause, Play, RotateCw } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowLeft, Pause, Play, RotateCw } from 'lucide-react'
 type Phase = 'ready' | 'running' | 'paused' | 'over'
 const pixels = {
   runner: [
@@ -35,21 +36,27 @@ const pixels = {
     ' kkkkkkkkk',
   ],
   spill: [
-    '   b     b',
-    '  bbb   bbb',
-    '  bbbbbbbbb',
-    ' bbbbbbbbbbb',
-    ' bbrbbbbbrrb',
-    ' bbbbrbbrbbb',
-    'bbbbbbbbbbbbb',
-    'bbbbbbbbbbbbbb',
+    '   w      w',
+    '  wrw    wrw',
+    '  wrww  wwrw',
+    ' wrrrwwwwrrrw',
+    ' wrkkkkkkkkrw',
+    ' wrkwykkwykrw',
+    'wrkkkkkkkkkkrw',
+    'wrrrrrrrrrrrrw',
   ],
 }
 const ink: Record<string, string> = { k: '#151322', w: '#fffceb', r: '#ff623c', b: '#2b2342', y: '#ffda30' }
 const W = 320,
   H = 168,
   ground = 140
-function engine(canvas: HTMLCanvasElement, report: (s: Phase) => void, score: (n: number) => void) {
+function engine(
+  canvas: HTMLCanvasElement,
+  report: (s: Phase) => void,
+  score: (n: number) => void,
+  collect: (n: number) => void,
+  practice: boolean,
+) {
   const ctx = canvas.getContext('2d')!
   const rect = (x: number, y: number, w: number, h: number, color: string) => {
     ctx.fillStyle = color
@@ -72,6 +79,7 @@ function engine(canvas: HTMLCanvasElement, report: (s: Phase) => void, score: (n
     total = 0,
     next = 205,
     combo = 0,
+    flash = 0,
     buffer = 0
   const objects: { x: number; h: number; obstacle: boolean }[] = []
   function set(state: Phase) {
@@ -79,7 +87,8 @@ function engine(canvas: HTMLCanvasElement, report: (s: Phase) => void, score: (n
     report(state)
   }
   function start() {
-    tick = y = vy = distance = combo = buffer = total = 0
+    tick = y = vy = distance = combo = buffer = flash = total = 0
+    collect(0)
     next = 175
     objects.length = 0
     score(0)
@@ -102,7 +111,8 @@ function engine(canvas: HTMLCanvasElement, report: (s: Phase) => void, score: (n
     else if (phase === 'paused') set('running')
   }
   function update(dt: number) {
-    const speed = Math.min(205, 97 + tick * 2.7)
+    const speed = practice ? 89 : Math.min(205, 97 + tick * 2.7)
+    flash = Math.max(0, flash - dt)
     tick += dt
     distance += speed * dt
     if (buffer > 0 && y === 0) {
@@ -126,11 +136,16 @@ function engine(canvas: HTMLCanvasElement, report: (s: Phase) => void, score: (n
         continue
       }
       if (o.obstacle && o.x < 65 && o.x + 23 > 48 && y < 12) {
+        if (practice) {
+          objects.splice(j, 1)
+          flash = 0.38
+          continue
+        }
         set('over')
         return
       }
       if (!o.obstacle && o.x < 68 && o.x + 17 > 46 && o.h + 17 >= y && o.h < y + 34) {
-        combo += 1
+        collect(++combo)
         objects.splice(j, 1)
       }
     }
@@ -139,6 +154,16 @@ function engine(canvas: HTMLCanvasElement, report: (s: Phase) => void, score: (n
       total = n
       score(n)
     }
+  }
+  function spill(x: number) {
+    rect(x - 2, ground - 1, 32, 5, '#ff294a')
+    for (let i = 0; i < 4; i++) rect(x + i * 8, ground + 1, 4, 2, '#fff079')
+    sprite(pixels.spill, x, ground - 16, 2)
+    const top = ground - 31 + Math.round(Math.sin(tick * 7) * 1.5)
+    rect(x + 9, top - 2, 10, 14, ink.k)
+    rect(x + 10, top - 1, 8, 12, '#fc2046')
+    rect(x + 13, top, 2, 6, ink.w)
+    rect(x + 13, top + 7, 2, 2, ink.w)
   }
   function paint() {
     const sky = ctx.createLinearGradient(0, 0, 0, 130)
@@ -180,12 +205,16 @@ function engine(canvas: HTMLCanvasElement, report: (s: Phase) => void, score: (n
     sprite(pixels.runner, 38, ground - 34 - y + bob, 2)
     sprite(y ? pixels.leap : bob ? pixels.runA : pixels.runB, 38, ground - 6 - y, 2)
     if (phase === 'ready') {
-      sprite(pixels.page, 157, 74, 2)
-      sprite(pixels.spill, 194, ground - 16, 2)
+      sprite(pixels.page, 74, 77, 2)
+      spill(222)
     }
     for (const o of objects) {
-      if (o.obstacle) sprite(pixels.spill, o.x, ground - 16, 2)
+      if (o.obstacle) spill(o.x)
       else sprite(pixels.page, o.x, ground - 19 - o.h + Math.sin(tick * 6) * 2, 2)
+    }
+    if (flash || phase === 'over') {
+      rect(0, ground, W, 3, '#ff3053')
+      rect(0, 0, W, 3, '#ff3053')
     }
   }
   function frame(time: number) {
@@ -220,22 +249,34 @@ function engine(canvas: HTMLCanvasElement, report: (s: Phase) => void, score: (n
     stop: () => cancelAnimationFrame(raf),
   }
 }
-export default function Game({ close }: { close: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
+export default function Game() {
+  const [practice, setPractice] = useState(false)
+  const [pages, collect] = useState(0)
   const canvas = useRef<HTMLCanvasElement>(null)
   const controller = useRef<ReturnType<typeof engine> | null>(null)
   const [phase, setPhase] = useState<Phase>('ready')
   const [score, setScore] = useState(0)
   const [best, setBest] = useState(0)
   useEffect(() => {
-    const popup = dialog.current!
-    popup.showModal()
-    const game = engine(canvas.current!, setPhase, setScore)
+    setPhase('ready')
+    setScore(0)
+    collect(0)
+    const game = engine(canvas.current!, setPhase, setScore, collect, practice)
     controller.current = game
     try {
       setBest(Number(localStorage.getItem('ct-arcade-best')) || 0)
     } catch {}
     function press(e: KeyboardEvent) {
+      if (
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        document.querySelector('dialog[open]') ||
+        (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]'))
+      )
+        return
+      if (e.code === 'Space' && e.target instanceof Element && e.target.closest('button:not(.playfield),a'))
+        return
       if (e.code === 'Space' || e.code === 'ArrowUp') {
         e.preventDefault()
         if (!e.repeat) game.jump()
@@ -247,40 +288,45 @@ export default function Game({ close }: { close: () => void }) {
     document.addEventListener('visibilitychange', game.sleep)
     return () => {
       game.stop()
-      popup.close()
       window.removeEventListener('keydown', press)
       window.removeEventListener('blur', game.sleep)
       document.removeEventListener('visibilitychange', game.sleep)
     }
-  }, [])
+  }, [practice])
   useEffect(() => {
-    if (phase === 'over' && score > best) {
+    if (!practice && phase === 'over' && score > best) {
       setBest(score)
       try {
         localStorage.setItem('ct-arcade-best', String(score))
       } catch {}
     }
-  }, [phase, score, best])
+  }, [phase, score, best, practice])
   return (
-    <dialog
-      className="game"
-      ref={dialog}
-      aria-label="Ink Dash arcade"
-      onCancel={(e) => {
-        e.preventDefault()
-        close()
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) close()
-      }}
-    >
-      <div>
+    <section className="dash-page" aria-label="Ink Dash arcade">
+      <Link className="back" href="/">
+        <ArrowLeft size={16} /> Home
+      </Link>
+      <div className="dash-bar">
+        <h1 className="heading">Ink Dash</h1>
+        <div className="filter-tabs">
+          {['Classic', 'Practice'].map((label, i) => (
+            <button
+              key={label}
+              aria-pressed={practice === !!i}
+              disabled={phase === 'running'}
+              onClick={() => setPractice(!!i)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="game">
         <div className="game-head">
-          <h2>Ink Dash</h2>
-          <span>BEST {String(best).padStart(4, '0')}</span>
-          <button className="icon" aria-label="Close arcade" onClick={close}>
-            <X size={21} />
-          </button>
+          <span>{practice ? 'PRACTICE' : 'BEST ' + String(best).padStart(4, '0')}</span>
+          <span>
+            {pages} {pages === 1 ? 'PAGE' : 'PAGES'}
+          </span>
         </div>
         <button aria-label="Jump" className="playfield" onClick={() => controller.current?.jump()}>
           <canvas ref={canvas} width={W} height={H}>
@@ -294,7 +340,7 @@ export default function Game({ close }: { close: () => void }) {
           )}
         </button>
         <div className="game-actions">
-          <p>
+          <p role="status">
             {phase === 'over'
               ? 'Game over · ' + score + ' points'
               : phase === 'paused'
@@ -316,8 +362,13 @@ export default function Game({ close }: { close: () => void }) {
             </button>
           )}
         </div>
-        <p className="game-help">Collect pages for 25 points each. Jump over ink spills.</p>
+        <p className="game-help">
+          Jump over the red spills. Each page earns 25 points.{' '}
+          {practice
+            ? 'Practice runs are slower, with unlimited lives and no high score.'
+            : 'Press P to pause.'}
+        </p>
       </div>
-    </dialog>
+    </section>
   )
 }

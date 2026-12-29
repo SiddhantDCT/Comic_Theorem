@@ -1,3 +1,6 @@
+import Link from 'next/link'
+import { ArrowUpRight, Clapperboard, MessagesSquare, Tags, Swords } from 'lucide-react'
+import { StudioBanner } from '@/components/studio/promo'
 import { PackBanner } from '@/components/foil'
 import { CastStrip } from '@/components/cast'
 import { Headlines } from '@/components/headlines'
@@ -19,7 +22,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
   const [data, { press }] = await Promise.all([currentCatalog(), channels()])
   return (
     <>
-      <Showcase />
+      <div className="front-page">
+        <Showcase />
+        <StudioBanner />
+        <PackBanner />
+      </div>
       <ContinueReading />
       <Shelf
         title="Trending now"
@@ -31,7 +38,22 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       <Features />
       <ForYou />
       <CastStrip />
-      <PackBanner />
+      <section className="more-shelves block" aria-label="Beyond the page">
+        {(
+          [
+            [Swords, 'Compare characters', '/characters?compare=batman,spider-man'],
+            [Clapperboard, 'Movies & TV', '/screen'],
+            [MessagesSquare, 'Community ratings', '/community'],
+            [Tags, 'Find a copy', '/shop'],
+          ] as const
+        ).map(([Icon, label, href]) => (
+          <Link key={href} href={href} prefetch={false}>
+            <Icon size={22} />
+            {label}
+            <ArrowUpRight size={16} />
+          </Link>
+        ))}
+      </section>
       <Releases preview releases={data.releases} />
       <Headlines
         stories={[press.dc[0], press.image[0], press.idw[0]].sort((a, b) => b.date.localeCompare(a.date))}

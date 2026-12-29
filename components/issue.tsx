@@ -1,5 +1,7 @@
 'use client'
 import Link from 'next/link'
+import { IssueDirectory } from './issue-directory'
+import type { IssueBrief } from '@/lib/volume-sources'
 import { BookOpen } from 'lucide-react'
 import { Ninja } from '@/components/ninja'
 import { useEffect, useState } from 'react'
@@ -25,6 +27,7 @@ export function Art({ src, alt, fallback }: { src: string; alt: string; fallback
   )
 }
 export function IssuePane({
+  guide,
   initial,
   series,
   number,
@@ -33,6 +36,7 @@ export function IssuePane({
   readable,
   google,
 }: {
+  guide?: Record<string, IssueBrief>
   initial?: Issue
   series?: Comic
   number?: string
@@ -102,6 +106,15 @@ export function IssuePane({
             </button>
           </div>
         </div>
+      )}
+      {guide && options.length > 1 && (
+        <IssueDirectory
+          guide={guide}
+          numbers={options}
+          active={n}
+          readable={readable || []}
+          choose={choose}
+        />
       )}
       {!issue ? (
         error ? (

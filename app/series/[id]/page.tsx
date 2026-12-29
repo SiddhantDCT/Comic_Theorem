@@ -1,3 +1,6 @@
+import '../volumes.css'
+import { Volumes } from '@/components/volumes'
+import { shelf } from '@/lib/volumes'
 import adaptations from '@/data/screen.json'
 import { Personas } from '@/components/cast'
 import { ReadLink } from '@/components/reading-history'
@@ -72,6 +75,8 @@ export default async function Page({ params, searchParams }: Props) {
   const offer = ((await currentCatalog()).offers || offerIndex)[id]
   const number = initialIssue(c, (await searchParams).issue)
   const sample = number ? indexed[c.source + '/' + number] : undefined
+  const { volumes, checked, guide } = await shelf(id)
+  const today = new Date().toISOString().slice(0, 10)
   const source = new URL(c.source).hostname
   const meta = [
     ['Publisher', c.publisher],
@@ -155,8 +160,20 @@ export default async function Page({ params, searchParams }: Props) {
           </SeriesActions>
         </div>
       </div>
+      <div className="series-sections">
+        {!!volumes.length && <a href="#volumes">Volumes</a>}
+        {number && <a href="#issues">Issues & reviews</a>}
+        <a href="#details">Series details</a>
+        <a href="#copies">Find a copy</a>
+        <a href="#notes">My review</a>
+        {!!related.length && <a href="#screen">On screen</a>}
+      </div>
+      {c.unit !== 'episode' && (
+        <Volumes key={id} id={id} initial={volumes} today={today} checked={checked} issues={c.issues} />
+      )}
       {number && (
         <IssuePane
+          guide={guide}
           readable={samples()
             .filter((issue) => issue.series === id)
             .map((issue) => issue.number)}
@@ -168,7 +185,7 @@ export default async function Page({ params, searchParams }: Props) {
         />
       )}
       {c.id === 'pepper-carrot' && <Episodes />}
-      <div className="info-columns">
+      <div className="info-columns" id="details">
         <section>
           <h2>Series details</h2>
           <dl>
@@ -198,7 +215,7 @@ export default async function Page({ params, searchParams }: Props) {
             <Out href={ref.coverCredit}>Cover credit</Out>
           </div>
         </section>
-        <section>
+        <section id="copies">
           <h2>
             <ShoppingBag size={24} />
             Find a copy
@@ -253,7 +270,7 @@ export default async function Page({ params, searchParams }: Props) {
       <Journal id={c.id} />
       <Personas series={c.id} />
       {related.length > 0 && (
-        <section className="block">
+        <section className="block" id="screen">
           <div className="section-bar">
             <h2>On screen</h2>
             <Link className="see-all" href="/screen">

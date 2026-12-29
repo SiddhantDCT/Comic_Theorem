@@ -68,3 +68,34 @@ export function moveFrame(strip: Strip, index: number, to: number) {
   frames.splice(to, 0, ...frames.splice(index, 1))
   return { ...strip, frames }
 }
+
+export const templates: Strip[] = [
+  starter,
+  {
+    title: 'One small leap',
+    frames: [
+      { ...blankFrame, pose: 'Read', line: 'The map says to turn left at the moon.' },
+      { ...blankFrame, scene: 'Rush', flip: true, sound: 'ZAP!' },
+      { ...blankFrame, scene: 'Dawn', pose: 'Run', line: 'My other left.' },
+    ],
+  },
+  {
+    title: 'The quiet zone',
+    frames: [
+      { ...blankFrame, scene: 'Sunset', pose: 'Sprint', sound: 'BOOM!' },
+      { ...blankFrame, scene: 'Impact', pose: 'Read', sound: 'SHH!', flip: true },
+      { ...blankFrame, scene: 'Midnight', pose: 'Read', line: 'Right. Library rules.' },
+    ],
+  },
+]
+
+export function shareFragment(strip: Strip) {
+  return '#strip=' + encodeURIComponent(JSON.stringify(script.parse(strip)))
+}
+export function readFragment(hash: string) {
+  if (!hash.startsWith('#strip=') || hash.length > 7500) return
+  try {
+    const result = script.safeParse(JSON.parse(decodeURIComponent(hash.slice(7))))
+    if (result.success) return result.data
+  } catch {}
+}

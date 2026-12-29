@@ -4,21 +4,39 @@ import Link from 'next/link'
 import { Bookmark, Check, BookOpen, ArrowRight, Layers } from 'lucide-react'
 import { useReading } from './reading-history'
 import { useReader } from './reader'
-import { webcomic } from '@/lib/episodes'
+import { Binder } from './binder'
+import { useRouter } from 'next/navigation'
+import { webcomic, type Choice } from '@/lib/episodes'
 import { Ninja } from './ninja'
 import { Foil } from './foil'
 import type { Pack } from '@/lib/pack'
 import { useMotion } from './motion'
-export function PackRoom({ day, packs }: { day: number; packs: Pack[] }) {
+type Table = { day: number; packs: Pack[]; available: Choice[] }
+export function PackRoom({ day, packs, available }: Table) {
+  const router = useRouter()
+  useEffect(() => {
+    const sync = () => {
+      if (!document.hidden && Math.floor(Date.now() / 86400000) !== day) router.refresh()
+    }
+    const timer = setInterval(sync, 60000)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [day, router])
   const { user, ready } = useReader()
   const key = 'ct-pack-v1-' + (user?.uid || 'guest')
   return ready ? (
-    <Daily key={key} storage={key} day={day} packs={packs} />
+    <Daily key={key} storage={key} day={day} packs={packs} available={available} />
   ) : (
     <Ninja label="Getting your pack" />
   )
 }
-function Daily({ day, storage, packs }: { day: number; storage: string; packs: Pack[] }) {
+function Daily({ day, storage, packs, available }: Table & { storage: string }) {
+  const [collection, showCollection] = useState(false)
+  const [cards, collect] = useState<string[]>([])
+  const byCard = new Map(available.map((c) => [c.id, c]))
   const [choice, choose] = useState(0)
   const { playing } = useMotion()
   const { state, active, queue, queueAll } = useReading()
@@ -43,12 +61,17 @@ function Daily({ day, storage, packs }: { day: number; storage: string; packs: P
             ),
           ),
         ])
+      const ids: string[] = Array.isArray(data.cards)
+        ? data.cards.filter((id: unknown) => typeof id === 'string' && byCard.has(id))
+        : []
       const allowed = (n: unknown): n is number => Number.isInteger(n) && !!packs[Number(n)]
       if (data.day === day && Array.isArray(data.opened)) {
         const active = data.opened.filter(allowed)
+        for (const index of active) ids.push(...packs[index].picks.map((p) => p.id))
         reveal(active)
         if (active.includes(data.choice)) choose(data.choice)
       }
+      collect([...new Set(ids)])
     } catch {}
     loaded(true)
   }, [storage, day, packs])
@@ -64,8 +87,13 @@ function Daily({ day, storage, packs }: { day: number; storage: string; packs: P
     select(false)
     reveal(seen)
     record(days)
+    const nextCards = [...new Set([...picks.map((p) => p.id), ...cards])]
+    collect(nextCards)
     try {
-      localStorage.setItem(storage, JSON.stringify({ day, opened: seen, choice, visits: days }))
+      localStorage.setItem(
+        storage,
+        JSON.stringify({ day, opened: seen, choice, visits: days, cards: nextCards }),
+      )
     } catch {
       notify('Pack opened. Browser storage is unavailable.', true)
     }
@@ -99,7 +127,21 @@ function Daily({ day, storage, packs }: { day: number; storage: string; packs: P
           </div>
         </div>
       </div>
-      {shown ? (
+      <div className="press-tabs binder-tabs">
+        <button aria-pressed={!collection} onClick={() => showCollection(false)}>
+          Today’s packs
+        </button>
+        <button aria-pressed={collection} onClick={() => showCollection(true)}>
+          My cards · {cards.length}
+        </button>
+      </div>
+      {collection ? (
+        <Binder
+          cards={cards.flatMap((id) => byCard.get(id) ?? [])}
+          total={available.length}
+          storage={storage}
+        />
+      ) : shown ? (
         <section className="pulls">
           <div className="pack-top">
             <div>

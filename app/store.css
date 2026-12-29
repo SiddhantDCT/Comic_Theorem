@@ -345,16 +345,16 @@ main .section-bar h2 > svg {
   width: 82%;
   margin-left: auto;
 }
-.exhibit-5 picture img {
+.exhibit-one-piece picture img {
   object-position: 10% center;
 }
-.exhibit-6 picture {
+.exhibit-bleach picture {
   width: 67%;
 }
-.exhibit-6 picture img {
+.exhibit-bleach picture img {
   object-position: 25% center;
 }
-.exhibit-6 .exhibit:after {
+.exhibit-bleach .exhibit:after {
   background: linear-gradient(90deg, #141517 33%, transparent 59%);
 }
 .exhibit-pending {
@@ -738,11 +738,11 @@ main .section-bar h2 > svg {
     border-radius: 4px;
   }
   .exhibit picture,
-  .exhibit-6 picture {
+  .exhibit-bleach picture {
     width: 100%;
     height: 61%;
   }
-  .exhibit-6 .exhibit:after,
+  .exhibit-bleach .exhibit:after,
   .exhibit:after {
     background: linear-gradient(0deg, #141517 36%, #141517ee 44%, transparent 73%);
   }

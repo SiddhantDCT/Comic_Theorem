@@ -268,11 +268,17 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-brand">
           <Logo />
-          <span>Cover art belongs to its respective creators and publishers.</span>
+          <span>
+            Built by{' '}
+            <a href="https://github.com/SiddhantDCT" target="_blank" rel="noreferrer">
+              Siddhant Bhuyar
+            </a>
+            <small>Cover art belongs to its creators and publishers.</small>
+          </span>
         </div>
         <Link
           className="footer-runner"
-          href="/street?game=dash"
+          href="/dash"
           prefetch={false}
           aria-label="Play Ink Dash with Inky"
           title="Play Ink Dash"

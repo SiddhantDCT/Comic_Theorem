@@ -3,7 +3,6 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Play, Search } from 'lucide-react'
 import type { Clip, Story } from '@/lib/dispatch'
-import { LoopFilm } from './motion'
 import { Mark } from './mark'
 function Art({ src, source }: { src: string; source: string }) {
   const [error, fail] = useState(false)
@@ -33,7 +32,6 @@ export function Headlines({ stories, preview = false }: { stories: Story[]; prev
         </div>
       ) : (
         <>
-          <h1 className="heading">News</h1>
           <div className="channel-tools">
             <div className="filter-tabs">
               {['All', 'DC', 'Image Comics', 'IDW'].map((n) => (
@@ -93,50 +91,62 @@ export function Headlines({ stories, preview = false }: { stories: Story[]; prev
   )
 }
 export function VideoDesk({ clips }: { clips: Clip[] }) {
-  const [day, set] = useState(false)
+  const group = (name: string) =>
+    /interview/i.test(name) ? 'Interviews' : /teaser|first look/i.test(name) ? 'First looks' : 'Trailers'
+  const [kind, filter] = useState('All')
+  const [q, search] = useState('')
+  const shown = clips.filter(
+    (c) =>
+      (kind === 'All' || group(c.kind) === kind) && c.title.toLowerCase().includes(q.trim().toLowerCase()),
+  )
   return (
-    <>
-      <h1 className="heading">Video</h1>
-      <div className="screening">
-        <LoopFilm film={day ? 'day' : 'night'} controls />
-        <div>
-          <span className="eyebrow">Panel Street · Gameplay</span>
-          <h2>{day ? 'Day trip' : 'After dark'}</h2>
-          <p>
-            Take a short walk through our pixel city. Pick a route, then explore all fourteen neighborhoods in
-            the game.
-          </p>
-          <div className="filter-tabs">
-            {['Night', 'Day'].map((n, i) => (
-              <button key={n} aria-pressed={day === !!i} onClick={() => set(!!i)}>
-                {n}
-              </button>
-            ))}
-          </div>
-          <Link href="/street" prefetch={false} className="btn primary">
-            Play Panel Street <ArrowRight size={18} />
-          </Link>
-        </div>
-      </div>
-      <section className="block">
-        <div className="section-bar">
-          <h2>Trailers & first looks</h2>
-        </div>
-        <p className="channel-note">Open a listing on DC’s video page to play the official clip.</p>
-        <div className="dispatch-grid">
-          {clips.map((c) => (
-            <a className="dispatch-card clip" key={c.url} target="_blank" href={c.url} rel="noreferrer">
-              <Art src={c.image} source="DC" />
-              <div>
-                <span>
-                  <Play size={14} fill="currentColor" /> DC · {c.kind} <ArrowUpRight size={18} />
-                </span>
-                <h3>{c.title}</h3>
-              </div>
-            </a>
+    <section>
+      <div className="channel-tools">
+        <div className="filter-tabs">
+          {['All', ...new Set(clips.map((c) => group(c.kind)))].map((label) => (
+            <button key={label} aria-pressed={kind === label} onClick={() => filter(label)}>
+              {label}
+            </button>
           ))}
         </div>
-      </section>
-    </>
+        <label>
+          <Search size={18} />
+          <input
+            type="search"
+            aria-label="Search videos"
+            placeholder="Search videos"
+            value={q}
+            onChange={(e) => search(e.target.value)}
+          />
+        </label>
+      </div>
+      {!shown.length && (
+        <div className="empty">
+          <h2>No videos found</h2>
+          <button
+            className="btn"
+            onClick={() => {
+              search('')
+              filter('All')
+            }}
+          >
+            Clear filters
+          </button>
+        </div>
+      )}
+      <div className="dispatch-grid">
+        {shown.map((c) => (
+          <a className="dispatch-card clip" key={c.url} target="_blank" href={c.url} rel="noreferrer">
+            <Art src={c.image} source="DC" />
+            <div>
+              <span>
+                <Play size={14} fill="currentColor" /> DC · {c.kind} <ArrowUpRight size={18} />
+              </span>
+              <h3>{c.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
   )
 }

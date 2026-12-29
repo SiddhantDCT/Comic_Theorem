@@ -78,7 +78,7 @@ function Note({ storage }: { storage: string }) {
     }
   }, [storage])
   return (
-    <section className="notebook">
+    <section className="notebook" id="notes">
       <h2>
         <NotebookPen size={24} /> My review
       </h2>

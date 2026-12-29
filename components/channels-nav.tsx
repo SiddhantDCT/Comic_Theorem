@@ -8,50 +8,51 @@ import { catalog } from '@/lib/catalog'
 import { useReader } from './reader'
 type Channel = { name: string; href?: string; links?: string[][] }
 const channels: Channel[] = [
-  { name: 'Characters', href: '/characters' },
   {
     name: 'Comics',
     links: [
       ['Browse catalog', '/browse'],
-      ['Issue archive', '/archive'],
-      ['Daily pack', '/pack'],
-      ['New releases', '/releases'],
       ['Manga', '/browse?format=Manga'],
-      ['Publishers', '/publishers'],
-      ['Collections', '/collections'],
+      ['Issue archive', '/archive'],
+      ['New releases', '/releases'],
       ['Trending', '/trending'],
       ['Weekly picks', '/weekly'],
-    ],
-  },
-  { name: 'Read', href: '/read' },
-  {
-    name: 'Movies & TV',
-    links: [
-      ['All adaptations', '/screen'],
-      ['Movies', '/screen?type=Movie'],
-      ['TV series', '/screen?type=TV'],
-      ['Animation', '/screen?type=Animation'],
+      ['Collections', '/collections'],
+      ['Publishers', '/publishers'],
+      ['Compare prices', '/shop'],
     ],
   },
   {
-    name: 'Games',
+    name: 'Read',
     links: [
-      ['Panel Street', '/street'],
-      ['Ink Dash', '/street?game=dash'],
+      ['Full episodes', '/read'],
+      ['Issue previews', '/read?view=previews'],
+      ['My library', '/library'],
+      ['Reading queue', '/read?view=queue'],
+      ['Reading history', '/read?view=history'],
     ],
   },
   { name: 'Studio', href: '/studio' },
-  { name: 'News', href: '/news' },
-  { name: 'Video', href: '/videos' },
-  { name: 'Shop', href: '/shop' },
-  { name: 'Community', href: '/community' },
+  { name: 'Daily pack', href: '/pack' },
   {
-    name: 'More',
+    name: 'Play',
     links: [
-      ['My Library', '/library'],
-      ['Reading queue', '/read?view=queue'],
-      ['History', '/read?view=history'],
+      ['Ink Dash', '/dash'],
+      ['Panel Street · Genres', '/street'],
       ['Compare characters', '/characters?compare=batman,spider-man'],
+    ],
+  },
+  {
+    name: 'Explore',
+    links: [
+      ['Characters', '/characters'],
+      ['News', '/news'],
+      ['Trailers & first looks', '/news?view=trailers'],
+      ['Movies & TV', '/screen'],
+      ['Movies', '/screen?type=Movie'],
+      ['TV series', '/screen?type=TV'],
+      ['Animation', '/screen?type=Animation'],
+      ['Community', '/community'],
     ],
   },
 ]
@@ -114,9 +115,9 @@ export function ChannelNav({ menu, close }: { menu: boolean; close: () => void }
         const expanded = selected === name
         const active = href
           ? path.startsWith(href)
-          : name === 'More'
-            ? path === '/library'
-            : links?.some((pair) => pair[1].split('?')[0] === path)
+          : links?.some(([, link]) => link === path) ||
+            (name === 'Comics' && /^\/(series|releases)\//.test(path)) ||
+            (name === 'Read' && path.startsWith('/read/'))
         return href ? (
           <Link
             key={name}
@@ -154,7 +155,7 @@ export function ChannelNav({ menu, close }: { menu: boolean; close: () => void }
                   <ArrowUpRight size={15} />
                 </Link>
               ))}
-              {name === 'More' && (
+              {name === 'Read' && (
                 <>
                   <button
                     onClick={() => {

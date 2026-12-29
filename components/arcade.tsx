@@ -3,14 +3,14 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 export function Arcade() {
   const path = usePathname()
-  if (path === '/street' || path === '/studio') return null
+  if (path === '/dash' || path === '/street' || path === '/studio') return null
   return (
     <Link
-      href="/street"
+      href="/dash"
       className="game-launch"
       prefetch={false}
-      title="Explore Panel Street"
-      aria-label="Explore Panel Street"
+      title="Play Ink Dash"
+      aria-label="Play Ink Dash"
     >
       <img className="arcade-guide" src="/inky.svg" alt="" />
       <svg viewBox="0 0 24 18" width="28" shapeRendering="crispEdges" aria-hidden="true">

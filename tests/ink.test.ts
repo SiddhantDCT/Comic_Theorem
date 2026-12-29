@@ -72,3 +72,11 @@ test('comic drafts validate limits, stay on the page, and reorder without changi
   assert.ok(moved.x < 0.7 && moved.y < 0.7)
   assert.equal(moveFrame(starter, 0, -1), starter)
 })
+
+test('every preview and episode can enter the card collection', () => {
+  const available = [...samples(), ...chapters].map((c) => c.id)
+  const opened = new Set<string>()
+  for (let day = 21000; day < 21000 + available.length; day++)
+    for (const card of dailyPacks(day)[0].picks) opened.add(card.id)
+  assert.deepEqual([...opened].sort(), available.sort())
+})

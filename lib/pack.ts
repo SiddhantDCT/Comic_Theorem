@@ -6,16 +6,15 @@ export function dailyPacks(day: number): Pack[] {
   const previews = samples()
   return themes
     .map((name, i) => {
-      const seen = new Set<string>()
-      const eligible = previews.filter((s) => {
-        if ((i && !s.genres.includes(name)) || seen.has(s.series)) return false
-        seen.add(s.series)
-        return true
-      })
+      const eligible = previews.filter((s) => !i || s.genres.includes(name))
       if (eligible.length < 2 || !chapters.length) return null
       const first = (day + i * 3) % eligible.length
-      const second = (first + Math.floor(eligible.length / 2)) % eligible.length
-      return { name, picks: [eligible[first], eligible[second], chapters[day % chapters.length]] }
+      const offset = first + Math.floor(eligible.length / 2)
+      const second = eligible
+        .map((_, j) => eligible[(offset + j) % eligible.length])
+        .find((s) => s.series !== eligible[first].series)
+      if (!second) return null
+      return { name, picks: [eligible[first], second, chapters[day % chapters.length]] }
     })
     .filter((p) => p !== null)
 }

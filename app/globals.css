@@ -400,6 +400,15 @@ footer .brand {
   font-size: 12px;
   color: var(--quiet);
 }
+.footer-brand > span a {
+  display: inline;
+  color: var(--ink);
+}
+.footer-brand small {
+  display: block;
+  font-size: 11px;
+  margin-top: 2px;
+}
 footer a {
   font-size: 14px;
   font-weight: 700;

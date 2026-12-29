@@ -8,7 +8,7 @@ export function pagePolicy(nonce: string, authHost: string, dev: boolean) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://apis.google.com${dev ? " 'unsafe-eval'" : ''}`,
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
-    "img-src 'self' data: blob: https://static.dc.com https://cdn.shopify.com https://cdn.imagecomics.com https://www.peppercarrot.com https://images.comicbookroundup.com",
+    "img-src 'self' data: blob: https://static.dc.com https://cdn.shopify.com https://cdn.imagecomics.com https://www.peppercarrot.com https://images.comicbookroundup.com https://uploads.mangadex.org https://images.penguinrandomhouse.com",
     'frame-src https://books.google.com https://' + authHost + ' https://accounts.google.com',
     "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com https://" +
       authHost +
