@@ -79,17 +79,13 @@ function Frame({
     </div>
   )
 }
-export function FocusReader({
-  entry,
-  pages,
-  next,
-  source,
-}: {
-  entry: Choice
-  pages: Panel[][]
-  next?: Choice
-  source: string
-}) {
+type Story = { entry: Choice; pages: Panel[][]; next?: Choice; source: string }
+
+export function FocusReader(props: Story) {
+  const { user, ready } = useReader()
+  return ready ? <StoryView key={user?.uid || 'guest'} {...props} /> : <Ninja label="Opening reader" />
+}
+function StoryView({ entry, pages, next, source }: Story) {
   const { active, state, queue, mark } = useReading()
   const { reader, update, busy } = useReader()
   const [index, select] = useState(0),
@@ -160,7 +156,14 @@ export function FocusReader({
   }, [scroll, wide, mounted, last])
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.metaKey || e.altKey || e.ctrlKey || (e.target as HTMLElement).closest('input,select')) return
+      if (
+        e.metaKey ||
+        e.altKey ||
+        e.ctrlKey ||
+        document.querySelector('dialog[open]') ||
+        (e.target instanceof Element && e.target.closest('input,select,textarea,[contenteditable]'))
+      )
+        return
       if (e.key === 'Escape') {
         router.push(back)
         return

@@ -308,7 +308,7 @@ export function Stream({ seed, standalone = false }: { seed: number; standalone?
       )}
       <div ref={grid} className="grid archive-grid" onClickCapture={remember} aria-busy={loading}>
         {cards.map((item, i) => (
-          <IssueCard key={i} item={item} />
+          <IssueCard key={item.series + '/' + item.number + '/' + i} item={item} />
         ))}
         {loading && (
           <div className="archive-pending">

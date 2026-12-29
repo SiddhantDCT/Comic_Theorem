@@ -11,6 +11,7 @@ export default function Library() {
   const {
     reader: { name, items },
     setProfile,
+    ready,
   } = useReader()
   const [tab, setTab] = useState(0)
   const [sort, setSort] = useState('recent')
@@ -38,7 +39,7 @@ export default function Library() {
     <>
       <div className="lib-title">
         <h1 className="heading">My library</h1>
-        <button className="btn" onClick={() => setProfile(true)}>
+        <button className="btn" disabled={!ready} onClick={() => setProfile(true)}>
           <Settings2 size={17} /> Profile
         </button>
       </div>

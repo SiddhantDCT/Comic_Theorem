@@ -21,6 +21,7 @@ export async function identify(req: Request) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken }),
         cache: 'no-store',
+        redirect: 'error',
         signal: AbortSignal.timeout(8500),
       },
     )
@@ -32,14 +33,17 @@ export async function identify(req: Request) {
       claims.aud !== firebaseConfig.projectId ||
       claims.iss !== 'https://securetoken.google.com/' + firebaseConfig.projectId ||
       claims.sub !== user.localId ||
+      !Number.isSafeInteger(claims.exp) ||
+      !Number.isSafeInteger(claims.auth_time) ||
       claims.exp * 1000 <= Date.now() ||
       Number(user.validSince) > claims.auth_time
     )
       return reject(401)
     const suffix = createHash('sha256').update(user.localId).digest('hex').slice(0, 32)
-    const name = String(user.displayName || user.email?.split('@')[0] || 'Reader')
-      .slice(0, 32)
-      .trim()
+    const name =
+      String(user.displayName || '')
+        .slice(0, 32)
+        .trim() || 'Reader'
     return { cookie: cookieName + '-' + suffix, name }
   } catch {
     return reject(503)

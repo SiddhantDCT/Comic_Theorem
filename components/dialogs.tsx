@@ -332,12 +332,12 @@ function Profile() {
   )
 }
 export function DialogLayer() {
-  const { profile, account, setAccount } = useReader()
+  const { profile, account, setAccount, ready } = useReader()
   if (account)
     return (
       <Modal close={() => setAccount(false)} small>
         <Account />
       </Modal>
     )
-  return profile ? <Profile /> : null
+  return profile && ready ? <Profile /> : null
 }

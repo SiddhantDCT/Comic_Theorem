@@ -53,3 +53,22 @@ test('review-only issues require a matching title and the known empty-cover mark
     parseIssue(url, html.replace('/images/cover-default.png', 'https://example.net/cover.png')),
   )
 })
+
+import { needsRefresh, scheduledRequest } from '../lib/refresh-policy'
+test('the scheduler requires a configured secret, even when the caller sends no header', () => {
+  for (const s of [undefined, '', '   ']) {
+    assert.equal(scheduledRequest(null, s), false)
+    assert.equal(scheduledRequest('Bearer ' + s, s), false)
+  }
+  assert.equal(scheduledRequest(null, 'test-only'), false)
+  assert.equal(scheduledRequest('Bearer test', 'test-only'), false)
+  assert.equal(scheduledRequest('Bearer test-only', 'test-only'), true)
+})
+test('a missed scheduled run can recover after the UTC scheduling window', () => {
+  const day = '2026-06-01'
+  assert.equal(needsRefresh(new Date(day + 'T04:59:59Z'), '', ''), false)
+  const now = new Date(day + 'T05:00:00Z')
+  assert.equal(needsRefresh(now, day, ''), true)
+  assert.equal(needsRefresh(now, '2026-05-31', day), true)
+  assert.equal(needsRefresh(now, now.toISOString(), day), false)
+})

@@ -116,7 +116,7 @@ function QuickSearch() {
       className={'quick' + (open ? ' open' : '')}
       ref={box}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
       }}
     >
       <button
@@ -205,7 +205,7 @@ function ThemeButton({ initial }: { initial: boolean }) {
   )
 }
 export function Header({ light }: { light: boolean }) {
-  const { reader, setProfile, user, setAccount } = useReader()
+  const { reader, setProfile, user, setAccount, ready } = useReader()
   const pathname = usePathname()
   const [menu, setMenu] = useState(false)
   return (
@@ -246,6 +246,7 @@ export function Header({ light }: { light: boolean }) {
           ) : (
             <button
               className="profile"
+              disabled={!ready}
               aria-label="Reader profile"
               onClick={() => {
                 setMenu(false)

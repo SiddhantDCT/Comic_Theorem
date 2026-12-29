@@ -16,10 +16,25 @@ import { byId, ranked, tile } from '@/lib/catalog'
 import { weekly } from '@/lib/discovery'
 
 import { redirect } from 'next/navigation'
+import { after } from 'next/server'
+import { needsRefresh } from '@/lib/refresh-policy'
+
+export const maxDuration = 300
+
 export default async function Home({ searchParams }: { searchParams: Promise<{ series?: string }> }) {
   const { series } = await searchParams
   if (series && byId.has(series)) redirect('/series/' + series)
-  const [data, { press }] = await Promise.all([currentCatalog(), channels()])
+  const [data, { press, attempted }] = await Promise.all([currentCatalog(), channels()])
+  if (process.env.VERCEL_ENV === 'production' && needsRefresh(new Date(), data.attempted, attempted)) {
+    after(async () => {
+      const [{ daily }, { refreshChannels }] = await Promise.all([
+        import('@/lib/live'),
+        import('@/lib/channel-cache'),
+      ])
+      const results = await Promise.allSettled([daily(), refreshChannels()])
+      if (results.some((r) => r.status === 'rejected')) console.warn('Daily refresh incomplete')
+    })
+  }
   return (
     <>
       <div className="front-page">

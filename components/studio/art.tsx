@@ -19,8 +19,9 @@ export function FrameArt({
   const { playing } = useMotion()
   const [failed, fail] = useState(false)
   useEffect(() => {
-    const target = canvas.current!,
-      ctx = target.getContext('2d')
+    const target = canvas.current
+    if (!target) return
+    const ctx = target.getContext('2d')
     if (!ctx) {
       fail(true)
       return
@@ -32,7 +33,7 @@ export function FrameArt({
       watch: IntersectionObserver | undefined
     let sprite: HTMLImageElement
     function paint() {
-      if (stopped || !ctx) return
+      if (stopped || !ctx || !target) return
       ctx.setTransform(target.width / 800, 0, 0, target.height / 640, 0, 0)
       draw(ctx, sprite, frame, tick++)
     }

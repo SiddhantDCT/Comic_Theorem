@@ -46,7 +46,7 @@ export async function PATCH(req: NextRequest) {
     maxAge: 31536000,
     sameSite: 'lax',
     httpOnly: true,
-    secure: req.nextUrl.protocol === 'https:',
+    secure: process.env.VERCEL === '1' || req.nextUrl.protocol === 'https:',
     path: '/',
   })
   return response

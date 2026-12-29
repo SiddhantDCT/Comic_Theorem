@@ -7,11 +7,7 @@ export function StudioBanner() {
   return (
     <Link href="/studio" className="feature-tile studio-banner" prefetch={false}>
       <div>
-        <h2>
-          Make your
-          <br />
-          own comic
-        </h2>
+        <h2>Make your own comic</h2>
         <span className="pack-go">
           Open Studio <ArrowRight size={18} />
         </span>

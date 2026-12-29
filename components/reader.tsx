@@ -88,7 +88,7 @@ export function ReaderProvider({ initial, children }: { initial: Reader; childre
     }
   }, [notify])
   async function update(change: Change, message?: string) {
-    if (lock.current || !ready) return false
+    if (lock.current || !ready || active.current?.uid !== user?.uid) return false
     const tick = ++revision.current
     lock.current = true
     setBusy(true)
@@ -105,6 +105,7 @@ export function ReaderProvider({ initial, children }: { initial: Reader; childre
       if (message) notify(message)
       return true
     } catch {
+      if (tick !== revision.current) return false
       notify(
         change.action === 'restore'
           ? 'Unable to restore this backup.'
@@ -136,7 +137,7 @@ export function ReaderProvider({ initial, children }: { initial: Reader; childre
   return (
     <Context.Provider
       value={{
-        reader,
+        reader: ready ? reader : guest,
         user,
         ready,
         account,

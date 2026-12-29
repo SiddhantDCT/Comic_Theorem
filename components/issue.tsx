@@ -14,7 +14,8 @@ import type { Issue } from '@/lib/issues'
 import type { Comic } from '@/lib/catalog'
 
 export function Art({ src, alt, fallback }: { src: string; alt: string; fallback?: string }) {
-  const [failed, setFailed] = useState(false)
+  const [failedSrc, setFailed] = useState('')
+  const failed = failedSrc === src
   if (failed && !fallback) return <span className="art-fallback">{alt}</span>
   return (
     <img
@@ -22,7 +23,7 @@ export function Art({ src, alt, fallback }: { src: string; alt: string; fallback
       alt={alt}
       loading="lazy"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => setFailed(src)}
     />
   )
 }
@@ -49,7 +50,7 @@ export function IssuePane({
   const [issue, setIssue] = useState<Issue | undefined>(initial)
   const [error, setError] = useState(false)
   const [retry, setRetry] = useState(0)
-  const options = series?.issues || [],
+  const options = [...(series?.issues || [])].sort((a, b) => Number(b) - Number(a)),
     pos = options.indexOf(n)
   function choose(next: string) {
     setError(false)
@@ -57,6 +58,7 @@ export function IssuePane({
     setIssue(next === number ? initial : undefined)
     const url = new URL(location.href)
     url.searchParams.set('issue', next)
+    url.hash = 'issues'
     window.history.replaceState(null, '', url)
   }
   const query = series

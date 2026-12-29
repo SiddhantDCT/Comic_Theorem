@@ -10,7 +10,7 @@ Comic Theorem is a comic and manga discovery site and personal reading tracker. 
 - [Open a daily pack](https://comic-theorem.vercel.app/pack) for two issue previews and a full episode. Choose a genre, add unread picks to the reading queue and see which days you opened a pack this week. My cards keeps each distinct pull in a browser-local collection. Filter by reading status, favourite a card or queue unread picks. Daily selections change at midnight UTC.
 - [Search the issue archive](https://comic-theorem.vercel.app/archive) by title, issue number or publisher. Try **Saga #1**, select first issues or open a preview in the reader. Unfiltered browsing reshuffles after a full pass. Filtered results stop at the last match.
 
-- Hover over a cover or focus it with the keyboard to see a genre badge. The main carousel rotates through five spotlights. Studio and Daily Pack stay visible beside it. Use the arrow controls, swipe, or pause motion from the banner or the Read menu. The page respects reduced motion on first visit.
+- Hover over a cover or focus it with the keyboard to see a genre badge. The main carousel rotates through five spotlights. Studio and Daily Pack stay visible just below it. Use the arrow controls, swipe, or pause motion from the banner or the Read menu. The page respects reduced motion on first visit.
 - [Compare two characters](https://comic-theorem.vercel.app/characters?compare=batman,spider-man), then jump into a related series. The character guide has 44 profiles. Its six power ratings are fan estimates.
 - Find a comic behind a [movie or TV series](https://comic-theorem.vercel.app/screen), browse [publisher news](https://comic-theorem.vercel.app/news) or filter [trailers, first looks and interviews](https://comic-theorem.vercel.app/news?view=trailers). Listings link to DC’s official video pages.
 - Compare reader and critic ratings for first issues in [Community](https://comic-theorem.vercel.app/community). Use **Biggest split** to find the most divisive titles. [Shop](https://comic-theorem.vercel.app/shop) filters US digital editions by price and wishlist.
@@ -74,7 +74,7 @@ npm run build
 npm start
 ```
 
-To deploy a fork, configure your own Firebase web app in `lib/firebase-config.ts`, enable the desired sign-in providers and authorize your domain. The web configuration identifies the public client. Keep administrative credentials out of the repository. Connect the repository root to Vercel with the Next.js preset. Set a private `CRON_SECRET` on Vercel to require bearer authentication for refreshes.
+To deploy a fork, configure your own Firebase web app in `lib/firebase-config.ts`, enable the desired sign-in providers and authorize your domain. The web configuration identifies the public client. Keep administrative credentials out of the repository. Connect the repository root to Vercel with the Next.js preset. Set a private `CRON_SECRET` in the Vercel production environment and redeploy. Scheduled refreshes require this secret. If a run is missed or the secret is unset, the first production homepage visit after 05:00 UTC starts a background check for stale data. The current catalog stays available during the check.
 
 ## Security
 
@@ -94,7 +94,7 @@ Run `npm run check:secrets` after staging changes to check the Git index for com
 | `GET /api/issue` | Known series and issue number, or a current release slug |
 | `GET /api/discover` | Issue batches by seed and offset, with optional q, publisher and mode (all, first or preview) |
 | `GET, PATCH /api/library` | Read a library, save or remove a title, update a profile or restore a backup |
-| `GET /api/cron/catalog` | Daily refresh with same-day deduplication |
+| `GET /api/cron/catalog` | Authenticated daily refresh with same-day deduplication |
 | `GET /feed.xml` | Six new picks each Monday |
 
 ## Maintenance

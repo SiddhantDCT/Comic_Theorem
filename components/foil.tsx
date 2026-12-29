@@ -19,11 +19,7 @@ export function PackBanner() {
   return (
     <Link href="/pack" className="feature-tile pack-banner" prefetch={false}>
       <div>
-        <h2>
-          Surprise
-          <br />
-          comic cards
-        </h2>
+        <h2>Surprise comic cards</h2>
         <span className="pack-go">
           Open daily pack <ArrowRight size={18} />
         </span>
