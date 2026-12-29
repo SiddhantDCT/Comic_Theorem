@@ -20,6 +20,7 @@ Relative to 98339e5. A marks new files and M marks modifications.
 | M | [components/binder.tsx](../components/binder.tsx) |
 | M | [components/dialogs.tsx](../components/dialogs.tsx) |
 | M | [components/filters.tsx](../components/filters.tsx) |
+| M | [components/focus-reader.tsx](../components/focus-reader.tsx) |
 | M | [components/header.tsx](../components/header.tsx) |
 | M | [components/pack-room.tsx](../components/pack-room.tsx) |
 | A | [components/preferences.tsx](../components/preferences.tsx) |

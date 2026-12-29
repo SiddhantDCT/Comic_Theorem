@@ -32,7 +32,15 @@ jobs:
       - run: npm test
       - run: npm run evaluate
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - name: Select browser
+        timeout-minutes: 3
+        run: |
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install chromium --only-shell
+          fi
       - name: Run isolated browser tests
         run: |
           export TEST_READER=$(cat /proc/sys/kernel/random/uuid)

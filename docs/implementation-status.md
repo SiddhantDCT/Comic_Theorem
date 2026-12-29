@@ -51,3 +51,5 @@ The third Playwright scenario passed with one context offline while another edit
 The reader now has an explicit **Read again** action. Opening a finished episode for reference preserves its completion until the reader chooses to restart. A restart resets this reading session and leaves the series milestone intact.
 
 The follow-up workflow pins the Node 24 versions of checkout and setup-node. It exercises episode completion and restart, a second account on the same browser profile, token claim rejection and a PostgreSQL 17 restore into an empty database. The restore comparison checks every row in all nine application tables after running browser tests. See the [latest workflow results](https://github.com/SiddhantDCT/Comic_Theorem/actions/workflows/verify.yml?query=branch%3Aengineering-upgrade) for the branch. The drill uses synthetic records and performs no operations against any hosted user database.
+
+The hosted browser download held up the next verification run for several minutes. CI now selects Chrome already installed on the Ubuntu runner and bounds the fallback browser installation to three minutes. The browser version is recorded in each job.
