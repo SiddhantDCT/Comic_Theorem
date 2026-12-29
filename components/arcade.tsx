@@ -6,11 +6,11 @@ export function Arcade() {
   if (path === '/dash' || path === '/street' || path === '/studio') return null
   return (
     <Link
-      href="/dash"
+      href="/street"
       className="game-launch"
       prefetch={false}
-      title="Play Ink Dash"
-      aria-label="Play Ink Dash"
+      title="Play Panel Street"
+      aria-label="Play Panel Street"
     >
       <img className="arcade-guide" src="/inky.svg" alt="" />
       <svg viewBox="0 0 24 18" width="28" shapeRendering="crispEdges" aria-hidden="true">

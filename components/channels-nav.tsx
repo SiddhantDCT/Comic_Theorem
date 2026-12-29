@@ -37,7 +37,6 @@ const channels: Channel[] = [
   {
     name: 'Play',
     links: [
-      ['Ink Dash', '/dash'],
       ['Panel Street · Genres', '/street'],
       ['Compare characters', '/characters?compare=batman,spider-man'],
     ],

@@ -29,7 +29,7 @@ The links above point at the existing public release. This development branch ad
 - Explore four weeks of reviewed releases in the [release calendar](https://comic-theorem.vercel.app/releases). Find issues by title or publisher, and sort by score or review count.
 - Scroll through the issue archive. Each daily shuffle visits every indexed issue once before rearranging the selection. Pause automatic loading to use the footer.
 - Open **Panel Street** from the Play menu. Walk with the arrow keys, A and D, the scroll wheel or a swipe. Press E to visit a shop and M for the map. Each of the 14 genres has a shelf and a passport stamp.
-- The corner gamepad and footer runner open [Ink Dash](https://comic-theorem.vercel.app/dash). Practice mode slows down the run and gives you unlimited attempts. Tap or press Space to jump, collect loose pages and avoid ink spills. Press P to pause.
+- The corner gamepad opens Panel Street. The centered footer runner opens [Ink Dash](https://comic-theorem.vercel.app/dash). Practice mode slows down the run and gives you unlimited attempts. Tap or press Space to jump, collect loose pages and avoid ink spills. Press P to pause.
 
 - [Browse volumes](https://comic-theorem.vercel.app/series/absolute-batman#volumes) by title or volume number. Enter an issue number such as `#5` to find collections that include it. Open a volume to see the source, release details, cover, issue links and progress controls where available. The issue directory lets you filter by creator, available previews or issue number and order by critic or reader rating.
 
