@@ -285,6 +285,7 @@ export function Footer() {
           title="Play Ink Dash"
         >
           <NinjaStage scene />
+          <span className="footer-game-title">Ink Dash</span>
         </Link>
         <div className="footer-links">
           <Link href="/publishers">Publishers</Link>
