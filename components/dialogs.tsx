@@ -192,7 +192,7 @@ export function Tracker({ c, item }: { c: Comic; item: Entry }) {
   )
 }
 function Profile() {
-  const { reader, update, busy, setProfile, user, setAccount, notify } = useReader()
+  const { reader, syncStatus, update, busy, setProfile, user, setAccount, notify } = useReader()
   const [name, setName] = useState(reader.name)
   const [avatar, setAvatar] = useState(reader.avatar)
   const [backup, setBackup] = useState<Reader | null>(null)
@@ -205,7 +205,7 @@ function Profile() {
       if (!Array.isArray(data?.items) || !Number.isInteger(data.avatar) || typeof data.name !== 'string')
         throw new Error()
       setError('')
-      setBackup(data)
+      setBackup((await import('@/lib/reader-schema')).schema.parse(data))
     } catch {
       setError('Choose a Comic Theorem library backup.')
     }
@@ -214,7 +214,7 @@ function Profile() {
     <Modal close={close} small>
       <h2 id="dialog-title">Reader profile</h2>
       <p>
-        {user ? <b className="user-email">{user.email}</b> : 'Guest profile'} · Library saved in this browser
+        {user ? <b className="user-email">{user.email}</b> : 'Guest profile'} · {syncStatus.text}
       </p>
       {user ? (
         <button

@@ -1,4 +1,5 @@
 'use client'
+import { PreferencesPanel } from '@/components/preferences'
 import { useReader } from '@/components/reader'
 import { Grid } from '@/components/shelf'
 import { byId } from '@/lib/catalog'
@@ -11,6 +12,8 @@ export default function Library() {
   const {
     reader: { name, items },
     setProfile,
+    replica,
+    syncStatus,
     ready,
   } = useReader()
   const [tab, setTab] = useState(0)
@@ -48,6 +51,40 @@ export default function Library() {
         {amount('episode') > 0 &&
           ' · ' + amount('episode') + (amount('episode') === 1 ? ' episode read' : ' episodes read')}
       </p>
+      <div className="sync-bar">
+        <span role="status">{syncStatus.text}</span>
+        {replica && syncStatus.conflict ? (
+          <>
+            <span>Both devices changed {syncStatus.conflict}. Replace the other version?</span>
+            <button className="btn" onClick={() => replica.resolve(true)}>
+              Keep this device
+            </button>
+            <button className="btn" onClick={() => replica.resolve(false)}>
+              Use cloud
+            </button>
+          </>
+        ) : replica && !!syncStatus.guests ? (
+          <>
+            <span>
+              Found {syncStatus.guests} guest saves and reading sessions. Existing account entries take
+              priority.
+            </span>
+            <button className="btn primary" onClick={() => replica.migrate(true)}>
+              Merge guest data
+            </button>
+            <button className="btn" onClick={() => replica.migrate(false)}>
+              Keep separate
+            </button>
+          </>
+        ) : (
+          replica && (
+            <button className="btn" onClick={replica.run}>
+              Sync now
+            </button>
+          )
+        )}
+      </div>
+      {ready && <PreferencesPanel />}
       {!!items.length && (
         <div className="reading-stats">
           {[

@@ -14,9 +14,10 @@ import {
   Heart,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { collections, select, type Comic } from '@/lib/catalog'
-import { recommendations } from '@/lib/discovery'
+import { personalize, type Vectors } from '@/lib/personalize'
+import { usePreferences } from './preferences'
 import { useReader } from './reader'
 import { tracked, started } from '@/lib/reader'
 import { byId } from '@/lib/catalog'
@@ -41,13 +42,25 @@ export function Save({ id, small = false }: { id: string; small?: boolean }) {
 }
 
 type Tile = Pick<Comic, 'title' | 'id' | 'creator' | 'year' | 'format' | 'unit' | 'total'> &
-  Partial<Pick<Comic, 'score'>>
-export function Cover({ comic: c, progress = false }: { comic: Tile; progress?: boolean }) {
+  Partial<Pick<Comic, 'score'>> & { matchedIssue?: string; reason?: string }
+export function Cover({
+  comic: c,
+  dismiss,
+  progress = false,
+}: {
+  dismiss?: (id: string) => void
+  comic: Tile
+  progress?: boolean
+}) {
   const { reader } = useReader()
   const item = progress && reader.items.find((i) => i.id === c.id)
   return (
     <article className="comic" data-series={c.id} data-score={c.score}>
-      <Link prefetch={false} href={'/series/' + c.id} className="cover-link">
+      <Link
+        prefetch={false}
+        href={'/series/' + c.id + (c.matchedIssue ? '?issue=' + c.matchedIssue + '#issues' : '')}
+        className="cover-link"
+      >
         <span className="cover">
           <img
             src={'/covers/' + c.id + '.webp'}
@@ -59,7 +72,7 @@ export function Cover({ comic: c, progress = false }: { comic: Tile; progress?: 
           />
         </span>
         <strong>{c.title}</strong>
-        <span className="credit">{c.creator}</span>
+        <span className="credit">{c.reason || c.creator}</span>
         {item && (
           <span className="progress">
             {item.done
@@ -85,6 +98,15 @@ export function Cover({ comic: c, progress = false }: { comic: Tile; progress?: 
         )}
       </Link>
       <Save id={c.id} small />
+      {dismiss && (
+        <button
+          className="dismiss-pick"
+          aria-label={'Not interested in ' + c.title}
+          onClick={() => dismiss(c.id)}
+        >
+          Not interested
+        </button>
+      )}
     </article>
   )
 }
@@ -119,6 +141,7 @@ export function Fire() {
 }
 export function Shelf({
   title,
+  dismiss,
   comics,
   href,
   kind,
@@ -126,6 +149,7 @@ export function Shelf({
 }: {
   progress?: boolean
   title: string
+  dismiss?: (id: string) => void
   comics: Tile[]
   href?: string
   kind: 'hot' | 'calendar' | 'heart' | 'book'
@@ -179,7 +203,7 @@ export function Shelf({
       </div>
       <div className="rail" ref={track}>
         {comics.map((c) => (
-          <Cover key={c.id} comic={c} progress={progress} />
+          <Cover key={c.id} comic={c} dismiss={dismiss} progress={progress} />
         ))}
       </div>
     </section>
@@ -196,11 +220,29 @@ export function ContinueReading() {
 }
 export function ForYou() {
   const { reader } = useReader()
-  const seeds = reader.items.filter((i) => !i.rating || i.rating > 2).map((i) => byId.get(i.id)!)
-  if (!seeds.length) return null
-  const picks = recommendations(seeds, new Set(reader.items.map((e) => e.id))).slice(0, 12)
+  const { prefs, save } = usePreferences()
+  const [vectors, set] = useState<Vectors>({})
+  const enabled = !!reader.items.length && prefs.enabled
+  useEffect(() => {
+    if (!enabled || reader.items.length < 2) return
+    const abort = new AbortController()
+    fetch('/api/discovery', { signal: abort.signal })
+      .then((r) => r.json())
+      .then((d) => set(d.vectors))
+      .catch(() => {})
+    return () => abort.abort()
+  }, [enabled, reader.items.length < 2])
+  if (!enabled) return null
+  const picks = personalize(reader.items, prefs.hidden, vectors)
   if (!picks.length) return null
-  return <Shelf kind="heart" title="For you" comics={picks} />
+  return (
+    <Shelf
+      kind="heart"
+      title="For you"
+      comics={picks}
+      dismiss={(id) => save({ ...prefs, hidden: [...prefs.hidden, id] })}
+    />
+  )
 }
 export function Lists({ preview = false }: { preview?: boolean }) {
   return (

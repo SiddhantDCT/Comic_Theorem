@@ -1,5 +1,6 @@
 'use client'
 import { Check, Link2, NotebookPen, Heart, Flag } from 'lucide-react'
+import { useRemoteVersion } from './remote-version'
 import { useState, useEffect } from 'react'
 import { toggleList, tracked } from '@/lib/reader'
 import { Tracker } from './dialogs'
@@ -65,18 +66,19 @@ export function Journal({ id }: { id: string }) {
   return ready ? <Note key={key} storage={key} /> : null
 }
 function Note({ storage }: { storage: string }) {
+  const version = useRemoteVersion(storage)
   const [value, setValue] = useState('')
   const [saved, setSaved] = useState('')
   const [error, setError] = useState(false)
   useEffect(() => {
     try {
       const text = localStorage.getItem(storage) || ''
-      setValue(text)
+      if (value === saved) setValue(text)
       setSaved(text)
     } catch {
       setError(true)
     }
-  }, [storage])
+  }, [storage, version])
   return (
     <section className="notebook" id="notes">
       <h2>
@@ -97,8 +99,8 @@ function Note({ storage }: { storage: string }) {
             : value !== saved
               ? 'Unsaved changes'
               : saved
-                ? 'Saved in this browser'
-                : 'Private to this browser'}
+                ? 'Review saved'
+                : 'Private review'}
         </span>
         <button
           disabled={value === saved}
@@ -106,6 +108,7 @@ function Note({ storage }: { storage: string }) {
           onClick={() => {
             try {
               localStorage.setItem(storage, value)
+              window.dispatchEvent(new Event('account-edit'))
               setSaved(value)
               setError(false)
             } catch {

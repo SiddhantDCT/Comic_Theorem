@@ -1493,3 +1493,15 @@ dialog::backdrop {
     width: 28px;
   }
 }
+.sync-bar {
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin: 12px 0 20px;
+ font-weight:600;
+}
+.sync-bar .btn {font-size:14px;min-height:40px}
+html[data-theme='dark'] .comic .credit {color:#d3d3dd}
+html[data-theme='light'] .comic .credit {color:#494846}
+.dismiss-pick{color:var(--ink);font-size:13px;padding:10px 0;text-decoration:underline;text-underline-offset:3px}

@@ -43,6 +43,7 @@ export function useReading() {
     if (!active) return
     try {
       localStorage.setItem(key, JSON.stringify(fn(get(key))))
+      window.dispatchEvent(new Event('account-edit'))
       window.dispatchEvent(new Event('reading-change'))
     } catch {
       notify('Allow browser storage to keep your reading place.', true)

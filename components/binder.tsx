@@ -23,6 +23,7 @@ export function Binder({ cards, total, storage }: { cards: Choice[]; total: numb
     setHearts(next)
     try {
       localStorage.setItem(key, JSON.stringify(next))
+      window.dispatchEvent(new Event('account-edit'))
     } catch {
       notify('Favourites could not be saved.', true)
     }

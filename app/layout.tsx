@@ -37,7 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" data-theme={light ? 'light' : 'dark'}>
       <body>
         <MotionProvider>
-          <ReaderProvider initial={reader}>
+          <ReaderProvider cloud={!!process.env.DATABASE_URL} initial={reader}>
             <Atmosphere />
             <a className="skip" href="#main">
               Skip to content

@@ -48,6 +48,7 @@ export function Projects({
   function store(next: Strip[]) {
     try {
       localStorage.setItem(key, JSON.stringify(next))
+      window.dispatchEvent(new Event('account-edit'))
       set(next)
       confirm(-1)
       return true
@@ -120,8 +121,8 @@ export function Projects({
         ) : (
           <>
             <p>
-              Save up to 24 copies in this browser. Opening a project or template replaces the current draft.
-              Use Undo to go back.
+              Save up to 24 copies. Opening a project or template replaces the current draft. Use Undo to go
+              back.
             </p>
             <button className="btn primary" onClick={save} disabled={projects.length >= 24}>
               <Save size={16} /> Save a copy · {projects.length}/24

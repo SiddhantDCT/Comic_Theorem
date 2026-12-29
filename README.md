@@ -4,6 +4,12 @@
 
 Comic Theorem is a comic and manga discovery site and personal reading tracker. The bundled catalog includes 145 series, 3,422 indexed issues and ten curated lists. The reading room brings together 39 full episodes of Pepper&Carrot and 85 public issue previews.
 
+## Engineering branch
+
+[Implementation report](docs/implementation-status.md) · [Architecture and data model](docs/architecture.md) · [Setup and recovery](docs/operations.md) · [Portfolio walkthrough](docs/demo.md)
+
+The links above point at the existing public release. This development branch adds optional PostgreSQL persistence, revisioned sync, issue-aware search, local latent semantic analysis and explainable recommendations. No production deployment is part of this change. Use the local setup to exercise the new features.
+
 ## Things to try
 
 - [Panel Studio](https://comic-theorem.vercel.app/studio) lets you make a comic with Inky, the pixel ninja from the loading screen. Drag the character or use the arrow keys. Pick a backdrop, pose and sound effect for each of up to four panels. Rearrange panels, undo changes and preview the strip, then download a print layout as PNG or an animated GIF. Start from a template or save up to 24 projects locally. Copy link puts an editable strip in the URL fragment. Anyone with the link can open a copy.
@@ -53,7 +59,7 @@ Print comparison links use an ISBN when available or the series title, year and 
 
 ## Accounts and storage
 
-Firebase Authentication supports email and password, Google sign-in and password reset. The library endpoint verifies the Firebase ID token for account requests. Guests and signed-in users keep separate browser-local libraries in compressed HttpOnly cookies. These renew for a year on each write. Zod checks incoming changes and restored data. Use **Profile → Export** and **Import** to move a library between browsers. The most recent studio draft, daily pack history, reviews, reading queues, page positions, reading history, passport stamps and arcade scores use local storage and are outside the backup. Clearing site data removes local progress.
+Firebase Authentication handles email, password resets and Google sign-in. The server verifies ID tokens and derives the account key. Guests and deployments without DATABASE_URL retain compressed HttpOnly cookies. On a database-backed deployment, signed-in readers synchronize their library, profile, reading queue, recent and finished issues, positions, reviews, Studio draft and projects, pack activity and recommendation settings. Open My library to merge guest titles and reading sessions, resolve conflicting versions, hide recommendations or retry a pending update. A profile export includes the library only. Theme, motion, arcade scores and passport stamps remain browser settings. Browser copies survive sign-out. Keep personal devices locked.
 
 ## Local development
 
@@ -88,12 +94,15 @@ Run `npm run check:secrets` after staging changes to check the Git index for com
 | --- | --- |
 | `GET /api/catalog` | Catalog, latest releases, calendar coverage and check times |
 | `GET /api/channels` | Character profiles, screen adaptations, news, video listings and feed check times |
-| `GET /api/search` | Query by q, genre, format, publisher, sort, offset and limit |
+| `GET /api/search` | q, genre, format, publisher, status, author, artist, year, access, sort, offset and limit up to 50. Use view=suggest for compact results. |
+| `GET /api/discovery` | Public quantized catalog vectors and model version |
+| `GET /api/health` | Check storage mode and database availability |
+| `GET, PUT /api/sync` | Verified account documents in database mode. Writes require a base revision and operation UUID. |
 | `GET /api/volumes?series=saga` | Volume metadata, source references and collected issue numbers for one catalog title |
 | `GET /api/volumes/cover?series=one-piece&number=1` | Cached Japanese thumbnail for a catalog volume |
 | `GET /api/issue` | Known series and issue number, or a current release slug |
 | `GET /api/discover` | Issue batches by seed and offset, with optional q, publisher and mode (all, first or preview) |
-| `GET, PATCH /api/library` | Read a library, save or remove a title, update a profile or restore a backup |
+| `GET, PATCH /api/library` | Read a library. Cookie-mode writes save or remove titles, update a profile or restore a backup |
 | `GET /api/cron/catalog` | Authenticated daily refresh with same-day deduplication |
 | `GET /feed.xml` | Six new picks each Monday |
 

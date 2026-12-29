@@ -6,11 +6,14 @@ import { type Reader, type Change, toggleList, guest } from '@/lib/reader'
 import { CheckCircle2, CircleAlert } from 'lucide-react'
 
 import { watchUser } from '@/lib/firebase-client'
+import type { Replica, SyncStatus } from '@/lib/replica'
 import type { User } from 'firebase/auth'
 async function identity(user: User | null): Promise<Record<string, string>> {
   return user ? { Authorization: 'Bearer ' + (await user.getIdToken()) } : {}
 }
 type State = {
+  replica?: Replica
+  syncStatus: SyncStatus
   user: User | null
   account: boolean
   setAccount: (open: boolean) => void
@@ -26,10 +29,20 @@ type State = {
 }
 const Context = createContext<State | null>(null)
 export const useReader = () => useContext(Context)!
-export function ReaderProvider({ initial, children }: { initial: Reader; children: React.ReactNode }) {
+export function ReaderProvider({
+  cloud,
+  initial,
+  children,
+}: {
+  cloud: boolean
+  initial: Reader
+  children: React.ReactNode
+}) {
   const [user, setUser] = useState<User | null>(null)
   const [account, setAccount] = useState(false)
   const [ready, setReady] = useState(false)
+  const remote = useRef<Replica | undefined>(undefined)
+  const [syncStatus, status] = useState<SyncStatus>({ text: 'Saved on this device' })
   const active = useRef<User | null>(null)
   const revision = useRef(0)
   const [reader, setReader] = useState(initial)
@@ -63,6 +76,10 @@ export function ReaderProvider({ initial, children }: { initial: Reader; childre
     }
     let first = true
     const off = watchUser((next) => {
+      remote.current?.stop()
+      remote.current = undefined
+      revision.current++
+      status({ text: 'Saved on this device' })
       active.current = next
       setUser(next)
       setProfile(false)
@@ -74,21 +91,57 @@ export function ReaderProvider({ initial, children }: { initial: Reader; childre
       first = false
       setReady(false)
       setReader(guest)
-      void sync(next, true)
+      if (next && cloud) {
+        status({ text: 'Connecting…' })
+        const tick = revision.current
+        void import('@/lib/replica')
+          .then(({ Replica }) => {
+            if (!mounted || tick !== revision.current) return
+            remote.current = new Replica(
+              next,
+              (r) => {
+                setReader(r)
+                setReady(true)
+              },
+              (s) => {
+                status(s)
+                setReady(true)
+              },
+            )
+            remote.current.start()
+          })
+          .catch(() => {
+            if (mounted && tick === revision.current) {
+              status({ text: 'Reload to reconnect' })
+              setReady(true)
+            }
+          })
+      } else void sync(next, true)
     })
     function focus() {
-      if (!first) void sync(active.current, false)
+      if (!first && !(active.current && cloud)) void sync(active.current, false)
     }
     window.addEventListener('focus', focus)
     return () => {
       mounted = false
+      remote.current?.stop()
       off()
       window.removeEventListener('focus', focus)
       clearTimeout(timer.current)
     }
-  }, [notify])
+  }, [notify, cloud])
   async function update(change: Change, message?: string) {
     if (lock.current || !ready || active.current?.uid !== user?.uid) return false
+    if (cloud && user) {
+      try {
+        if (remote.current?.update(change)) {
+          if (message) notify(message)
+          return true
+        }
+      } catch {}
+      notify('Unable to save. Check your connection and browser storage.', true)
+      return false
+    }
     const tick = ++revision.current
     lock.current = true
     setBusy(true)
@@ -137,6 +190,8 @@ export function ReaderProvider({ initial, children }: { initial: Reader; childre
   return (
     <Context.Provider
       value={{
+        replica: remote.current,
+        syncStatus,
         reader: ready ? reader : guest,
         user,
         ready,

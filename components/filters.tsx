@@ -48,6 +48,25 @@ export function FilterBar({ filters }: { filters: Filters }) {
         </select>
       ))}
       <select
+        aria-label="Publication status"
+        value={filters.status || ''}
+        onChange={(e) => apply({ status: e.target.value })}
+      >
+        <option value="">All statuses</option>
+        {['Completed', 'Ongoing', 'Hiatus'].map((s) => (
+          <option key={s}>{s}</option>
+        ))}
+      </select>
+      <select
+        aria-label="Reading access"
+        value={filters.access || ''}
+        onChange={(e) => apply({ access: e.target.value })}
+      >
+        <option value="">All access</option>
+        <option value="preview">Issue previews</option>
+        <option value="full">Full episodes</option>
+      </select>
+      <select
         aria-label="Sort by"
         value={filters.sort || ''}
         onChange={(e) => apply({ sort: e.target.value })}

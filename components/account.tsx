@@ -70,7 +70,7 @@ export function Account() {
       <p>
         {reset
           ? 'Enter the address you use to sign in.'
-          : 'Use your reader profile. Books and progress are saved for this account on this browser.'}
+          : 'Use your reader profile. Check My library for your sync status.'}
       </p>
       {!reset && (
         <>

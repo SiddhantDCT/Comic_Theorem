@@ -83,7 +83,7 @@ function QuickSearch() {
     setHits([])
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch('/api/search?limit=5&q=' + encodeURIComponent(query.trim()), {
+        const res = await fetch('/api/search?view=suggest&limit=5&q=' + encodeURIComponent(query.trim()), {
           signal: controller.signal,
         })
         if (!res.ok) throw new Error()
@@ -106,8 +106,9 @@ function QuickSearch() {
     setQuery('')
     input.current?.blur()
   }
-  function go(c?: Comic) {
-    if (c) openSeries(c.id)
+  function go(c?: Comic & { matchedIssue?: string }) {
+    if (c?.matchedIssue) router.push('/series/' + c.id + '?issue=' + c.matchedIssue + '#issues')
+    else if (c) openSeries(c.id)
     else router.push('/browse' + (query.trim() ? '?q=' + encodeURIComponent(query.trim()) : ''))
     close()
   }
@@ -172,7 +173,7 @@ function QuickSearch() {
               <img src={'/covers/' + c.id + '.webp'} alt="" width="34" height="50" />
               <span>
                 {c.title}
-                <small>{c.creator}</small>
+                <small>{(c as Comic & { reason?: string }).reason || c.creator}</small>
               </span>
             </button>
           ))}

@@ -83,6 +83,17 @@ export const collections = [
   },
 ]
 
-export function tile({ title, id, creator, year, format, unit, total, score }: Comic) {
-  return { title, id, creator, year, format, unit, total, score }
+export function tile({
+  title,
+  id,
+  creator,
+  year,
+  format,
+  unit,
+  total,
+  score,
+  matchedIssue,
+  reason,
+}: Comic & { matchedIssue?: string; reason?: string }) {
+  return { title, id, creator, year, format, unit, total, score, matchedIssue, reason }
 }

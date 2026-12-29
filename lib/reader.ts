@@ -32,3 +32,15 @@ export function toggleList(
   if (!tracked(next) && !next.wishlist && !next.bucket) return { action: 'remove', id }
   return { action: 'save', entry: next }
 }
+export function applyChange(prev: Reader, change: Change): Reader {
+  switch (change.action) {
+    case 'profile':
+      return { ...prev, name: change.name, avatar: change.avatar }
+    case 'restore':
+      return change.reader
+    case 'remove':
+      return { ...prev, items: prev.items.filter((item) => item.id !== change.id) }
+    case 'save':
+      return { ...prev, items: [change.entry, ...prev.items.filter((item) => item.id !== change.entry.id)] }
+  }
+}

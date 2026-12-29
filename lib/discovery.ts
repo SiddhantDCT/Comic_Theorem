@@ -1,7 +1,18 @@
 import { publisherName } from './publishers'
 import { catalog, type Comic } from './catalog'
 
-export type Filters = { q?: string; genre?: string; format?: string; publisher?: string; sort?: string }
+export type Filters = {
+  status?: string
+  access?: string
+  year?: string
+  author?: string
+  artist?: string
+  q?: string
+  genre?: string
+  format?: string
+  publisher?: string
+  sort?: string
+}
 export const facets = {
   genre: [...new Set(catalog.flatMap((c) => c.genres))].sort(),
   publisher: [...new Set(catalog.map((c) => c.publisher))].sort(),

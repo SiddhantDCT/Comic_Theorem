@@ -18,6 +18,7 @@ import {
   Move,
   Check,
 } from 'lucide-react'
+import { useRemoteVersion } from '../remote-version'
 import { useReader } from '../reader'
 import { useMotion } from '../motion'
 import { Ninja } from '../ninja'
@@ -42,7 +43,8 @@ const initial: Draft = { strip: starter, index: 0 }
 export function Studio() {
   const { ready, user } = useReader()
   const id = 'ct-studio-v1-' + (user?.uid || 'guest')
-  return ready ? <Editor key={id} storage={id} /> : <Ninja label="Opening studio" />
+  const version = useRemoteVersion(id, id + '-projects')
+  return ready ? <Editor key={id + ':' + version} storage={id} /> : <Ninja label="Opening studio" />
 }
 function Editor({ storage }: { storage: string }) {
   const [draft, set] = useState(initial)
@@ -70,7 +72,7 @@ function Editor({ storage }: { storage: string }) {
         const result = script.safeParse(JSON.parse(raw))
         if (result.success) set({ strip: result.data, index: 0 })
       }
-      save('local')
+      save(raw ? 'saved' : 'local')
     } catch {
       save('blocked')
     }
@@ -79,6 +81,7 @@ function Editor({ storage }: { storage: string }) {
     if (saved !== 'local') return
     try {
       localStorage.setItem(storage, JSON.stringify(strip))
+      window.dispatchEvent(new Event('account-edit'))
       save('saved')
     } catch {
       save('blocked')

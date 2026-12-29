@@ -1,6 +1,7 @@
+import { database } from './db'
 import { publisherName } from './publishers'
 import calendar from '../data/calendar.json'
-import { readText } from './protection'
+import { sourceText } from './source-fetch'
 import { offerIndex } from './offers'
 import { cache } from 'react'
 import { getCache } from '@vercel/functions'
@@ -9,10 +10,18 @@ import type { Snapshot } from './sources'
 
 const key = 'catalog-v7'
 const store = getCache({ namespace: 'comic-theorem' })
-const fallback: Snapshot = { weeks: calendar, offers: offerIndex, ...initial }
+export const fallback: Snapshot = { weeks: calendar, offers: offerIndex, ...initial }
+let cached: { expires: number; snapshot: Snapshot } | undefined
+async function persistentSnapshot() {
+  if (cached && cached.expires > Date.now()) return cached.snapshot
+  const [row] = await database()`select snapshot from theorem.catalog`
+  if (row) cached = { expires: Date.now() + 60000, snapshot: row.snapshot }
+  return row?.snapshot
+}
 export async function latest(): Promise<Snapshot> {
   try {
-    const snapshot = (await store.get(key)) as Snapshot | null
+    let snapshot = (await store.get(key)) as Snapshot | null
+    if (!snapshot && process.env.DATABASE_URL) snapshot = await persistentSnapshot()
     if (
       snapshot?.books?.length === fallback.books.length &&
       snapshot.releases?.length &&
@@ -57,21 +66,12 @@ export async function daily() {
   try {
     const started = Date.now()
     const { refresh } = await import('./sources')
-    const next = await refresh(
-      previous,
-      async (url) => {
-        if (Date.now() - started > 230000) throw Error('Refresh time limit')
-        const response = await fetch(url, {
-          cache: 'no-store',
-          redirect: 'error',
-          signal: AbortSignal.timeout(12500),
-          headers: { 'User-Agent': 'ComicTheorem/2.1 (+https://comic-theorem.vercel.app)' },
-        })
-        if (!response.ok) throw Error(new URL(url).hostname + ' responded ' + response.status)
-        return readText(response, 3_000_000)
-      },
-      800,
-    )
+    const next = await refresh(previous, (url) => sourceText(url, started + 230000), 800)
+    if (process.env.DATABASE_URL) {
+      const report = await (await import('./ingest')).ingest(next)
+      cached = undefined
+      if (report.outcome === 'stale') return { ...summary(previous), status: 'stale' }
+    }
     const updated = next.books.filter((b, i) => b.refreshed !== previous.books[i].refreshed).length
     if (
       next.weeks?.some((w) => !previous.weeks?.some((old) => old === w)) ||

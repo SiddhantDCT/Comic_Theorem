@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Bookmark, Check, BookOpen, ArrowRight, Layers } from 'lucide-react'
 import { useReading } from './reading-history'
+import { useRemoteVersion } from './remote-version'
 import { useReader } from './reader'
 import { Binder } from './binder'
 import { useRouter } from 'next/navigation'
@@ -27,8 +28,9 @@ export function PackRoom({ day, packs, available }: Table) {
   }, [day, router])
   const { user, ready } = useReader()
   const key = 'ct-pack-v1-' + (user?.uid || 'guest')
+  const version = useRemoteVersion(key, key + '-hearts')
   return ready ? (
-    <Daily key={key} storage={key} day={day} packs={packs} available={available} />
+    <Daily key={key + ':' + version} storage={key} day={day} packs={packs} available={available} />
   ) : (
     <Ninja label="Getting your pack" />
   )
@@ -94,6 +96,7 @@ function Daily({ day, storage, packs, available }: Table & { storage: string }) 
         storage,
         JSON.stringify({ day, opened: seen, choice, visits: days, cards: nextCards }),
       )
+      window.dispatchEvent(new Event('account-edit'))
     } catch {
       notify('Pack opened. Browser storage is unavailable.', true)
     }
