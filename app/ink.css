@@ -694,6 +694,7 @@
 }
 .feature-tile h2 {
   font: 790 5.1cqw/1.05 var(--headline);
+  text-wrap: balance;
   letter-spacing: -0.055em;
 }
 .studio-banner {
@@ -825,6 +826,7 @@
   }
   .feature-tile h2 {
     font-size: clamp(16px, 4.55vw, 24px);
+    max-width: 7em;
   }
   .feature-tile .pack-go {
     margin-top: 7px;
