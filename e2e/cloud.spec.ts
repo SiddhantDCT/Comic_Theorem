@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { firebaseConfig } from '../lib/firebase-config'
 const base = 'http://127.0.0.1:3053'
 const uid = process.env.TEST_READER
-async function login(page: Page) {
+async function login(page: Page, uid = process.env.TEST_READER) {
   const now = Math.floor(Date.now() / 1000)
   const claims = {
     aud: firebaseConfig.projectId,
@@ -84,6 +84,42 @@ test('library and page 12 travel between isolated devices', async ({ browser }) 
       ),
     )
     .toBe(12)
+  await phone.getByLabel('Go to page').press('End')
+  await phone.getByRole('button', { name: 'Log episode' }).click()
+  await expect(phone.getByRole('button', { name: 'Read again' })).toBeVisible()
+  await expect
+    .poll(() =>
+      phone.evaluate(
+        (key) =>
+          JSON.parse(JSON.parse(localStorage.getItem(key) || '{}').clean || '{}').finished?.includes(
+            'pepper-carrot/36',
+          ),
+        'ct-rev:' + uid + ':room',
+      ),
+    )
+    .toBe(true)
+  await desktop.getByText('Sync now').click()
+  await expect
+    .poll(() =>
+      desktop.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) || '{}').finished?.includes('pepper-carrot/36'),
+        'ct-room-v1-' + uid,
+      ),
+    )
+    .toBe(true)
+  await phone.getByRole('button', { name: 'Read again' }).click()
+  await expect(phone.getByLabel('Go to page')).toHaveValue('1')
+  await expect
+    .poll(() =>
+      phone.evaluate(
+        (key) =>
+          JSON.parse(JSON.parse(localStorage.getItem(key) || '{}').clean || '{}').finished?.includes(
+            'pepper-carrot/36',
+          ),
+        'ct-rev:' + uid + ':room',
+      ),
+    )
+    .toBe(false)
   await phone.close()
   await desktop.close()
 })
@@ -159,6 +195,12 @@ test('guest migration, discovery controls, Studio, GIF and logout', async ({ bro
   await mobile.getByRole('button', { name: 'Sign out' }).click()
   await expect(mobile.locator('.sign-in')).toBeVisible()
   await expect(mobile.locator('[data-series=invincible]')).toHaveCount(0)
+  await login(mobile, uid + '-second')
+  await expect(mobile.locator('[data-series=invincible]')).toHaveCount(0)
+  await mobile.goto(base + '/studio')
+  await expect(mobile.getByLabel('Reader profile')).toBeEnabled()
+  await mobile.getByRole('button', { name: 'Projects', exact: true }).click()
+  await expect(mobile.getByRole('button', { name: 'Sky Patrol', exact: true })).toHaveCount(0)
   await mobile.close()
   await desktop.close()
 })
@@ -170,7 +212,10 @@ test('offline edits require a choice after another device changes the library', 
   const second = await browser.newPage({ reducedMotion: 'reduce' })
   await login(first)
   await login(second)
-  for (const [page, title] of [[first, 'Akira'], [second, 'Paper Girls']] as const) {
+  for (const [page, title] of [
+    [first, 'Akira'],
+    [second, 'Paper Girls'],
+  ] as const) {
     await page.goto(base + '/browse?q=' + encodeURIComponent(title))
     await expect(page.getByLabel('Reader profile')).toBeEnabled()
   }

@@ -63,6 +63,7 @@ Relative to 98339e5. A marks new files and M marks modifications.
 | A | [scripts/db.ts](../scripts/db.ts) |
 | A | [scripts/evaluate.ts](../scripts/evaluate.ts) |
 | A | [scripts/metrics.cjs](../scripts/metrics.cjs) |
+| A | [tests/account.test.ts](../tests/account.test.ts) |
 | A | [tests/cloud.test.ts](../tests/cloud.test.ts) |
 | A | [tests/retrieval.test.ts](../tests/retrieval.test.ts) |
 | A | [docs/files.md](files.md) |

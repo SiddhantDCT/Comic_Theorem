@@ -64,3 +64,7 @@ docker exec theorem-dev psql -U postgres postgres -c 'select started,finished,ou
 Health returns 503 for an unavailable or uninitialized configured database. A 200 with browser storage means persistence is disabled. Check catalogAttempt and per-series refreshed timestamps independently. Failed source attempts preserve prior rows. A rejected snapshot leaves the previous transaction intact. Re-run import after correcting the input. A stale import cannot replace newer data.
 
 Rollback uses the previous application build and a retained database. Pause writes first, let pending clients sync, export affected libraries and take a backup. Restore into a new isolated database if needed, verify counts and account samples, then switch the preview connection. Reverting to the cookie build hides cloud-only changes and may fork local state. Reconcile before re-enabling cloud sync. Do not drop the schema or overwrite existing user data. A live restore drill and production release require separate approval.
+
+## Automated restore verification
+
+The GitHub Actions job starts a dedicated PostgreSQL 17 service for each run. After tests, a custom format dump streams from that service directly to pg_restore in the same service, targeting an empty database. The job compares digests of the deterministically ordered JSON rows for all nine tables. Only table names and pass or fail status reach the log. This checks fixture recovery. A provider-specific drill must also check grants, connection limits, application failover and recovery time.

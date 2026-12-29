@@ -18,10 +18,10 @@ jobs:
       DATABASE_URL: postgres://postgres@127.0.0.1:5432/postgres
       TEST_DB: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
           cache: npm
@@ -40,3 +40,19 @@ jobs:
           trap 'kill $!' EXIT
           curl --retry-connrefused --retry 6 --fail http://127.0.0.1:3053/api/health
           npm run e2e
+
+      - name: Restore fixture data into an empty database and compare
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec "$PG_CONTAINER" createdb -U postgres theorem_restore
+          docker exec "$PG_CONTAINER" pg_dump -U postgres -Fc -n theorem postgres |
+            docker exec -i "$PG_CONTAINER" pg_restore -U postgres --exit-on-error --no-owner -d theorem_restore
+          for table in series issues editions imports catalog accounts documents entries receipts; do
+            query="SELECT row_to_json(t)::text FROM theorem.$table t ORDER BY 1"
+            source_sum=$(docker exec "$PG_CONTAINER" psql -XAt -v ON_ERROR_STOP=1 -U postgres postgres -c "$query" | sha256sum)
+            restored_sum=$(docker exec "$PG_CONTAINER" psql -XAt -v ON_ERROR_STOP=1 -U postgres theorem_restore -c "$query" | sha256sum)
+            test "$source_sum" = "$restored_sum" || { echo "Mismatch in $table"; exit 1; }
+            echo "Verified $table"
+          done

@@ -70,7 +70,15 @@ export function useReading() {
       queue: done ? s.queue.filter((i) => i !== id) : s.queue,
     }))
   }
-  return { state, active, queue, mark, queueAll }
+  function restart(id: string) {
+    change((s) => ({
+      ...s,
+      positions: { ...s.positions, [id]: 0 },
+      recent: [id, ...s.recent.filter((i) => i !== id)].slice(0, 24),
+      finished: s.finished.filter((i) => i !== id),
+    }))
+  }
+  return { state, active, queue, mark, queueAll, restart }
 }
 export function ReadLink({ className, series = false }: { className: string; series?: boolean }) {
   const { state } = useReading()

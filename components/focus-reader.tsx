@@ -86,7 +86,7 @@ export function FocusReader(props: Story) {
   return ready ? <StoryView key={user?.uid || 'guest'} {...props} /> : <Ninja label="Opening reader" />
 }
 function StoryView({ entry, pages, next, source }: Story) {
-  const { active, state, queue, mark } = useReading()
+  const { active, state, queue, mark, restart } = useReading()
   const { reader, update, busy } = useReader()
   const [index, select] = useState(0),
     [scroll, setScroll] = useState(true),
@@ -130,7 +130,7 @@ function StoryView({ entry, pages, next, source }: Story) {
     jump(finished ? 0 : position || 0, mode)
   }, [active])
   useEffect(() => {
-    if (active && mounted) mark(entry.id, index)
+    if (active && mounted && !finished) mark(entry.id, index)
   }, [active, mounted, index])
   useEffect(() => {
     const el = root.current
@@ -279,10 +279,23 @@ function StoryView({ entry, pages, next, source }: Story) {
           <div className="story-end" ref={end}>
             <strong>{episode ? 'End of episode ' + entry.number : 'End of preview'}</strong>
             <div>
-              <button disabled={!active || busy || finished} className="btn" onClick={finish}>
-                <Check size={17} />
-                {finished ? 'Finished' : episode ? 'Log episode' : 'Finish preview'}
-              </button>
+              {finished ? (
+                <button
+                  className="btn"
+                  disabled={!active || busy}
+                  onClick={() => {
+                    restart(entry.id)
+                    jump(0)
+                  }}
+                >
+                  <RotateCw size={17} /> Read again
+                </button>
+              ) : (
+                <button disabled={!active || busy} className="btn" onClick={finish}>
+                  <Check size={17} />
+                  {episode ? 'Log episode' : 'Finish preview'}
+                </button>
+              )}
               {next && (
                 <Link prefetch={false} href={'/read/' + next.id} className="btn primary">
                   {episode ? 'Next episode' : 'Next preview'}
