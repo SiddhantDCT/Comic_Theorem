@@ -66,6 +66,7 @@
   border-radius: 10px;
 }
 .strip-title input {
+  min-height: 32px;
   font:
     400 clamp(30px, 3.25vw, 48px)/1.15 Bangers,
     Impact,

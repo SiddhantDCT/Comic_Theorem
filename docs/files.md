@@ -16,8 +16,15 @@ Relative to 98339e5. A marks new files and M marks modifications.
 | M | [app/globals.css](../app/globals.css) |
 | M | [app/layout.tsx](../app/layout.tsx) |
 | M | [app/library/page.tsx](../app/library/page.tsx) |
+| M | [app/ninja.css](../app/ninja.css) |
+| M | [app/reading.css](../app/reading.css) |
+| M | [app/store.css](../app/store.css) |
+| M | [app/street/page.tsx](../app/street/page.tsx) |
+| M | [app/studio/studio.css](../app/studio/studio.css) |
 | M | [components/account.tsx](../components/account.tsx) |
+| M | [components/arcade.tsx](../components/arcade.tsx) |
 | M | [components/binder.tsx](../components/binder.tsx) |
+| M | [components/channels-nav.tsx](../components/channels-nav.tsx) |
 | M | [components/dialogs.tsx](../components/dialogs.tsx) |
 | M | [components/filters.tsx](../components/filters.tsx) |
 | M | [components/focus-reader.tsx](../components/focus-reader.tsx) |
@@ -29,6 +36,7 @@ Relative to 98339e5. A marks new files and M marks modifications.
 | A | [components/remote-version.ts](../components/remote-version.ts) |
 | M | [components/series-actions.tsx](../components/series-actions.tsx) |
 | M | [components/shelf.tsx](../components/shelf.tsx) |
+| M | [components/street/street.css](../components/street/street.css) |
 | M | [components/studio/editor.tsx](../components/studio/editor.tsx) |
 | M | [components/studio/projects.tsx](../components/studio/projects.tsx) |
 | A | [db/001.sql](../db/001.sql) |
@@ -38,10 +46,12 @@ Relative to 98339e5. A marks new files and M marks modifications.
 | A | [docs/evidence/after390.jpg](../docs/evidence/after390.jpg) |
 | A | [docs/evidence/before1440.jpg](../docs/evidence/before1440.jpg) |
 | A | [docs/evidence/before390.jpg](../docs/evidence/before390.jpg) |
+| A | [docs/files.md](../docs/files.md) |
 | A | [docs/implementation-status.md](../docs/implementation-status.md) |
 | A | [docs/operations.md](../docs/operations.md) |
 | A | [docs/results.md](../docs/results.md) |
 | A | [e2e/cloud.spec.ts](../e2e/cloud.spec.ts) |
+| A | [e2e/games.spec.ts](../e2e/games.spec.ts) |
 | A | [e2e/identity.cjs](../e2e/identity.cjs) |
 | A | [eslint.config.mjs](../eslint.config.mjs) |
 | M | [lib/catalog.ts](../lib/catalog.ts) |
@@ -55,6 +65,7 @@ Relative to 98339e5. A marks new files and M marks modifications.
 | M | [lib/reader.ts](../lib/reader.ts) |
 | A | [lib/replica.ts](../lib/replica.ts) |
 | A | [lib/retrieval.ts](../lib/retrieval.ts) |
+| A | [lib/room-schema.ts](../lib/room-schema.ts) |
 | A | [lib/source-fetch.ts](../lib/source-fetch.ts) |
 | A | [lib/sync-store.ts](../lib/sync-store.ts) |
 | M | [package-lock.json](../package-lock.json) |
@@ -67,4 +78,3 @@ Relative to 98339e5. A marks new files and M marks modifications.
 | A | [tests/account.test.ts](../tests/account.test.ts) |
 | A | [tests/cloud.test.ts](../tests/cloud.test.ts) |
 | A | [tests/retrieval.test.ts](../tests/retrieval.test.ts) |
-| A | [docs/files.md](files.md) |

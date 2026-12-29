@@ -1,5 +1,6 @@
 import type { User } from 'firebase/auth'
 import { applyChange, type Change, type Reader } from './reader'
+import { roomSchema } from './room-schema'
 
 type Doc = { revision: number; value: unknown }
 type Snapshot = { docs: Record<string, Doc>; legacy: Reader }
@@ -23,12 +24,23 @@ export function mergeHistory(account: string | null, guest: string | null) {
   const a = JSON.parse(account || 'null') || empty
   const b = JSON.parse(guest || 'null') || empty
   const union = (k: string) => Array.from(new Set<string>([...a[k], ...b[k]]))
-  const finished = union('finished')
+  const finished = union('finished').filter(
+    (id) => a.finished.includes(id) || !Object.hasOwn(a.positions, id),
+  )
   return {
     positions: { ...b.positions, ...a.positions },
     finished,
     queue: union('queue').filter((id) => !finished.includes(id)),
     recent: union('recent').slice(0, 24),
+  }
+}
+export function guestRoomCount(raw: string | null) {
+  if (!raw) return 0
+  try {
+    const { positions, queue, finished, recent } = roomSchema.parse(JSON.parse(raw))
+    return new Set([...Object.keys(positions), ...queue, ...finished, ...recent]).size
+  } catch {
+    return 0
   }
 }
 export class Replica {
@@ -123,12 +135,12 @@ export class Replica {
   migrate(accept: boolean) {
     if (accept && this.guest) {
       const account = JSON.parse(localStorage.getItem(this.keys.library)!)
-      const room = mergeHistory(
-        localStorage.getItem(this.keys.room),
-        localStorage.getItem(keyMap('guest').room),
-      )
+      const room = localStorage.getItem(keyMap('guest').room)
+      const merged = guestRoomCount(room)
+        ? mergeHistory(localStorage.getItem(this.keys.room), room)
+        : null
       this.show('library', JSON.stringify(mergeReaders(account, this.guest)))
-      this.show('room', JSON.stringify(room))
+      if (merged) this.show('room', JSON.stringify(merged))
     }
     localStorage.setItem(this.prefix + 'guest', 'skip')
     this.guest = undefined
@@ -216,9 +228,7 @@ export class Replica {
       if (raw) this.render(JSON.parse(raw))
       const count =
         (this.guest?.items.length || 0) +
-        (this.guest
-          ? Object.keys(JSON.parse(localStorage.getItem(keyMap('guest').room) || '{}').positions || {}).length
-          : 0)
+        (this.guest ? guestRoomCount(localStorage.getItem(keyMap('guest').room)) : 0)
       this.status({
         text: this.conflict ? 'Choose a version' : this.rerun ? 'Saving…' : 'Synced',
         conflict: this.conflict?.kind,

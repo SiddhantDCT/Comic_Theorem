@@ -281,12 +281,14 @@ main .section-bar h2 > svg {
   height: 32px;
 }
 .slide-pips button {
+  min-width: 24px;
   padding: 12px 4px;
 }
 .slide-pips button:first-child {
   padding-left: 0;
 }
 .slide-pips button:after {
+  margin-inline: auto;
   content: '';
   display: block;
   border-radius: 10px;

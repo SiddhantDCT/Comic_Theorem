@@ -12,7 +12,19 @@ for (const width of [390, 1440]) {
     await page.route('**/*', (r) =>
       new URL(r.request().url()).origin === baseURL ? r.continue() : r.abort(),
     )
-    await page.goto('/library')
+    const checkTargets = async (selector: string) => {
+      const buttons = page.locator(selector)
+      await expect(buttons.first()).toBeVisible()
+      const minSize = await buttons.evaluateAll((nodes) =>
+        Math.min(...nodes.map((node) => {
+          const rect = node.getBoundingClientRect()
+          return Math.min(rect.width, rect.height)
+        })),
+      )
+      expect(minSize).toBeGreaterThanOrEqual(24)
+    }
+    await page.goto('/')
+    await checkTargets('.slide-pips button')
     const icon = page.getByRole('link', { name: 'Play Panel Street', exact: true })
     const runner = page.locator('footer .footer-runner')
     await expect(icon).toHaveAttribute('href', '/street')
@@ -28,6 +40,7 @@ for (const width of [390, 1440]) {
     await icon.click()
     await expect(page).toHaveURL(/\/street$/)
     await expect(page.getByRole('heading', { name: 'Panel Street' })).toBeVisible()
+    await checkTargets('.street-progress button')
     await page.goto('/library')
     await runner.click()
     await expect(page).toHaveURL(/\/dash$/)

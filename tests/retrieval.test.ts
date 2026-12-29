@@ -62,3 +62,29 @@ test('narrative synonyms bridge descriptions and concept queries', () => {
   assert.ok(hybrid({ q: 'zombie apocalypse' }).some((c) => c.id === 'walking-dead'))
   assert.deepEqual(hybrid({ q: '!!' }), [])
 })
+test('length constraints narrow the requested title instead of replacing it', () => {
+  assert.deepEqual(hybrid({ q: 'Batman under 130 chapters' }), [])
+  assert.deepEqual(
+    hybrid({ q: 'Akira under 130 chapters' }).map((c) => c.id),
+    ['akira'],
+  )
+  assert.deepEqual(
+    hybrid({ q: 'completed manga with fewer than 130 chapters' })
+      .map((c) => c.id)
+      .sort(),
+    ['akira', 'death-note'],
+  )
+  assert.deepEqual(
+    hybrid({ q: 'Saga issue #1' }).map((c) => [c.id, c.matchedIssue]),
+    [['saga', '1']],
+  )
+})
+test('comparisons exclude the source title and honor a lighter mood using catalog tags', () => {
+  const similar = hybrid({ q: 'Comics similar to Berserk but less dark' })
+  assert.ok(similar.length > 0)
+  for (const c of similar) {
+    assert.notEqual(c.id, 'berserk')
+    assert.ok(![...c.subjects, ...c.genres].some((tag) => ['Horror', 'Tragedy'].includes(tag)))
+    assert.match(c.reason || '', /Berserk.*tags/i)
+  }
+})

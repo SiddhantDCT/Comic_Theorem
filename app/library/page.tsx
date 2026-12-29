@@ -66,8 +66,8 @@ export default function Library() {
         ) : replica && !!syncStatus.guests ? (
           <>
             <span>
-              Found {syncStatus.guests} guest saves and reading sessions. Existing account entries take
-              priority.
+              You have {syncStatus.guests} guest {syncStatus.guests === 1 ? 'item' : 'items'} to merge.
+              Existing account entries take priority.
             </span>
             <button className="btn primary" onClick={() => replica.migrate(true)}>
               Merge guest data

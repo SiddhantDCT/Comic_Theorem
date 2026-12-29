@@ -248,6 +248,7 @@ body:has(.focus-reader) .page-transition {
   font-variant-numeric: tabular-nums;
 }
 .book-bottom input {
+  min-height: 32px;
   width: min(56vw, 630px);
   accent-color: var(--accent);
 }

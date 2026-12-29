@@ -4,7 +4,7 @@ import { database } from '../lib/db'
 import { ingest } from '../lib/ingest'
 import { fallback } from '../lib/live'
 import { guest, newEntry } from '../lib/reader'
-import { mergeReaders, mergeHistory } from '../lib/replica'
+import { mergeReaders, mergeHistory, guestRoomCount } from '../lib/replica'
 import { write, readAccount, saveDocument } from '../lib/sync-store'
 import { NextRequest } from 'next/server'
 import { GET, PUT } from '../app/api/sync/route'
@@ -92,3 +92,18 @@ test(
     }
   },
 )
+test('an old guest completion cannot undo a signed-in restart', () => {
+  const account = { positions: { 'saga/1': 0 }, queue: [], finished: [], recent: ['saga/1'] }
+  const local = { positions: { 'saga/1': 12 }, queue: ['saga/2'], finished: ['saga/1'], recent: ['saga/1'] }
+  const merged = mergeHistory(JSON.stringify(account), JSON.stringify(local))
+  assert.deepEqual(merged, { ...account, queue: ['saga/2'] })
+})
+
+test('guest migration surfaces queue-only items and counts a reading session once', () => {
+  const room = { queue: ['saga/2'], positions: {}, recent: [], finished: [] }
+  assert.equal(guestRoomCount(JSON.stringify(room)), 1)
+  assert.equal(guestRoomCount(JSON.stringify({ ...room, positions: { 'saga/2': 2 }, recent: ['saga/2'] })), 1)
+  assert.equal(guestRoomCount(JSON.stringify({ ...room, positions: { 'saga/3': -1 } })), 0)
+  assert.equal(guestRoomCount('broken'), 0)
+  assert.equal(guestRoomCount(null), 0)
+})

@@ -129,12 +129,17 @@ body:has(.street) .page-transition {
   border-radius: 5px;
 }
 .street-progress {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
   margin: 6px auto;
 }
 .street-progress button {
+  min-width: 24px;
   padding: 10px 3px;
 }
 .street-progress span {
+  margin-inline: auto;
   display: block;
   border-radius: 9px;
   height: 5px;

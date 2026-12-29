@@ -4,31 +4,22 @@ import { schema } from './library'
 import { byId } from './catalog'
 import { script } from './studio'
 import type { Reader } from './reader'
+import { episodeIds, roomSchema } from './room-schema'
 
-const issue = z
-  .string()
-  .max(120)
-  .regex(/^[a-z0-9-]+\/\d+(?:\.\d+)?$/)
-const ids = z.array(issue).max(5000)
 const number = z.int().nonnegative()
 const schemas = {
   library: schema,
-  room: z.strictObject({
-    queue: ids,
-    positions: z.record(issue, number.max(100000)),
-    recent: ids.max(24),
-    finished: ids,
-  }),
+  room: roomSchema,
   projects: script.array().max(24),
   draft: script,
   pack: z.strictObject({
-    cards: ids,
+    cards: episodeIds,
     day: number,
     choice: number,
     opened: number.array().max(100),
     visits: number.array().max(100),
   }),
-  hearts: ids,
+  hearts: episodeIds,
   preferences: z.strictObject({
     hidden: z.array(z.string().refine((id) => byId.has(id))).max(500),
     enabled: z.boolean(),

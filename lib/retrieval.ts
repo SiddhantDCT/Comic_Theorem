@@ -95,13 +95,29 @@ function near(a: string, b: string) {
 export type Match = Comic & { matchedIssue?: string; reason?: string }
 export function hybrid(filters: Filters, books = catalog): Match[] {
   const query = filters.q?.trim().slice(0, 100) || ''
-  const issue = query.match(/(?:#|issue\s+)(\d+(?:\.\d+)?)$/i)
-  const text = query.slice(0, issue?.index ?? query.length).trim()
+  const issue = query.match(/(?:#\s*|\bissue\s+#?\s*)(\d+(?:\.\d+)?)$/i)
+  const phrase = query.slice(0, issue?.index ?? query.length).trim()
+  if (!compact(phrase) && !issue && query) return []
+  const length = phrase.match(
+    /\b(?:with\s+)?(?:fewer than|under|less than)\s+(\d+)\s+(chapters|issues|volumes)\b/i,
+  )
+  const manga = /\bmanga\b/i.test(phrase)
+  const complete = /\bcompleted\b/i.test(phrase)
+  const subject = (length ? phrase.replace(length[0], ' ') : phrase)
+    .replace(/\b(?:manga|completed)\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const comparison = subject.match(
+    /^(?:(?:something|comics?|series|books?) )?(?:similar to|like) (.+?)(?: but (less dark|lighter))?$/i,
+  )
+  const matchesTitle = (book: Comic, title: string) =>
+    !!title && [book.title, book.originalTitle, book.id].some((t) => compact(t) === title)
+  const seed = comparison ? books.find((book) => matchesTitle(book, compact(comparison[1]))) : undefined
+  const lighter = !!seed && !!comparison?.[2]
+  const text = seed ? seed.title : subject
   const key = compact(text)
-  if (!key && !issue && query) return []
-  const length = text.match(/(?:fewer than|under|less than)\s+(\d+)\s+(chapters|issues|volumes)/i)
-  const manga = /\bmanga\b/i.test(text)
-  const complete = /\bcompleted\b/i.test(text)
+  const exact = (book: Comic) => matchesTitle(book, key)
+  const titleQuery = books.some(exact)
   const credited = (c: Comic) =>
     Object.values(issueCredits[c.id] || {}).some(
       (row) =>
@@ -118,6 +134,7 @@ export function hybrid(filters: Filters, books = catalog): Match[] {
           : filters.access === 'preview' && previews.has(c.id))) &&
       (!(filters.artist || filters.author) || credited(c)) &&
       (!issue || c.issues.includes(issue[1])) &&
+      (!lighter || ![...c.genres, ...c.subjects].some((tag) => tag === 'Horror' || tag === 'Tragedy')) &&
       (!manga || c.format === 'Manga') &&
       (!complete || c.status === 'Completed') &&
       (!length ||
@@ -127,14 +144,10 @@ export function hybrid(filters: Filters, books = catalog): Match[] {
             ? c.total
             : null) ?? Infinity) < Number(length[1])),
   )
-  if (!query) return eligible
-  const seed = books.find(
-    (c) =>
-      /^(similar to|like|something similar to) /i.test(text) &&
-      compact(text.replace(/^(similar to|like|something similar to) /i, '').split(/ but /i)[0]) ===
-        compact(c.title),
-  )
-  const exact = (c: Comic) => !!key && [c.title, c.originalTitle, c.id].some((t) => compact(t) === key)
+  if (!key)
+    return issue
+      ? eligible.map((c) => ({ ...c, matchedIssue: issue[1], reason: 'Issue #' + issue[1] }))
+      : eligible
   const lexical = search({ q: text }, eligible)
   const character = key
     ? characters.find((row) => compact(row.identity || '') === key || compact(row.name) === key)
@@ -156,13 +169,13 @@ export function hybrid(filters: Filters, books = catalog): Match[] {
               : narrative(c)
                 ? 1
                 : 0
-  const weighted = eligible
+  const weighted = (seed ? [] : eligible)
     .map((c) => ({ c, n: weight(c) }))
     .filter((r) => r.n)
     .sort((a, b) => b.n - a.n)
   const hits = new Map(weighted.map(({ c, n }, i) => [c, { rank: 1 / (10 + i), n }]))
   const sem = new Map<Comic, number>()
-  if (!issue && (seed || !hits.size || tokens(text).length > 1)) {
+  if (!issue && (seed || (!titleQuery && (!hits.size || tokens(text).length > 1)))) {
     try {
       const scores = semantic(text, books, seed).filter((x) => x.c !== seed && eligible.includes(x.c))
       const threshold = Math.max(0.24, (scores[0]?.score || 0) * 0.56)
@@ -174,7 +187,7 @@ export function hybrid(filters: Filters, books = catalog): Match[] {
     }
   }
   const rank = (c: Comic) => (exact(c) ? 10 : 0) + (hits.get(c)?.rank || 0) + (sem.get(c) || 0)
-  const found = eligible.filter((c) => c !== seed && (hits.has(c) || sem.has(c) || length || (!key && issue)))
+  const found = eligible.filter((c) => c !== seed && (hits.has(c) || sem.has(c)))
   if (!filters.sort || filters.sort === 'relevance') found.sort((a, b) => rank(b) - rank(a))
   return found.map((c) => ({
     ...c,
@@ -182,7 +195,7 @@ export function hybrid(filters: Filters, books = catalog): Match[] {
     reason: issue
       ? 'Issue #' + issue[1]
       : seed
-        ? 'Similar to ' + seed.title
+        ? 'Similar to ' + seed.title + (lighter ? ' · no horror or tragedy tags' : '')
         : character?.series.includes(c.id)
           ? 'Featuring ' + character.name
           : hits.get(c)?.n === 2
